@@ -1,0 +1,177 @@
+[
+  {
+    "id": "mock1-q9",
+    "mock": "Mock Exam (25B)",
+    "qno": "Q9",
+    "title": "is_equivalence_relation",
+    "prompt_html": "<div class=\"qtext\"><p>A relation <span class=\"math\">R</span> on a base set <span class=\"math\">S</span> is simply a collection of pairs <span class=\"math\">(a, b)</span>, where both <span class=\"math\">a</span> and <span class=\"math\">b</span> are elements of <span class=\"math\">S</span>. The relation <span class=\"math\">R</span> is considered an equivalence relation if it satisfies the following rules:</p><ul><li>Reflexivity: Every element must be related to itself. For every element <span class=\"math\">a</span> in <span class=\"math\">S</span>, the self-pair <span class=\"math\">(a, a)</span> must exist in <span class=\"math\">R</span>.</li><li>Symmetry: Order does not matter. If a pair <span class=\"math\">(a, b)</span> exists in <span class=\"math\">R</span>, then the reverse pair <span class=\"math\">(b, a)</span> must also exist in <span class=\"math\">R</span>.</li><li>Transitivity: Relations chain together. If a pair <span class=\"math\">(a, b)</span> exists in <span class=\"math\">R</span> and a connecting pair <span class=\"math\">(b, c)</span> exists in <span class=\"math\">R</span>, then the pair <span class=\"math\">(a, c)</span> must also exist in <span class=\"math\">R</span>.</li></ul><p>Write a function <code>is_equivalence_relation</code> that takes a base set <code>S</code> of integers and a relation <code>R</code> as a <code>set</code> of <code>tuple</code>'s representing the pairs in <span class=\"math\">R</span>. The function should return boolean <code>True</code> if <span class=\"math\">R</span> is a valid equivalence relation on <span class=\"math\">S</span>, and boolean <code>False</code> otherwise.</p><p>Hint: Check whether the elements inside the tuples of <span class=\"math\">R</span> are exactly in the base set <span class=\"math\">S</span> first.</p></div><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">print(is_equivalence_relation({1, 2}, {(1, 1), (2, 2), (1, 2), (2, 1)}))\nprint(is_equivalence_relation({1, 2, 3}, {(1, 1), (2, 2), (1, 2), (2, 1)}))\nprint(is_equivalence_relation(set(), set()))</pre></td><td><pre class=\"tablecell\">True\nFalse\nTrue</pre></td></tr></tbody></table>",
+    "starter_code": "# YOUR CODE HERE\n",
+    "error_analysis": "原代码把所有出现在 non-reflexive pairs 里的 elements 都塞进同一个全局 set (transit_check)，并要求里面任意两两之间都在 R 中——相当于强制所有非孤立元素属于同一个 equivalence class。\n\nCounterexample: S = {1, 2, 3, 4}, R = {(1,1),(2,2),(3,3),(4,4),(1,2),(2,1),(3,4),(4,3)} 有两个独立的 equivalence classes {1, 2} 和 {3, 4}，是合法的 equivalence relation，原代码会误判为 False。\n\nTakeaway: 直接按 mathematical definition 写 transitivity 检查。",
+    "solutions": [
+      {
+        "label": "按原思路修改的清晰版",
+        "code": "def is_equivalence_relation(S, R):\n    # 1. Domain check\n    for a, b in R:\n        if a not in S or b not in S:\n            return False\n\n    # 2. Reflexivity\n    for a in S:\n        if (a, a) not in R:\n            return False\n\n    # 3. Symmetry\n    for a, b in R:\n        if (b, a) not in R:\n            return False\n\n    # 4. Transitivity\n    for a, b in R:\n        for c, d in R:\n            if b == c and (a, d) not in R:\n                return False\n\n    return True"
+      },
+      {
+        "label": "老师官方解答 (all + generator expression)",
+        "code": "def is_equivalence_relation(S, R):\n    return (\n        all(a in S and b in S for a, b in R)\n        and all((a, a) in R for a in S)\n        and all((b, a) in R for a, b in R)\n        and all((a, d) in R for a, b in R for c, d in R if b == c)\n    )"
+      }
+    ],
+    "tests": [
+      {
+        "code": "print(is_equivalence_relation({1, 2}, {(1, 1), (2, 2), (1, 2), (2, 1)}))\nprint(is_equivalence_relation({1, 2, 3}, {(1, 1), (2, 2), (1, 2), (2, 1)}))\nprint(is_equivalence_relation(set(), set()))",
+        "expected": "True\nFalse\nTrue"
+      },
+      {
+        "code": "assert is_equivalence_relation({1}, {(1, 1), (2, 2)}) == False\nassert is_equivalence_relation({1, 2, 3}, {(1, 1), (2, 2), (3, 3)}) == True\nassert is_equivalence_relation({1, 2, 3}, {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1), (2, 3), (3, 2), (1, 3), (3, 1)}) == True",
+        "expected": ""
+      },
+      {
+        "code": "assert is_equivalence_relation({1, 2, 3, 4}, {(1, 1), (2, 2), (3, 3), (4, 4), (1, 2), (2, 1), (3, 4), (4, 3)}) == True\nassert is_equivalence_relation({1, 2, 3}, {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1), (2, 3), (3, 2)}) == False\nassert is_equivalence_relation({1, 2}, {(1, 1), (2, 2), (1, 2)}) == False",
+        "expected": ""
+      }
+    ]
+  },
+  {
+    "id": "mock2-q9",
+    "mock": "Mock Exam (25A)",
+    "qno": "Q9",
+    "title": "minimal_subsets",
+    "prompt_html": "<div class=\"qtext\"><p>Define a function <code>minimal_subsets</code> that</p><ul><li>takes as an input parameter an iterable called <code>sets</code> whose elements are sets of type <code>set</code> consisting of immutable items; and</li><li>returns a <code>set</code> whose elements are the minimal sets in <code>sets</code> but converted to <code>frozenset</code> to make them hashable.</li></ul><p>A set is minimal if no other set is strictly contained by it. E.g., <code>minimal_subsets([{1,2}, {2,3}, {1,2,3}])</code> should return <code>{frozenset({2, 3}), frozenset({1, 2})}</code>. In particular, <code>{1,2}</code> is minimal because</p><ul><li><code>(not {1,2}&gt;{2,3}) and (not {1,2}&gt;{1,2,3})</code></li></ul><p><em>Hint</em>: <code>(not {1,2}&gt;{2,3})</code> is not the same as <code>{1,2}&lt;={2,3}</code>.</p></div><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">print(minimal_subsets([{1, 2}, {2, 3}, {1, 2, 3}]))\nprint(minimal_subsets([{1}, {1, 2}, {1, 2, 3}]))\nprint(minimal_subsets([{1, 2}, {3}, {1, 2, 3}]))</pre></td><td><pre class=\"tablecell\">{frozenset({2, 3}), frozenset({1, 2})}\n{frozenset({1})}\n{frozenset({3}), frozenset({1, 2})}</pre></td></tr></tbody></table>",
+    "starter_code": "# YOUR CODE HERE\n",
+    "error_analysis": "1. 原代码多套了一层无用的 outer loop (for ziji in sets)。\n2. containment 方向搞反：minimal 要求不存在其他 b 满足 a > b (b strictly contained by a)。\n3. 手写 sub(a, b) 用了 a is b (identity check) 而不是 equality check，遇到重复 set 会出错，且检查的是 <= 而不是 strict subset <。直接用 Python set 的 > operator（或 b.issubset(a) and b != a）最稳。",
+    "solutions": [
+      {
+        "label": "按原思路修改的清晰版",
+        "code": "def minimal_subsets(sets):\n    res = set()\n    for a in sets:\n        is_minimal = True\n        for b in sets:\n            if a > b:\n                is_minimal = False\n                break\n        if is_minimal:\n            res.add(frozenset(a))\n    return res"
+      }
+    ],
+    "tests": [
+      {
+        "code": "print(minimal_subsets([{1, 2}, {2, 3}, {1, 2, 3}]))\nprint(minimal_subsets([{1}, {1, 2}, {1, 2, 3}]))\nprint(minimal_subsets([{1, 2}, {3}, {1, 2, 3}]))",
+        "expected": "{frozenset({2, 3}), frozenset({1, 2})}\n{frozenset({1})}\n{frozenset({3}), frozenset({1, 2})}",
+        "compare_mode": "set_lines"
+      },
+      {
+        "code": "assert minimal_subsets([{1, 2}, {2, 3}, {1, 2, 3}]) == {frozenset({1, 2}), frozenset({2, 3})}\nassert minimal_subsets([{1}, {1, 2}, {1, 2, 3}]) == {frozenset({1})}\nassert minimal_subsets([{1, 2}, {3}, {1, 2, 3}]) == {frozenset({1, 2}), frozenset({3})}",
+        "expected": ""
+      },
+      {
+        "code": "assert minimal_subsets([{1, 2}, {1, 2}, {1, 2, 3}]) == {frozenset({1, 2})}\nassert minimal_subsets([set(), {1}, {1, 2}]) == {frozenset()}\nassert minimal_subsets([]) == set()",
+        "expected": ""
+      }
+    ]
+  },
+  {
+    "id": "mock2-q11",
+    "mock": "Mock Exam (25A)",
+    "qno": "Q11",
+    "title": "flatten",
+    "prompt_html": "<div class=\"qtext\"><p>Write a function <code>flatten</code> that</p><ul><li>takes a possibly nested <code>dict</code>, and</li><li>returns a flatten <code>dict</code> by concatenating the keys at different levels into a string separated by <code>\".\"</code>.</li></ul></div><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">nested_dict = {\n    'a': 1,\n    'b': {\n        'x': 2,\n        'y': {'p': 3, 'q': 4}\n    },\n    'c': {\n        'd': 5,\n        'e': {'f': 6}\n    }\n}\n\nprint(flatten(nested_dict))</pre></td><td><pre class=\"tablecell\">{'a': 1, 'b.x': 2, 'b.y.p': 3, 'b.y.q': 4, 'c.d': 5, 'c.e.f': 6}</pre></td></tr></tbody></table>",
+    "starter_code": "# YOUR CODE HERE\n",
+    "error_analysis": "原卷未作答。可以用两种思路：\n1. while loop (0 recursion): 只要 output 里还有 value 是 dict，就每轮新建 new_output = {} 把所有 dict 剥开一层。\n2. recursion: 遍历 (k, v)，若 isinstance(v, dict) 则调用 flatten(v) 并把前缀 f'{k}.{sub_k}' 拼上去。",
+    "solutions": [
+      {
+        "label": "while loop 版 (0 recursion)",
+        "code": "def flatten(d):\n    output = d.copy()\n    while any(isinstance(v, dict) for v in output.values()):\n        new_output = {}\n        for k, v in output.items():\n            if isinstance(v, dict):\n                for sub_k, sub_v in v.items():\n                    new_output[f\"{k}.{sub_k}\"] = sub_v\n            else:\n                new_output[k] = v\n        output = new_output\n    return output"
+      },
+      {
+        "label": "recursion 清晰版",
+        "code": "def flatten(d):\n    output = {}\n    for k, v in d.items():\n        if isinstance(v, dict):\n            for sub_k, sub_v in flatten(v).items():\n                output[f\"{k}.{sub_k}\"] = sub_v\n        else:\n            output[k] = v\n    return output"
+      }
+    ],
+    "tests": [
+      {
+        "code": "nested_dict = {\n    'a': 1,\n    'b': {\n        'x': 2,\n        'y': {'p': 3, 'q': 4}\n    },\n    'c': {\n        'd': 5,\n        'e': {'f': 6}\n    }\n}\n\nprint(flatten(nested_dict))",
+        "expected": "{'a': 1, 'b.x': 2, 'b.y.p': 3, 'b.y.q': 4, 'c.d': 5, 'c.e.f': 6}"
+      },
+      {
+        "code": "assert flatten({'x': 10, 'y': 20}) == {'x': 10, 'y': 20}\nassert flatten({'a': {'b': {'c': {'d': 42}}}}) == {'a.b.c.d': 42}\nassert flatten({}) == {}",
+        "expected": ""
+      }
+    ]
+  },
+  {
+    "id": "mock2-q12",
+    "mock": "Mock Exam (25A)",
+    "qno": "Q12",
+    "title": "cumulate",
+    "prompt_html": "<div class=\"qtext\"><p>Define a decorator <code>cumulate</code> that</p><ul><li>takes a function that returns a generator object, and</li><li><p>returns a decorated function that returns a decorated generator object that generates the following one-by-one:</p><pre><code class=\"python\">[g0], [g1, g0], [g2, g1, g0], ...</code></pre><p>if the call to the original function with the same arguments returns a generator object that generates the following one-by-one:</p><pre><code class=\"python\">g0, g1, g2, ...</code></pre></li></ul><p>In other words, the decorated version of the generator cumulates the elements generated by the original version in reverse order of generation.</p></div><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">@cumulate\ndef f(n):\n    for i in range(n):\n        yield i\n\ng = f(3)\nprint(next(g))\nprint(next(g))\nprint(next(g))</pre></td><td><pre class=\"tablecell\">[0]\n[1, 0]\n[2, 1, 0]</pre></td></tr></tbody></table>",
+    "starter_code": "# YOUR CODE HERE\n",
+    "error_analysis": "原卷因体能跳过。本质是把 decorator + generator 结合起来。\n关键 pitfall: mutable list aliasing — 如果用 output.insert(0, item); yield output 而不 copy，收集成 list(f(3)) 时前面所有元素都会被改写成最后一个状态。用 output = [item] + output 或 yield output.copy() 即可避免。",
+    "solutions": [
+      {
+        "label": "清晰版",
+        "code": "import functools\n\ndef cumulate(f):\n    @functools.wraps(f)\n    def wrapper(*args, **kwargs):\n        output = []\n        for item in f(*args, **kwargs):\n            output = [item] + output\n            yield output\n    return wrapper"
+      }
+    ],
+    "tests": [
+      {
+        "code": "@cumulate\ndef f(n):\n    for i in range(n):\n        yield i\n\ng = f(3)\nprint(next(g))\nprint(next(g))\nprint(next(g))",
+        "expected": "[0]\n[1, 0]\n[2, 1, 0]"
+      },
+      {
+        "code": "@cumulate\ndef f(n):\n    for i in range(n):\n        yield i\n\nassert list(f(4)) == [[0], [1, 0], [2, 1, 0], [3, 2, 1, 0]]\nassert list(f(0)) == []",
+        "expected": ""
+      },
+      {
+        "code": "@cumulate\ndef seq(start, count, step=1):\n    for i in range(count):\n        yield start + i * step\n\nassert list(seq(10, 3, step=5)) == [[10], [15, 10], [20, 15, 10]]",
+        "expected": ""
+      }
+    ]
+  },
+  {
+    "id": "mock3-q10",
+    "mock": "Mock Exam (24A)",
+    "qno": "Q10",
+    "title": "encode",
+    "prompt_html": "<div class=\"qtext\"><p>For any non-empty string <code>s</code>, we always have</p><pre><code class=\"python\">s == p * i + p[:j]</code></pre><p>for some string <code>p</code>, positive integer <code>i</code>, and a valid index <code>j</code>. Your task is to write a function <code>encode(s)</code> that returns <code>p, i, j</code> for the shortest possible <code>p</code>.</p><p><em>Help:</em><br>- Consider using <code>divmod</code>.</p></div><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">print(encode('aaaa'))\nprint(encode('01010'))\nprint(encode('abcdef'))</pre></td><td><pre class=\"tablecell\">('a', 4, 0)\n('01', 2, 1)\n('abcdef', 1, 0)</pre></td></tr></tbody></table>",
+    "starter_code": "def encode(s):\n    # your code here\n    pass\n",
+    "error_analysis": "原卷未作答。\n核心思路：p 一定是 s 的 prefix s[:k]（k 从 1 到 len(s)）。长度 k 固定后，重复次数 i 和余数 j 由 i, j = divmod(len(s), k) 唯一确定。从小到大枚举 k，第一个满足 s == p * i + p[:j] 的就是 shortest possible p。",
+    "solutions": [
+      {
+        "label": "清晰版 / 官方解答",
+        "code": "def encode(s):\n    for k in range(1, len(s) + 1):\n        p = s[:k]\n        i, j = divmod(len(s), k)\n        if s == p * i + p[:j]:\n            return p, i, j"
+      }
+    ],
+    "tests": [
+      {
+        "code": "print(encode('aaaa'))\nprint(encode('01010'))\nprint(encode('abcdef'))",
+        "expected": "('a', 4, 0)\n('01', 2, 1)\n('abcdef', 1, 0)"
+      },
+      {
+        "code": "assert encode('a') == ('a', 1, 0)\nassert encode('ababab') == ('ab', 3, 0)\nassert encode('abcabca') == ('abc', 2, 1)\nassert encode('abac') == ('abac', 1, 0)",
+        "expected": ""
+      }
+    ]
+  },
+  {
+    "id": "mock3-q12",
+    "mock": "Mock Exam (24A)",
+    "qno": "Q12",
+    "title": "to_generator",
+    "prompt_html": "<div class=\"qtext\"><p>Implement a decorator <code>to_generator(f)</code> that converts a function <code>f</code> into a generator by returning a function <code>wrapper</code> that behaves as follows: When <code>wrapper(*args, **kwargs)</code> is called, it should return a generator object that yields the return values of all possibly recursive calls to <code>f</code>, one by one, in the order they are returned during the execution of <code>f(*args, **kwargs)</code>.</p></div><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">@to_generator\ndef factorial(n):\n    return n * factorial(n - 1) if n &gt; 1 else 1\n\nprint([i for i in factorial(1)])\nprint([i for i in factorial(3)])</pre></td><td><pre class=\"tablecell\">[1]\n[1, 1, 2, 6]</pre></td></tr></tbody></table>",
+    "starter_code": "import functools\n\n\ndef to_generator(f):\n    @functools.wraps(f)\n    def wrapper(*args, **kwargs):\n        # your code here\n        pass\n    return wrapper\n",
+    "error_analysis": "1. 核心坑：只要 wrapper 函数体里写了 yield（哪怕在 if depth == 0 分支里），Python 就会把整个 wrapper 编译成 generator function！于是内层 recursive call factorial(n - 1) 也返回 generator object 而不是 int，引发 TypeError: unsupported operand type(s) for *: 'int' and 'generator'。\n2. 正确做法：wrapper 里不写 yield——内层 call (depth > 0) 直接 return val，最外层 call (depth == 0) 用 generator expression return (x for x in res)。\n3. 特别说明（24A 原卷示例 bug）：factorial(3) 只执行 3 次调用 (1, 2, 6)，但 24A 老师官方代码忘了在顶层 call 结束后清空 output，导致前一次 factorial(1) 的 [1] 泄漏进了 factorial(3) 才印出 [1, 1, 2, 6]。本练习题库按正确语义测试 [1, 2, 6]（每次顶层调用清空 output，不发生 state leak）。",
+    "solutions": [
+      {
+        "label": "按原思路修改的清晰版（正确重置 output，无 state leak）",
+        "code": "import functools\n\n\ndef to_generator(f):\n    depth = 0\n    output = []\n\n    @functools.wraps(f)\n    def wrapper(*args, **kwargs):\n        nonlocal depth\n        depth += 1\n        val = f(*args, **kwargs)\n        output.append(val)\n        depth -= 1\n        if depth > 0:\n            return val\n        res = output.copy()\n        output.clear()\n        return (x for x in res)\n\n    return wrapper"
+      }
+    ],
+    "tests": [
+      {
+        "code": "@to_generator\ndef factorial(n):\n    return n * factorial(n - 1) if n > 1 else 1\n\nprint([i for i in factorial(1)])\nprint([i for i in factorial(3)])",
+        "expected": "[1]\n[1, 2, 6]"
+      },
+      {
+        "code": "@to_generator\ndef factorial(n):\n    return n * factorial(n - 1) if n > 1 else 1\n\ng = factorial(3)\nassert next(g) == 1\nassert next(g) == 2\nassert next(g) == 6",
+        "expected": ""
+      },
+      {
+        "code": "@to_generator\ndef fib(n):\n    return fib(n - 1) + fib(n - 2) if n > 1 else n\n\nassert list(fib(3)) == [1, 0, 1, 1, 2]",
+        "expected": ""
+      }
+    ]
+  }
+]
