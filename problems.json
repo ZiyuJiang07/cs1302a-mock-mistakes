@@ -30,6 +30,12 @@
         "code": "assert is_equivalence_relation({1, 2, 3, 4}, {(1, 1), (2, 2), (3, 3), (4, 4), (1, 2), (2, 1), (3, 4), (4, 3)}) == True\nassert is_equivalence_relation({1, 2, 3}, {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1), (2, 3), (3, 2)}) == False\nassert is_equivalence_relation({1, 2}, {(1, 1), (2, 2), (1, 2)}) == False",
         "expected": ""
       }
+    ],
+    "category": "Set & Logic",
+    "tags": [
+      "set",
+      "relation",
+      "nested loop"
     ]
   },
   {
@@ -60,6 +66,12 @@
         "code": "assert minimal_subsets([{1, 2}, {1, 2}, {1, 2, 3}]) == {frozenset({1, 2})}\nassert minimal_subsets([set(), {1}, {1, 2}]) == {frozenset()}\nassert minimal_subsets([]) == set()",
         "expected": ""
       }
+    ],
+    "category": "Set & Logic",
+    "tags": [
+      "set",
+      "frozenset",
+      "subset"
     ]
   },
   {
@@ -89,6 +101,12 @@
         "code": "assert flatten({'x': 10, 'y': 20}) == {'x': 10, 'y': 20}\nassert flatten({'a': {'b': {'c': {'d': 42}}}}) == {'a.b.c.d': 42}\nassert flatten({}) == {}",
         "expected": ""
       }
+    ],
+    "category": "Dict & Nested Data",
+    "tags": [
+      "dict",
+      "while loop",
+      "recursion"
     ]
   },
   {
@@ -118,6 +136,12 @@
         "code": "@cumulate\ndef seq(start, count, step=1):\n    for i in range(count):\n        yield start + i * step\n\nassert list(seq(10, 3, step=5)) == [[10], [15, 10], [20, 15, 10]]",
         "expected": ""
       }
+    ],
+    "category": "Decorator & Generator",
+    "tags": [
+      "decorator",
+      "generator",
+      "aliasing"
     ]
   },
   {
@@ -143,6 +167,12 @@
         "code": "assert encode('a') == ('a', 1, 0)\nassert encode('ababab') == ('ab', 3, 0)\nassert encode('abcabca') == ('abc', 2, 1)\nassert encode('abac') == ('abac', 1, 0)",
         "expected": ""
       }
+    ],
+    "category": "String & List",
+    "tags": [
+      "string",
+      "slicing",
+      "divmod"
     ]
   },
   {
@@ -172,6 +202,13 @@
         "code": "@to_generator\ndef fib(n):\n    return fib(n - 1) + fib(n - 2) if n > 1 else n\n\nassert list(fib(3)) == [1, 0, 1, 1, 2]",
         "expected": ""
       }
+    ],
+    "category": "Decorator & Generator",
+    "tags": [
+      "decorator",
+      "generator",
+      "nonlocal",
+      "recursion"
     ]
   },
   {
@@ -201,6 +238,12 @@
         "code": "assert count_2_grams(\"hello\") == {}\nassert count_2_grams(\"a\\tb\\na\\nb\") == {\"a\": {\"b\": 2}, \"b\": {\"a\": 1}}\nassert count_2_grams(\"x x x x\") == {\"x\": {\"x\": 3}}",
         "expected": ""
       }
+    ],
+    "category": "Dict & Nested Data",
+    "tags": [
+      "nested dict",
+      "string",
+      "counting"
     ]
   },
   {
@@ -226,6 +269,12 @@
         "code": "a, b = [{}, [], set(), 0], [0, [], set(), {}]\nassert equal_upto_reordering(a, b) == True\nassert a == [{}, [], set(), 0] and b == [0, [], set(), {}]\nassert equal_upto_reordering([1, 1, 2], [1, 2, 2]) == False\nassert equal_upto_reordering([], []) == True",
         "expected": ""
       }
+    ],
+    "category": "String & List",
+    "tags": [
+      "list",
+      "equality",
+      "no mutation"
     ]
   }
 ]
