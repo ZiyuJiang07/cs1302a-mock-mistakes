@@ -9,7 +9,7 @@
 | 1 | Mock Exam (25B) | 2026-11-27 | 95.20 / 100.00 | 1h 26m | 1 | Q9 `is_equivalence_relation` |
 | 2 | Mock Exam (25A) | 2026-11-29 | 77.10 / 100.00 | 1h 15m | 3 | Q9 `minimal_subsets`, Q11 `flatten`, Q12 `cumulate` |
 | 3 | Mock Exam (24A) | 2026-12-03 | 21.00 / 35.00 (Q8–Q12) | 46m | 2 | Q10 `encode`, Q12 `to_generator` *(skipped Q1–Q7)* |
-| 4 | Mock 4（待完成） | — | — | — | — | — |
+| 4 | Mock Exam (23A) | 2026-12-04 | 33.00 / 49.00 (Q3, Q7, Q9–Q12) | 1h 1m | 2 | Q10 `count_2_grams`, Q11 `equal_upto_reordering` *(skipped Q1–Q2, Q4–Q6, Q8)* |
 | 5 | Mock 5（待完成） | — | — | — | — | — |
 | 6 | Mock 6（待完成） | — | — | — | — | — |
 | 7 | Mock 7（待完成） | — | — | — | — | — |
@@ -579,5 +579,141 @@ assert [next(g), next(g), next(g)] == [1, 2, 6]
 2. **Q11 `goldbach_pairs`**：虽然 `from sympy import isprime` 侥幸过了，但考场未必有第三方库 `sympy`，务必记住纯 Python 的 **Sieve of Eratosthenes** 5 行模板（`is_prime = [True] * n` + 从 `i * i` 开始按步长 `i` 标 `False`）。
 3. **Q4 `quadrant`（跳过题提醒）**：`math.isclose(x, 0, abs_tol=1e-9)` 与 `0` 比较时必须显式传 `abs_tol=`。
 4. **Q7 `create_game`（跳过题提醒）**：判断有没有上一次猜测要写 `previous is not None`，不要写 `if previous:`（否则猜 `0` 会被误判为 `False`）。
+
+</details>
+
+
+---
+
+## Mock 4：Mock Exam (23A)
+
+- **得分**：33.00 / 49.00（做 Q3, Q7, Q9, Q10, Q11, Q12；主动 skip Q1–Q2, Q4–Q6, Q8；用时 1 hour 1 min）
+- **原卷复盘页**：[Attempt review](https://dive.cs.cityu.edu.hk/cs1302a-eq/mod/quiz/review.php?attempt=21236&cmid=113)
+
+### 错题 1：Q10 `count_2_grams`（得分：0.00 / 8.00，未写完）
+
+#### 题目描述
+Write a function `count_2_grams(text)` to count the occurrences of 2-grams (two consecutive words) in a string `text`, returning a **nested `dict`**:
+- each outer key $k_1$ is a word from `text` except for the last word,
+- the value $v_1$ is another `dict` mapping each following word $k_2$ to the number of occurrences of $k_2$ following $k_1$.
+
+Words are separated by any whitespace character (`\n`, `\r`, `\t`, `\f`, spaces). No need to treat punctuation differently.
+
+**Example tests**:
+```python
+assert count_2_grams("I do what I do best.") == {
+    "I": {"do": 2},
+    "do": {"what": 1, "best.": 1},
+    "what": {"I": 1},
+}
+```
+
+<details>
+<summary>▸ 展开：卡壳原因 & 解题思路</summary>
+
+- **原提交进度**：已经写对了 `lst = text.split()` 和 `for i in range(len(lst) - 1):`，把相邻两个词拿出来了，但误把它们打包成了 tuple `key1 = (lst[i], lst[i+1])`。
+- **核心思路（2-level nested `dict` counting）**：
+  - 题目要的是两层 nested `dict`：`freq[w1][w2]`，而不是 `freq[(w1, w2)]`。
+  - 每次拿到相邻词 `w1, w2 = words[i], words[i + 1]`，按固定 3 步更新即可：
+    1. 若 `w1 not in freq` → 先初始化外层 `freq[w1] = {}`
+    2. 若 `w2 not in freq[w1]` → 先初始化内层 `freq[w1][w2] = 0`
+    3. `freq[w1][w2] += 1`
+
+</details>
+
+<details>
+<summary>▸ 展开：答案（按原思路修改的清晰版）</summary>
+
+```python
+def count_2_grams(text):
+    words = text.split()
+    freq = {}
+    for i in range(len(words) - 1):
+        w1, w2 = words[i], words[i + 1]
+        if w1 not in freq:
+            freq[w1] = {}
+        if w2 not in freq[w1]:
+            freq[w1][w2] = 0
+        freq[w1][w2] += 1
+    return freq
+```
+
+**Test cases**:
+```python
+assert count_2_grams("I do what I do best.") == {
+    "I": {"do": 2},
+    "do": {"what": 1, "best.": 1},
+    "what": {"I": 1},
+}
+assert count_2_grams("single") == {}
+assert count_2_grams("a\tb\na\nb") == {"a": {"b": 2}, "b": {"a": 1}}
+```
+
+</details>
+
+---
+
+### 错题 2：Q11 `equal_upto_reordering`（得分：0.00 / 8.00，未作答）
+
+#### 题目描述
+Write a function `equal_upto_reordering(l1, l2)` that takes two lists `l1` and `l2`, and returns a boolean indicating whether the two lists are equal up to reordering of items.
+
+**Note**:
+- Use `==` to check equality of items;
+- Do NOT assume items are hashable (cannot put into `set`/`dict`) or comparable by `<` (cannot `sort`);
+- Do NOT mutate the input lists.
+
+**Example tests**:
+```python
+print(equal_upto_reordering([{}, [], set(), 0], [0, [], set(), {}]))  # True
+print(equal_upto_reordering([1, 1], [1]))                             # False
+print(equal_upto_reordering([range(0)], [range(0, 0, 1)]))            # True
+```
+
+<details>
+<summary>▸ 展开：题意拆解 & 解题思路</summary>
+
+- **题意翻译**：不考虑顺序时，两个 `list` 里的元素和出现次数是否完全一致（multiset equality），但元素可能是 `dict` / `list` / `set`（unhashable、无法用 `<` 排序），且不能修改原输入 `l1`、`l2`。
+- **核心思路（copy + 逐个配对消掉）**：
+  1. 先比长度：`if len(l1) != len(l2): return False`；
+  2. 复制一份 `l2_copy = l2.copy()`（保护原 `l2` 不被 mutate）；
+  3. 遍历 `l1` 的每个 `x`：Python `list` 的 `x in l2_copy` 和 `l2_copy.remove(x)` 底层都只依赖 `==`（不需要 hashable 或 `<`），找到就消掉一个，找不到就 `return False`；
+  4. 全部配对成功 → `return True`。
+
+</details>
+
+<details>
+<summary>▸ 展开：答案（清晰版）</summary>
+
+```python
+def equal_upto_reordering(l1, l2):
+    if len(l1) != len(l2):
+        return False
+    l2_copy = l2.copy()
+    for x in l1:
+        if x in l2_copy:
+            l2_copy.remove(x)
+        else:
+            return False
+    return True
+```
+
+**Test cases**:
+```python
+a, b = [{}, [], set(), 0], [0, [], set(), {}]
+assert equal_upto_reordering(a, b) == True
+assert a == [{}, [], set(), 0] and b == [0, [], set(), {}]  # inputs not mutated
+assert equal_upto_reordering([1, 1], [1]) == False
+assert equal_upto_reordering([1, 1, 2], [1, 2, 2]) == False
+assert equal_upto_reordering([range(0)], [range(0, 0, 1)]) == True
+```
+
+</details>
+
+<details>
+<summary>▸ 附注：本套做对题里值得记住的 2 个点（Q3 / Q9）</summary>
+
+1. **Q9 `mdb`（重要隐藏坑！）**：题目要求 return a **generator**，你写了 `return [i for i in S]`（方括号是 `list`，只是恰好测试集用了 `print(*mdb(10))` 才侥幸通过）。务必写成 `yield S[-1]` 或圆括号 generator expression `(i for i in S)`！
+2. **Q3 `count_ones`**：Python 内置 `bin(n)` 直接转二进制字符串，一行 `return bin(n).count("1")` 就能搞定，不用手写 `while` 取余。
 
 </details>

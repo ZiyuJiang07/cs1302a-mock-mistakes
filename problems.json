@@ -173,5 +173,59 @@
         "expected": ""
       }
     ]
+  },
+  {
+    "id": "mock4-q10",
+    "mock": "Mock Exam (23A)",
+    "qno": "Q10",
+    "title": "count_2_grams",
+    "prompt_html": "<div class=\"qtext\"><p>In natural language processing, it is useful to capture the dependencies between consecutive words. Write a function <code>count_2_grams(text)</code> to count the occurrences of 2-grams, i.e., two consecutive words, in a string <code>text</code>.</p><p>For instance, given the <code>text</code>:</p><pre><code>I do what I do best.</code></pre><p>There are five 2-grams:</p><pre><code>1. I do\n2.   do what\n3.      what I\n4.           I do\n5.             do best.</code></pre><p>In particular, the first and fourth 2-grams are the same. The function should return a nested dictionary such as</p><pre><code>{\n    \"I\": {\"do\": 2},\n    \"do\": {\"what\": 1, \"best.\": 1},\n    \"what\": {\"I\": 1},\n}</code></pre><p>where</p><ul><li>each key <span class=\"math\">k<sub>1</sub></span> is a word from <code>text</code> except for the last word (as nothing follows it), and</li><li>the value <span class=\"math\">v<sub>1</sub></span> associated with <span class=\"math\">k<sub>1</sub></span> is another dictionary where<ul><li>each key <span class=\"math\">k<sub>2</sub></span> is a word following <span class=\"math\">k<sub>1</sub></span> in <code>text</code>, and</li><li>the value <span class=\"math\">v<sub>2</sub></span> associated with <span class=\"math\">k<sub>2</sub></span> is the number of occurrences of <span class=\"math\">k<sub>2</sub></span> following <span class=\"math\">k<sub>1</sub></span>.</li></ul></li></ul><p>You may assume <code>text</code> is a non-empty English text with words separated by any whitespace character (including \\n \\r \\t \\f and spaces). There is no need to treat punctuations differently from other characters.</p></div><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">assert count_2_grams(\"I do what I do best.\") == {\n    \"I\": {\"do\": 2},\n    \"do\": {\"what\": 1, \"best.\": 1},\n    \"what\": {\"I\": 1},\n}</pre></td><td><pre class=\"tablecell\"></pre></td></tr></tbody></table>",
+    "starter_code": "def count_2_grams(text):\n    # Your code here\n    pass\n",
+    "error_analysis": "原代码已经写对了 words = text.split() 和 for i in range(len(words) - 1)，卡在把两个词打包成 tuple 而不是构建 2-level nested dict。\n固定 3 步模板：if w1 not in freq: freq[w1] = {} -> if w2 not in freq[w1]: freq[w1][w2] = 0 -> freq[w1][w2] += 1。",
+    "solutions": [
+      {
+        "label": "按原思路修改的清晰版",
+        "code": "def count_2_grams(text):\n    words = text.split()\n    freq = {}\n    for i in range(len(words) - 1):\n        w1, w2 = words[i], words[i + 1]\n        if w1 not in freq:\n            freq[w1] = {}\n        if w2 not in freq[w1]:\n            freq[w1][w2] = 0\n        freq[w1][w2] += 1\n    return freq"
+      },
+      {
+        "label": "老师官方解答 (zip + setdefault)",
+        "code": "def count_2_grams(text):\n    words = text.split()\n    counts = {}\n    for k1, k2 in zip(words[:-1], words[1:]):\n        counts.setdefault(k1, {}).setdefault(k2, 0)\n        counts[k1][k2] += 1\n    return counts"
+      }
+    ],
+    "tests": [
+      {
+        "code": "assert count_2_grams(\"I do what I do best.\") == {\n    \"I\": {\"do\": 2},\n    \"do\": {\"what\": 1, \"best.\": 1},\n    \"what\": {\"I\": 1},\n}",
+        "expected": ""
+      },
+      {
+        "code": "assert count_2_grams(\"hello\") == {}\nassert count_2_grams(\"a\\tb\\na\\nb\") == {\"a\": {\"b\": 2}, \"b\": {\"a\": 1}}\nassert count_2_grams(\"x x x x\") == {\"x\": {\"x\": 3}}",
+        "expected": ""
+      }
+    ]
+  },
+  {
+    "id": "mock4-q11",
+    "mock": "Mock Exam (23A)",
+    "qno": "Q11",
+    "title": "equal_upto_reordering",
+    "prompt_html": "<div class=\"qtext\"><p>Write a Python function named <code>equal_upto_reordering(l1, l2)</code> that</p><ul><li>takes two lists <code>l1</code> and <code>l2</code> as arguments, and</li><li>returns a boolean value that checks whether the lists are equal up to reordering of items.</li></ul><p>Note that:</p><ul><li>You should use <code>==</code> to check equality of items of <code>l1</code> and <code>l2</code>, but</li><li>you should NOT assume the items are hashable or comparable by <code>&lt;</code>, i.e., it may NOT be possible to sort the items.</li><li>The function should NOT mutate the input lists.</li></ul></div><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">print(equal_upto_reordering([{}, [], set(), 0], [0, [], set(), {}]))\nprint(equal_upto_reordering([1, 1], [1]))\nprint(equal_upto_reordering([range(0)], [range(0,0,1)]))</pre></td><td><pre class=\"tablecell\">True\nFalse\nTrue</pre></td></tr></tbody></table>",
+    "starter_code": "def equal_upto_reordering(l1, l2):\n    # Your code here\n    pass\n",
+    "error_analysis": "题意：忽略顺序后两个 list 的元素和出现次数是否完全一致，但元素可能 unhashable 且不能用 < 排序，且不能 mutate 原 input lists。\n核心思路（消消乐）：先比长度，再复制 l2_copy = l2.copy()，遍历 l1 的每个 x，如果 x in l2_copy 就 l2_copy.remove(x)（底层只用 ==），找不到就 return False。",
+    "solutions": [
+      {
+        "label": "清晰版 (copy + in / remove)",
+        "code": "def equal_upto_reordering(l1, l2):\n    if len(l1) != len(l2):\n        return False\n    l2_copy = l2.copy()\n    for x in l1:\n        if x in l2_copy:\n            l2_copy.remove(x)\n        else:\n            return False\n    return True"
+      }
+    ],
+    "tests": [
+      {
+        "code": "print(equal_upto_reordering([{}, [], set(), 0], [0, [], set(), {}]))\nprint(equal_upto_reordering([1, 1], [1]))\nprint(equal_upto_reordering([range(0)], [range(0,0,1)]))",
+        "expected": "True\nFalse\nTrue"
+      },
+      {
+        "code": "a, b = [{}, [], set(), 0], [0, [], set(), {}]\nassert equal_upto_reordering(a, b) == True\nassert a == [{}, [], set(), 0] and b == [0, [], set(), {}]\nassert equal_upto_reordering([1, 1, 2], [1, 2, 2]) == False\nassert equal_upto_reordering([], []) == True",
+        "expected": ""
+      }
+    ]
   }
 ]
