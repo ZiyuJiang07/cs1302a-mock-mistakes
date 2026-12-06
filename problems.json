@@ -276,5 +276,41 @@
       "equality",
       "no mutation"
     ]
+  },
+  {
+    "id": "mock5-q12",
+    "mock": "Mock Exam (22A)",
+    "qno": "Q12",
+    "title": "list_outputs",
+    "category": "Decorator & Generator",
+    "tags": [
+      "decorator",
+      "nonlocal",
+      "recursion",
+      "aliasing"
+    ],
+    "prompt_html": "<div class=\"qtext\"><p>Write a decorator <code>list_outputs(f)</code> that decorates the function <code>f</code> to a function that</p><ul><li>calls <code>f</code> with its argument, but</li><li>returns a <code>list</code> of the values of all its <em>non-recursive</em> calls to <code>f</code> in reverse chronological order.</li></ul></div><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">@list_outputs\ndef factorial(n): return n * factorial(n - 1) if n &gt; 0 else 1\nfor i in range(3): print(factorial(i))</pre></td><td><pre class=\"tablecell\">[1]\n[1, 1]\n[2, 1, 1]</pre></td></tr></tbody></table>",
+    "starter_code": "def list_outputs(f):\n    \"\"\"\n    A decorator that lists the outputs of all non-recursive calls to f in \n    reverse chronological order.\n    \"\"\"\n    # Your code here\n    pass\n",
+    "error_analysis": "1. 只记录 non-recursive calls（depth == 0 的输出），不要在 if depth == 0 外面 append 内层 recursive calls 的值。\n2. 题目要求跨多次外部调用持续累计所有历史 non-recursive outputs，不能清空 res。\n3. reverse chronological order 插最开头用 res = [value] + res（同时避免 mutable list aliasing）或 res.insert(0, value); return res.copy()，不要用 insert(-1, value)（会插到倒数第二个位置）。",
+    "solutions": [
+      {
+        "label": "按原思路修改的清晰版",
+        "code": "import functools\n\n\ndef list_outputs(f):\n    res = []\n    depth = 0\n\n    @functools.wraps(f)\n    def wrapper(*args, **kwargs):\n        nonlocal res, depth\n        depth += 1\n        value = f(*args, **kwargs)\n        depth -= 1\n        if depth == 0:\n            res = [value] + res\n            return res\n        return value\n\n    return wrapper"
+      }
+    ],
+    "tests": [
+      {
+        "code": "@list_outputs\ndef factorial(n): return n * factorial(n - 1) if n > 0 else 1\nfor i in range(3): print(factorial(i))",
+        "expected": "[1]\n[1, 1]\n[2, 1, 1]"
+      },
+      {
+        "code": "@list_outputs\ndef gcd(a, b): return gcd(b, a%b) if b else a\nfor a in range(6, 10):\n    for b in range(6, 10):\n        print(gcd(a, b))",
+        "expected": "[6]\n[1, 6]\n[2, 1, 6]\n[3, 2, 1, 6]\n[1, 3, 2, 1, 6]\n[7, 1, 3, 2, 1, 6]\n[1, 7, 1, 3, 2, 1, 6]\n[1, 1, 7, 1, 3, 2, 1, 6]\n[2, 1, 1, 7, 1, 3, 2, 1, 6]\n[1, 2, 1, 1, 7, 1, 3, 2, 1, 6]\n[8, 1, 2, 1, 1, 7, 1, 3, 2, 1, 6]\n[1, 8, 1, 2, 1, 1, 7, 1, 3, 2, 1, 6]\n[3, 1, 8, 1, 2, 1, 1, 7, 1, 3, 2, 1, 6]\n[1, 3, 1, 8, 1, 2, 1, 1, 7, 1, 3, 2, 1, 6]\n[1, 1, 3, 1, 8, 1, 2, 1, 1, 7, 1, 3, 2, 1, 6]\n[9, 1, 1, 3, 1, 8, 1, 2, 1, 1, 7, 1, 3, 2, 1, 6]"
+      },
+      {
+        "code": "@list_outputs\ndef factorial(n): return n * factorial(n - 1) if n > 0 else 1\nassert [factorial(i) for i in range(3)] == [[1], [1, 1], [2, 1, 1]]",
+        "expected": ""
+      }
+    ]
   }
 ]

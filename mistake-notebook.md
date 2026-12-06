@@ -10,7 +10,7 @@
 | 2 | Mock Exam (25A) | 2026-11-29 | 77.10 / 100.00 | 1h 15m | 3 | Q9 `minimal_subsets`, Q11 `flatten`, Q12 `cumulate` |
 | 3 | Mock Exam (24A) | 2026-12-03 | 21.00 / 35.00 (Q8–Q12) | 46m | 2 | Q10 `encode`, Q12 `to_generator` *(skipped Q1–Q7)* |
 | 4 | Mock Exam (23A) | 2026-12-04 | 33.00 / 49.00 (Q3, Q7, Q9–Q12) | 1h 1m | 2 | Q10 `count_2_grams`, Q11 `equal_upto_reordering` *(skipped Q1–Q2, Q4–Q6, Q8)* |
-| 5 | Mock 5（待完成） | — | — | — | — | — |
+| 5 | Mock Exam (22A) | 2026-12-06 | — *(in progress)* | — | 1 | Q12 `list_outputs` |
 | 6 | Mock 6（待完成） | — | — | — | — | — |
 | 7 | Mock 7（待完成） | — | — | — | — | — |
 
@@ -715,5 +715,90 @@ assert equal_upto_reordering([range(0)], [range(0, 0, 1)]) == True
 
 1. **Q9 `mdb`（重要隐藏坑！）**：题目要求 return a **generator**，你写了 `return [i for i in S]`（方括号是 `list`，只是恰好测试集用了 `print(*mdb(10))` 才侥幸通过）。务必写成 `yield S[-1]` 或圆括号 generator expression `(i for i in S)`！
 2. **Q3 `count_ones`**：Python 内置 `bin(n)` 直接转二进制字符串，一行 `return bin(n).count("1")` 就能搞定，不用手写 `while` 取余。
+
+</details>
+
+
+---
+
+## Mock 5：Mock Exam (22A)
+
+### 错题 1：Q12 `list_outputs`
+
+#### 题目描述
+Write a decorator `list_outputs(f)` that decorates the function `f` to a function that:
+- calls `f` with its argument, but
+- returns a `list` of the values of all its *non-recursive* calls to `f` in reverse chronological order.
+
+**Example tests**:
+```python
+@list_outputs
+def factorial(n): return n * factorial(n - 1) if n > 0 else 1
+for i in range(3): print(factorial(i))
+# [1]
+# [1, 1]
+# [2, 1, 1]
+```
+
+<details>
+<summary>▸ 展开：我的原代码 & 错因分析</summary>
+
+**原代码**：
+```python
+def list_outputs(f):
+    res = []
+    depth = 0
+    def wrapper(*args, **kwargs):
+        nonlocal res, depth
+        depth += 1
+        value = f(*args, **kwargs)
+        depth -= 1
+        res.append(value)
+        if depth == 0:
+            out = [i for i in reversed(res)]
+            res = []
+            return out
+        return value
+    return wrapper
+```
+
+**错因分析**：
+1. **只记录 non-recursive calls（`depth == 0`）**：原代码把 `res.append(value)` 写在 `if depth == 0:` 外面，把内层 recursive calls 的中间值也记进去了。
+2. **不能清空 `res`**：题目要累计**所有**历史 non-recursive calls 的输出（如 `factorial(0) -> [1]`、`factorial(1) -> [1, 1]`、`factorial(2) -> [2, 1, 1]`），不能在 `depth == 0` 时写 `res = []`。
+3. **`insert(-1, value)` 坑**：`insert(index, x)` 是插在 `index` 元素前面，`-1` 是倒数第二个位置；插最开头必须用 `insert(0, value)`（或 `res = [value] + res`，同时避免 mutable `list` aliasing）。
+
+</details>
+
+<details>
+<summary>▸ 展开：答案（按原思路修改的清晰版）</summary>
+
+```python
+import functools
+
+
+def list_outputs(f):
+    res = []
+    depth = 0
+
+    @functools.wraps(f)
+    def wrapper(*args, **kwargs):
+        nonlocal res, depth
+        depth += 1
+        value = f(*args, **kwargs)
+        depth -= 1
+        if depth == 0:
+            res = [value] + res
+            return res
+        return value
+
+    return wrapper
+```
+
+**Test cases**:
+```python
+@list_outputs
+def factorial(n): return n * factorial(n - 1) if n > 0 else 1
+assert [factorial(i) for i in range(3)] == [[1], [1, 1], [2, 1, 1]]
+```
 
 </details>
