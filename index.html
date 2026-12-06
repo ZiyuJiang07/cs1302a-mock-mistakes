@@ -1433,7 +1433,7 @@
       syncEditorHighlight();
     });
 
-    fetch("./problems.json")
+    fetch("./problems.json?v=" + Date.now(), { cache: "no-store" })
       .then((r) => r.json())
       .then((list) => {
         problems = list;
