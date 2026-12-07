@@ -312,5 +312,41 @@
         "expected": ""
       }
     ]
+  },
+  {
+    "id": "mock7-q14",
+    "mock": "Mock Exam (20A)",
+    "qno": "Q14",
+    "title": "catalan",
+    "category": "Recursion & Math",
+    "tags": [
+      "recursion",
+      "for loop",
+      "recurrence",
+      "cache"
+    ],
+    "prompt_html": "<div class=\"qtext\"><p>Catalan number <span class=\"math\">C<sub>n</sub></span> of order <code>n</code> is an integer defined by the following recurrence equation:</p><pre><code>C_0 = 1\nC_n = sum_{i=0}^{n-1} C_i * C_{(n-1)-i}   for n &gt; 0\n    = C_0*C_{n-1} + C_1*C_{n-2} + ... + C_{n-1}*C_0</code></pre><p>Catalan numbers have many engineering applications including computational geometry and cryptography. It counts the number of expressions containing <span class=\"math\">n</span> pairs of parentheses which are correctly matched. For <span class=\"math\">n = 3</span>, there are <span class=\"math\">C<sub>n</sub> = 5</span> such expressions: <code>((()))</code>, <code>(()())</code>, <code>(())()</code>, <code>()(())</code>, <code>()()()</code>.</p><p>Define a recursion <code>catalan</code> that takes a non-negative integer order <code>n</code> and returns the Catalan number of order <code>n</code>. For this question, you may implement the recurrence equation directly without worrying about redundant computations.</p></div><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">print([catalan(n) for n in range(5)])</pre></td><td><pre class=\"tablecell\">[1, 1, 2, 5, 14]</pre></td></tr></tbody></table>",
+    "starter_code": "def catalan(n):\n    # Your code here\n    pass\n",
+    "error_analysis": "卡壳点：没想到 for loop 和 recursion 可以合在一起写。\n当递归分支数量取决于 n 时，直接用 for i in range(n) 在循环里累加 catalan(i) * catalan(n - 1 - i)。\n如果题目要求 efficient implementation（防止 redundant computations），在函数上加 @functools.cache 即可。",
+    "solutions": [
+      {
+        "label": "清晰版 (for loop + recursion)",
+        "code": "def catalan(n):\n    if n == 0:\n        return 1\n    total = 0\n    for i in range(n):\n        total += catalan(i) * catalan(n - 1 - i)\n    return total"
+      },
+      {
+        "label": "简洁版 (sum + generator expression)",
+        "code": "def catalan(n):\n    if n == 0:\n        return 1\n    return sum(catalan(i) * catalan(n - 1 - i) for i in range(n))"
+      }
+    ],
+    "tests": [
+      {
+        "code": "print([catalan(n) for n in range(5)])",
+        "expected": "[1, 1, 2, 5, 14]"
+      },
+      {
+        "code": "assert catalan(0) == 1\nassert catalan(5) == 42\nassert catalan(6) == 132\nassert catalan(7) == 429",
+        "expected": ""
+      }
+    ]
   }
 ]

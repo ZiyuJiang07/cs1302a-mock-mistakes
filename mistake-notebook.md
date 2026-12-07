@@ -12,7 +12,7 @@
 | 4 | Mock Exam (23A) | 2026-12-04 | 33.00 / 49.00 (Q3, Q7, Q9–Q12) | 1h 1m | 2 | Q10 `count_2_grams`, Q11 `equal_upto_reordering` *(skipped Q1–Q2, Q4–Q6, Q8)* |
 | 5 | Mock Exam (22A) | 2026-12-07 | Done (Q7, Q9–Q12) | — | 1 | Q12 `list_outputs` *(skipped Q1–Q6, Q8)* |
 | 6 | Mock 6（待完成） | — | — | — | — | — |
-| 7 | Mock 7（待完成） | — | — | — | — | — |
+| 7 | Mock Exam (20A) | 2026-12-07 | — | — | 1 | Q14 `catalan` |
 
 ---
 
@@ -799,6 +799,60 @@ def list_outputs(f):
 @list_outputs
 def factorial(n): return n * factorial(n - 1) if n > 0 else 1
 assert [factorial(i) for i in range(3)] == [[1], [1, 1], [2, 1, 1]]
+```
+
+</details>
+
+
+---
+
+## Mock 7：Mock Exam (20A)
+
+### 错题 1：Q14 `catalan`
+
+#### 题目描述
+Catalan number $C_n$ of order `n` is an integer defined by the following recurrence equation:
+$$
+C_0 = 1, \qquad C_n = \sum_{i=0}^{n-1} C_i C_{(n-1)-i} \quad \text{for } n > 0
+$$
+Define a recursion `catalan(n)` that takes a non-negative integer order `n` and returns the Catalan number of order `n`. For this question, you may implement the recurrence equation directly without worrying about redundant computations.
+
+**Example tests**:
+```python
+print([catalan(n) for n in range(5)])
+# [1, 1, 2, 5, 14]
+```
+
+<details>
+<summary>▸ 展开：卡壳原因 & 解题思路</summary>
+
+- **卡壳点**：没想到 `for` loop 和 recursion 可以合在一起写。
+- **核心思路**：
+  - 当子问题数量不固定（取决于 `n`）时，在 `for` loop 里直接调用自己 `catalan(i)` 即可；
+  - Base case：`if n == 0: return 1`；
+  - Recursive case：把 $\sum_{i=0}^{n-1} C_i C_{(n-1)-i}$ 直译成 `for i in range(n): total += catalan(i) * catalan(n - 1 - i)`。
+- **进阶大招**：如果考试要求 efficient implementation（不能有 redundant computations），在函数头上加一行 `@functools.cache`（memoization）即可瞬间提速。
+
+</details>
+
+<details>
+<summary>▸ 展开：答案（清晰版）</summary>
+
+```python
+def catalan(n):
+    if n == 0:
+        return 1
+    total = 0
+    for i in range(n):
+        total += catalan(i) * catalan(n - 1 - i)
+    return total
+```
+
+**Test cases**:
+```python
+assert [catalan(n) for n in range(5)] == [1, 1, 2, 5, 14]
+assert catalan(5) == 42
+assert catalan(6) == 132
 ```
 
 </details>
