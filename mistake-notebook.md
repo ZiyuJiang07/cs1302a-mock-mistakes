@@ -10,7 +10,7 @@
 | 2 | Mock Exam (25A) | 2026-11-29 | 77.10 / 100.00 | 1h 15m | 3 | Q9 `minimal_subsets`, Q11 `flatten`, Q12 `cumulate` |
 | 3 | Mock Exam (24A) | 2026-12-03 | 21.00 / 35.00 (Q8–Q12) | 46m | 2 | Q10 `encode`, Q12 `to_generator` *(skipped Q1–Q7)* |
 | 4 | Mock Exam (23A) | 2026-12-04 | 33.00 / 49.00 (Q3, Q7, Q9–Q12) | 1h 1m | 2 | Q10 `count_2_grams`, Q11 `equal_upto_reordering` *(skipped Q1–Q2, Q4–Q6, Q8)* |
-| 5 | Mock Exam (22A) | 2026-12-06 | — *(in progress)* | — | 1 | Q12 `list_outputs` |
+| 5 | Mock Exam (22A) | 2026-12-07 | Done (Q7, Q9–Q12) | — | 1 | Q12 `list_outputs` *(skipped Q1–Q6, Q8)* |
 | 6 | Mock 6（待完成） | — | — | — | — | — |
 | 7 | Mock 7（待完成） | — | — | — | — | — |
 
