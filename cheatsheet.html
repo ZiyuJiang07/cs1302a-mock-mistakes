@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS1302A Final Exam Cheat Sheet</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f6cbd'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'>Py</text></svg>" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --border: #d5dce3;
+      --text: #1d2125;
+      --muted: #5c6670;
+      --accent: #0f6cbd;
+      --accent-soft: #eef6fc;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --warn-text: #9a3412;
+      --tip-bg: #ecfdf5;
+      --tip-border: #86efac;
+      --tip-text: #166534;
+      --code-bg: #f6f8fa;
+      --tok-kw: #cf222e;
+      --tok-builtin: #8250df;
+      --tok-str: #0a3069;
+      --tok-num: #0550ae;
+      --tok-cmt: #6e7781;
+      --tok-dec: #953800;
+      --tok-fn: #6639ba;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    header h1 { font-size: 18px; margin: 0; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .nav-pill {
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-pill:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .nav-pill.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .nav-pill.primary:hover { background: #0c5899; color: #fff; }
+
+    .container {
+      max-width: 960px;
+      margin: 20px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .intro {
+      background: var(--accent-soft);
+      border: 1px solid #b8d8f4;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 14px;
+    }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      scroll-margin-top: 72px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e6ebf1;
+    }
+    .sec-head h2 { margin: 0; font-size: 18px; }
+    .freq-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .freq-badge.hot { background: #fee2e2; color: #991b1b; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 88%;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #c7254e;
+    }
+    pre.code {
+      margin: 8px 0 0 0;
+      padding: 12px 14px;
+      background: var(--code-bg);
+      border: 1px solid #e1e7ed;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    pre.code code { background: none; padding: 0; color: inherit; font-size: inherit; }
+    .tok-kw { color: var(--tok-kw); font-weight: 600; }
+    .tok-builtin { color: var(--tok-builtin); }
+    .tok-str { color: var(--tok-str); }
+    .tok-num { color: var(--tok-num); }
+    .tok-cmt { color: var(--tok-cmt); font-style: italic; }
+    .tok-dec { color: var(--tok-dec); }
+    .tok-fn { color: var(--tok-fn); font-weight: 600; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 10px 0;
+    }
+    th, td {
+      border: 1px solid #dbe2ea;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f3f6f9; font-weight: 700; }
+
+    .callout {
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      margin: 12px 0;
+    }
+    .callout.warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+    .callout.tip {
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      color: var(--tip-text);
+    }
+    .callout strong { display: inline-block; margin-bottom: 2px; }
+    .callout ul { margin: 4px 0 0 0; padding-left: 20px; }
+
+    .sample-q {
+      background: #f8fafc;
+      border: 1px solid #dde4ec;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+    .sample-q-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+    details {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: #fff;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--accent);
+      user-select: none;
+    }
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .chk-item {
+      border: 1px solid #dbe2ea;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fafbfc;
+      font-size: 13.5px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      cursor: pointer;
+    }
+    .chk-item input { margin-top: 3px; cursor: pointer; }
+    .chk-item.checked { background: #ecfdf5; border-color: #86efac; }
+    ul.compact { margin: 6px 0; padding-left: 20px; font-size: 14px; }
+    ul.compact li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CS1302A Final Exam 速记宝典（20A–25B）</h1>
+    <div class="nav-links">
+      <a class="nav-pill" href="#s1">1. Decorator</a>
+      <a class="nav-pill" href="#s2">2. Generator</a>
+      <a class="nav-pill" href="#s3">3. Set</a>
+      <a class="nav-pill" href="#s4">4. Dict</a>
+      <a class="nav-pill" href="#s5">5. Recursion</a>
+      <a class="nav-pill" href="#s6">6. Closure</a>
+      <a class="nav-pill" href="#s7">7. String/List</a>
+      <a class="nav-pill" href="#s8">8. Pitfalls</a>
+      <button class="nav-pill" id="toggleAllBtn" type="button">Expand All</button>
+      <a class="nav-pill primary" href="./index.html">← Mistake Practice</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="intro">
+      <strong>怎么用这份速记页（最后 2 天零压力复习法）：</strong>
+      不用敲代码！每看完一个题型的 <strong>口诀 + Sample Question</strong>，在脑子里过 5 秒思路，再点开 <strong>Show Solution</strong> 核对，最后扫一遍橙色 <strong>你的专属避坑</strong>。过完一遍大概 15–20 分钟，考前早上再刷一遍。
+    </div>
+
+    <!-- SECTION 1 -->
+    <section class="section" id="s1">
+      <div class="sec-head">
+        <h2>1. Decorator + Recursion / State</h2>
+        <span class="freq-badge hot">7 / 7 套全勤 · Q12 必考</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>题干特征</th><th>历年真题</th><th>状态放哪</th><th>能否用 <code>yield</code></th><th>是否清空</th><th><code>return</code> 分流</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>A. 无 recursion</strong></td><td><code>unique_result</code>, <code>cumulate</code></td><td><code>wrapper</code> 里面</td><td>装饰 generator 可以</td><td>自动全新</td><td>普通 <code>return</code> / <code>yield</code></td></tr>
+          <tr><td><strong>B. 带参数 decorator</strong></td><td><code>count_calls_with_args(...)</code>, <code>repeat(n)</code></td><td>3 层嵌套 <code>outer &rarr; decorator &rarr; wrapper</code></td><td>看内层</td><td>看题意</td><td>外层 <code>return decorator</code></td></tr>
+          <tr><td><strong>C. 有 recursion + 跨调用累计</strong></td><td><code>count_calls_with_args</code>, <code>list_outputs</code>, <code>has_recursive_call</code></td><td><code>wrapper</code> 外面 + <code>nonlocal</code></td><td>不能</td><td><strong>不清空</strong></td><td><code>depth == 0</code> 交卷；内层 <code>return val</code></td></tr>
+          <tr><td><strong>D. 有 recursion + 返回 generator</strong></td><td><code>to_generator</code></td><td><code>wrapper</code> 外面 + <code>nonlocal</code></td><td><strong>绝对不能！</strong></td><td><strong><code>depth == 0</code> 清空</strong></td><td><code>depth == 0</code> 返回 <code>(x for x in out)</code>；内层 <code>return val</code></td></tr>
+        </tbody>
+      </table>
+      <div class="callout tip">
+        <strong>核心直觉（<code>depth</code> 的真相）：</strong>
+        <code>depth</code> 是 call stack 当前活跃层数——base case 时 <code>depth</code> 反而最大；全过程只有最外层 <strong>non-recursive call</strong> 彻底结束时 <code>depth == 0</code>。
+        <br>&bull; 收集 <strong>all calls（含 recursive）</strong> &rarr; <code>res.append(val)</code> 放 <code>if depth == 0:</code> <strong>外面</strong>
+        <br>&bull; 只收集 <strong>non-recursive calls</strong> &rarr; <code>res = [val] + res</code> 放 <code>if depth == 0:</code> <strong>里面</strong>
+      </div>
+      <div class="sample-q">
+        <div class="sample-q-title">Sample Question A · <code>to_generator(f)</code> vs <code>list_outputs(f)</code></div>
+        对比：(1) 返回 generator 输出当次所有 recursive calls 的 return values；(2) 返回 list 累计历史上所有 non-recursive calls 的输出（reverse chronological order）。
+        <details>
+          <summary>Show Solution (2-in-1 对照记忆)</summary>
+<pre class="code" data-py>import functools
+
+# 1) All calls (incl. recursive) -> generator, reset per external call
+def to_generator(f):
+    depth = 0
+    res = []
+    @functools.wraps(f)
+    def wrapper(*args, **kwargs):
+        nonlocal depth, res
+        depth += 1
+        val = f(*args, **kwargs)
+        res.append(val)              # outside depth == 0
+        depth -= 1
+        if depth == 0:
+            out = res
+            res = []                 # reset for next external call
+            return (x for x in out)  # generator expression, NOT [...]
+        return val                   # return value to outer recursive call
+    return wrapper
+
+# 2) Non-recursive calls only -> cumulative list in reverse order, NO reset
+def list_outputs(f):
+    depth = 0
+    res = []
+    @functools.wraps(f)
+    def wrapper(*args, **kwargs):
+        nonlocal depth, res
+        depth += 1
+        val = f(*args, **kwargs)
+        depth -= 1
+        if depth == 0:
+            res = [val] + res        # inside depth == 0, no aliasing, no reset
+            return res
+        return val
+    return wrapper</pre>
+        </details>
+      </div>
+      <div class="callout warn">
+        <strong>你的专属避坑：</strong>
+        <ul>
+          <li>永远检查最后一行写了 <code>return wrapper</code>（3 层时还有 <code>return decorator</code>）！</li>
+          <li>有 recursion 时别漏内层 <code>return val</code>，别在 <code>wrapper</code> 里写 <code>yield</code>！</li>
+          <li>插到 list 最开头用 <code>res = [val] + res</code> 或 <code>insert(0, val)</code>，绝不是 <code>insert(-1, val)</code>！</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section" id="s2">
+      <div class="sec-head">
+        <h2>2. Generator &amp; Recurrence Sequence</h2>
+        <span class="freq-badge hot">6 / 7 套出现 · 极高频</span>
+      </div>
+      <ul class="compact">
+        <li><strong>从 <i>x</i><sub>0</sub> 开始（<code>bbs</code>）</strong>：<code>while True: yield x; x = next_x</code>（先 <code>yield</code> 再更新）</li>
+        <li><strong>从 <i>x</i><sub>1</sub> 开始（<code>lcg</code>）</strong>：<code>while True: x = next_x; yield x</code>（先更新再 <code>yield</code>）</li>
+        <li><strong>有限项 DP generator（<code>mdb(m)</code>）</strong>：每 <code>S.append(...)</code> 一项就 <code>yield S[-1]</code>（绝不写 <code>return [i for i in S]</code>）</li>
+        <li><strong>支持 <code>send()</code> 的 generator（<code>approx_pi</code>）</strong>：<code>new_tol = yield total</code> —— 先吐 <code>total</code> 暂停，下次被 <code>next()</code>（收到 <code>None</code>）或 <code>send(v)</code> 叫醒才赋值。</li>
+      </ul>
+      <div class="sample-q">
+        <div class="sample-q-title">Sample Question · <code>approx_pi(tolerance)</code> with <code>send()</code></div>
+        Yield Leibniz series partial sums when <code>abs(term) &lt; tolerance</code>, and allow updating <code>tolerance</code> via <code>g.send(new_tol)</code>.
+        <details>
+          <summary>Show Solution</summary>
+<pre class="code" data-py>def approx_pi(tolerance):
+    i = 0
+    total = 0
+    while True:
+        term = (-1) ** i * 4 / (2 * i + 1)
+        total += term
+        if abs(term) &lt; tolerance:
+            new_tol = yield total
+            if new_tol is not None:
+                tolerance = new_tol
+        i += 1</pre>
+        </details>
+      </div>
+      <div class="callout warn">
+        <strong>你的专属避坑：</strong>看到题干写 <strong>returns a generator</strong>，绝不能返回 <code>[...]</code>（list comprehension）——一定要用 <code>yield</code> 或圆括号 <code>(...)</code>！
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="section" id="s3">
+      <div class="sec-head">
+        <h2>3. Set &amp; Discrete Math Logic</h2>
+        <span class="freq-badge">5 / 7 套出现 · 中难题常客</span>
+      </div>
+      <div class="callout tip">
+        <strong>黄金法则：Direct Definition Translation</strong> &mdash; 看到数学定义直接翻译成 <code>for</code> loop，绝不自己脑补“快捷等价条件”。忘了 method 名考场直接 <code>dir(set)</code> / <code>help(set)</code>！
+      </div>
+      <table>
+        <thead><tr><th>分类</th><th>英文 Methods</th><th>等价 Operators</th><th>是否 in-place</th></tr></thead>
+        <tbody>
+          <tr><td>集合运算（return 新 <code>set</code>）</td><td><code>union</code>, <code>intersection</code>, <code>difference</code>, <code>symmetric_difference</code></td><td><code>|</code>, <code>&amp;</code>, <code>-</code>, <code>^</code></td><td>Not in-place</td></tr>
+          <tr><td>关系判断（return <code>bool</code>）</td><td><code>issubset</code>, <code>issuperset</code>, <code>isdisjoint</code></td><td><code>&lt;=</code>, <code>&gt;=</code>, —</td><td>Not in-place</td></tr>
+          <tr><td>Strict subset / superset</td><td><code>a.issubset(b) and a != b</code></td><td><code>a &lt; b</code>, <code>a &gt; b</code></td><td>Not in-place</td></tr>
+          <tr><td>原地修改（return <code>None</code>）</td><td><code>add</code>, <code>discard</code>, <code>remove</code>, <code>*_update</code></td><td><code>|=</code>, <code>&amp;=</code>, <code>-=</code></td><td><strong>In-place</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="sample-q">
+        <div class="sample-q-title">Sample Question · <code>is_equivalence_relation(S, R)</code> &amp; <code>minimal_subsets(sets)</code></div>
+        用最稳的 direct definition translation 写出这两道经典真题。
+        <details>
+          <summary>Show Solution</summary>
+<pre class="code" data-py>def is_equivalence_relation(S, R):
+    for a, b in R:
+        if a not in S or b not in S:          # domain check (De Morgan: 'or')
+            return False
+    for a in S:                               # reflexivity: loop over S!
+        if (a, a) not in R:
+            return False
+    for a, b in R:                            # symmetry
+        if (b, a) not in R:
+            return False
+    for a, b in R:                            # transitivity
+        for c, d in R:
+            if b == c and (a, d) not in R:
+                return False
+    return True
+
+def minimal_subsets(sets):
+    res = set()
+    for a in sets:
+        is_minimal = True
+        for b in sets:
+            if b.issubset(a) and b != a:      # strict subset check (== a &gt; b)
+                is_minimal = False
+                break
+        if is_minimal:
+            res.add(frozenset(a))             # frozenset is hashable
+    return res</pre>
+        </details>
+      </div>
+      <div class="callout warn">
+        <strong>你的专属避坑：</strong>空 set 是 <code>set()</code> 不是 <code>{}</code>；用 <code>==</code> 不是 <code>is</code>；<code>set</code> 里套 <code>set</code> 必须转 <code>frozenset</code>；De Morgan 拆开写 <code>if a not in S or b not in S:</code>。
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="section" id="s4">
+      <div class="sec-head">
+        <h2>4. Dict Counting, Nested Dict &amp; <code>flatten</code></h2>
+        <span class="freq-badge hot">6 / 7 套出现 · 必考</span>
+      </div>
+      <ul class="compact">
+        <li><strong>1-level counting</strong>（<code>gini_impurity</code>, <code>mode</code>）：<code>counts[x] = counts.get(x, 0) + 1</code></li>
+        <li><strong>2-level nested dict</strong>（<code>count_2_grams</code>）：3 步检查 <code>w1 not in freq</code> &rarr; <code>w2 not in freq[w1]</code> &rarr; <code>+= 1</code></li>
+        <li><strong>任意深度 nested dict（<code>flatten</code>）</strong>：<strong>“不删旧的，每轮建 <code>new_d = {}</code> populate 新的”</strong></li>
+      </ul>
+      <div class="sample-q">
+        <div class="sample-q-title">Sample Question · <code>count_2_grams(text)</code> &amp; <code>flatten(d)</code></div>
+        (1) 统计相邻词 2-grams 返回两层 nested dict；(2) 用 0 recursion 的 <code>while</code> loop 打平任意嵌套 dict。
+        <details>
+          <summary>Show Solution</summary>
+<pre class="code" data-py>def count_2_grams(text):
+    words = text.split()
+    freq = {}
+    for i in range(len(words) - 1):
+        w1, w2 = words[i], words[i + 1]
+        if w1 not in freq:
+            freq[w1] = {}
+        if w2 not in freq[w1]:
+            freq[w1][w2] = 0
+        freq[w1][w2] += 1
+    return freq
+
+def flatten(d):
+    d = d.copy()
+    while any(isinstance(v, dict) for v in d.values()):
+        new_d = {}
+        for k, v in d.items():
+            if isinstance(v, dict):
+                for sub_k, sub_v in v.items():
+                    new_d[f"{k}.{sub_k}"] = sub_v
+            else:
+                new_d[k] = v
+        d = new_d
+    return d</pre>
+        </details>
+      </div>
+      <div class="callout warn">
+        <strong>你的专属避坑：</strong>绝不在 <code>for k in d:</code> 里 <code>del d[k]</code>（会报 <code>RuntimeError: dictionary changed size during iteration</code> 且打乱 key order）！
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section class="section" id="s5">
+      <div class="sec-head">
+        <h2>5. Recursion + Loop &amp; Memoization</h2>
+        <span class="freq-badge">4 / 7 套出现</span>
+      </div>
+      <ul class="compact">
+        <li><strong>分支数取决于 <code>n</code></strong>（如 <code>catalan</code>）&rarr; <strong><code>for</code> loop 和 recursion 可以放一起</strong>！</li>
+        <li><strong>要求 efficient implementation</strong>（大 <code>n</code> 防超时，如 <code>binomial(100, 50)</code>）&rarr; 在函数头上贴一行 <strong><code>@functools.cache</code></strong>，代码零改动秒变高速 DP！</li>
+      </ul>
+      <div class="sample-q">
+        <div class="sample-q-title">Sample Question · <code>binomial(n, k)</code> &amp; <code>catalan(n)</code></div>
+        用 recurrence relation 直接写出高效版 <code>binomial</code> 与 <code>catalan</code>。
+        <details>
+          <summary>Show Solution</summary>
+<pre class="code" data-py>import functools
+
+@functools.cache
+def binomial(n, k):
+    if k &lt; 0 or k &gt; n:
+        return 0
+    if k == 0 or k == n:
+        return 1
+    return binomial(n - 1, k) + binomial(n - 1, k - 1)
+
+@functools.cache
+def catalan(n):
+    if n == 0:
+        return 1
+    total = 0
+    for i in range(n):
+        total += catalan(i) * catalan(n - 1 - i)
+    return total</pre>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section class="section" id="s6">
+      <div class="sec-head">
+        <h2>6. Closure / Higher-Order Function</h2>
+        <span class="freq-badge">Q3–Q7 常考</span>
+      </div>
+      <ul class="compact">
+        <li><strong>Read-only closure</strong>（<code>linear_classifier</code>, <code>spherical_classifier</code>, <code>projectile</code>）：内层直接读外层参数，向量配对用 <code>sum(... for a, b in zip(w, x))</code>。</li>
+        <li><strong>Stateful closure</strong>（<code>create_game</code>）：外层 <code>previous = None</code>，内层 <code>nonlocal previous</code>，判断写 <strong><code>previous is not None</code></strong>（绝不写 <code>if previous:</code>，防 <code>0</code> 被误判成 <code>False</code>）。</li>
+      </ul>
+      <div class="sample-q">
+        <div class="sample-q-title">Sample Question · <code>linear_classifier(w, b)</code> &amp; <code>create_game(secret)</code></div>
+        <details>
+          <summary>Show Solution</summary>
+<pre class="code" data-py>def linear_classifier(w, b):
+    def func(x):
+        z = sum(wi * xi for wi, xi in zip(w, x)) + b
+        return 1 if z &gt;= 0 else 0
+    return func
+
+def create_game(secret):
+    previous = None
+    def game(guess):
+        nonlocal previous
+        if guess == secret:
+            print("correct")
+        elif previous is not None and abs(guess - secret) &lt; abs(previous - secret):
+            print("hot")
+        else:
+            print("cold")
+        previous = guess
+    return game</pre>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section class="section" id="s7">
+      <div class="sec-head">
+        <h2>7. String / List / Slicing &amp; Anti-Off-by-One</h2>
+        <span class="freq-badge hot">6 / 7 套出现</span>
+      </div>
+      <div class="callout tip">
+        <strong>治好 Off-by-One 的 3 条铁律：</strong>
+        <br>1. <strong>Slicing 永不报 <code>IndexError</code></strong>；把 <code>s[:k]</code> 读成 <strong>“取前 <code>k</code> 个字符”</strong>；
+        <br>2. 无缝拼接 <code>s[:k] + s[k:] == s</code>；反转直接 <strong><code>s[::-1]</code></strong>；
+        <br>3. <code>range(n)</code> 遍历 index，<code>range(1, n + 1)</code> 包含终点 <code>n</code>；写完代 <strong><code>len = 1</code></strong> 验 2 秒。
+      </div>
+      <div class="sample-q">
+        <div class="sample-q-title">Sample Question · <code>encode(s)</code> &amp; <code>equal_upto_reordering(l1, l2)</code> &amp; <code>is_palindrome(s)</code></div>
+        <details>
+          <summary>Show Solution</summary>
+<pre class="code" data-py># Shortest prefix p such that s == p * i + p[:j]
+def encode(s):
+    for k in range(1, len(s) + 1):
+        p = s[:k]
+        i, j = divmod(len(s), k)
+        if s == p * i + p[:j]:
+            return p, i, j
+
+# Multiset equality using ONLY == (no hashable, no &lt;, no mutation)
+def equal_upto_reordering(l1, l2):
+    if len(l1) != len(l2):
+        return False
+    for x in l1:
+        if l1.count(x) != l2.count(x):
+            return False
+    return True
+
+# Palindrome ignoring whitespace &amp; punctuation, non-empty alphanumeric
+from string import punctuation, whitespace
+def is_palindrome(s):
+    clean = "".join(c.lower() for c in s if c not in punctuation and c not in whitespace)
+    return clean.isalnum() and clean == clean[::-1]</pre>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section class="section" id="s8">
+      <div class="sec-head">
+        <h2>8. In-Place Mutation, Precision &amp; Sieve 避坑汇总</h2>
+        <span class="freq-badge">考前必扫</span>
+      </div>
+      <table>
+        <thead><tr><th>易错点</th><th>错误写法 ❌</th><th>正确写法 ✅</th></tr></thead>
+        <tbody>
+          <tr><td>in-place method return <code>None</code></td><td><code>res = res.copy().append(i)</code></td><td><code>res = res.copy(); res.append(i)</code> 或 <code>res = [i] + res</code></td></tr>
+          <tr><td><code>list</code> 的 <code>+=</code> vs <code>+</code></td><td><code>res += [i]</code>（in-place，会 aliasing）</td><td><code>res = res + [i]</code>（new object）</td></tr>
+          <tr><td>保序去重（hashable）</td><td><code>if x not in res: res.append(x)</code> (O(<i>n</i><sup>2</sup>))</td><td><code>list(dict.fromkeys(seq))</code> (O(<i>n</i>))</td></tr>
+          <tr><td>整数除法 / 浮点精度</td><td><code>C == (H - 2) / 2</code>、<code>math.floor(a / b)</code>、<code>log(0, 2)</code></td><td><code>H == 2 * C + 2</code>、<code>a // b</code>、<code>while size &gt;= 1024: size //= 1024</code></td></tr>
+          <tr><td><code>math.isclose</code> 和 0 比较</td><td><code>math.isclose(x, 0)</code>（默认 <code>abs_tol=0.0</code>）</td><td><code>math.isclose(x, 0, abs_tol=1e-9)</code></td></tr>
+          <tr><td><code>*args</code> 空参判断</td><td><code>elif args is None:</code>（dead branch）</td><td><code>*args</code> 永远是 <code>tuple</code>，空参为 <code>()</code></td></tr>
+          <tr><td>无第三方库求素数</td><td>赌考场装了 <code>sympy</code></td><td>5 行 Sieve of Eratosthenes（见下）</td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>Show 5-line Sieve of Eratosthenes（求 <code>&lt; n</code> 全部素数）</summary>
+<pre class="code" data-py>def goldbach_pairs(n):
+    is_prime = [True] * n
+    for i in range(2, n):
+        if is_prime[i]:
+            for j in range(i * i, n, i):
+                is_prime[j] = False
+    return [(i, n - i) for i in range(2, n // 2 + 1) if is_prime[i] and is_prime[n - i]]</pre>
+      </details>
+
+      <h3 style="margin:18px 0 6px 0; font-size:15px;">考场提交前 10 秒自检（可点击打勾）</h3>
+      <div class="checklist" id="checklist">
+        <label class="chk-item"><input type="checkbox" /><span>Decorator 末尾写了 <code>return wrapper</code>（3 层还有 <code>return decorator</code>）</span></label>
+        <label class="chk-item"><input type="checkbox" /><span>要求 generator 时用的是 <code>yield</code> 或 <code>(...)</code>，不是 <code>[...]</code></span></label>
+        <label class="chk-item"><input type="checkbox" /><span>测了 edge cases：<code>0</code>、<code>""</code>、<code>[]</code>、<code>{}</code>、<code>set()</code>、<code>len = 1</code></span></label>
+        <label class="chk-item"><input type="checkbox" /><span>没把 <code>.append/.insert/.sort</code> 赋给变量，没边遍历 <code>dict</code> 边 <code>del</code></span></label>
+        <label class="chk-item"><input type="checkbox" /><span><code>previous is not None</code>、<code>abs_tol=1e-9</code>、<code>==</code> 而非 <code>is</code></span></label>
+        <label class="chk-item"><input type="checkbox" /><span>节奏：Q1–Q6 速通拿保底，难题卡 8 分钟先跳保 Q12，忘了 method 直接 <code>dir()</code>/<code>help()</code></span></label>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PY_KEYWORDS = new Set([
+      "False","None","True","and","as","assert","async","await","break","class",
+      "continue","def","del","elif","else","except","finally","for","from","global",
+      "if","import","in","is","lambda","nonlocal","not","or","pass","raise",
+      "return","try","while","with","yield"
+    ]);
+    const PY_BUILTINS = new Set([
+      "abs","all","any","bin","bool","dict","divmod","enumerate","filter","float",
+      "frozenset","int","isinstance","len","list","map","max","min","next","print",
+      "range","repr","reversed","round","set","sorted","str","sum","tuple","type","zip"
+    ]);
+    const PY_TOKEN_RE = /(#[^\n]*)|([fFrRbBuU]{0,2}(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(@[A-Za-z_][A-Za-z0-9_.]*)|\b(def)(\s+)([A-Za-z_][A-Za-z0-9_]*)|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_][A-Za-z0-9_]*)\b/g;
+
+    function esc(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    function highlightPython(code) {
+      let out = "", last = 0;
+      PY_TOKEN_RE.lastIndex = 0;
+      let m;
+      while ((m = PY_TOKEN_RE.exec(code)) !== null) {
+        if (m.index > last) out += esc(code.slice(last, m.index));
+        const [full, cmt, str, dec, defKw, defSp, defName, num, ident] = m;
+        if (cmt) out += `<span class="tok-cmt">${esc(cmt)}</span>`;
+        else if (str) out += `<span class="tok-str">${esc(str)}</span>`;
+        else if (dec) out += `<span class="tok-dec">${esc(dec)}</span>`;
+        else if (defKw) out += `<span class="tok-kw">def</span>${esc(defSp)}<span class="tok-fn">${esc(defName)}</span>`;
+        else if (num) out += `<span class="tok-num">${esc(num)}</span>`;
+        else if (ident) {
+          if (PY_KEYWORDS.has(ident)) out += `<span class="tok-kw">${esc(ident)}</span>`;
+          else if (PY_BUILTINS.has(ident)) out += `<span class="tok-builtin">${esc(ident)}</span>`;
+          else out += esc(ident);
+        } else out += esc(full);
+        last = PY_TOKEN_RE.lastIndex;
+      }
+      if (last < code.length) out += esc(code.slice(last));
+      return out;
+    }
+
+    document.querySelectorAll("pre.code[data-py]").forEach((pre) => {
+      pre.innerHTML = highlightPython(pre.textContent);
+    });
+
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    let allOpen = false;
+    toggleAllBtn.onclick = () => {
+      allOpen = !allOpen;
+      document.querySelectorAll("details").forEach((d) => { d.open = allOpen; });
+      toggleAllBtn.textContent = allOpen ? "Collapse All" : "Expand All";
+    };
+
+    document.querySelectorAll("#checklist input").forEach((cb) => {
+      cb.onchange = () => cb.closest(".chk-item").classList.toggle("checked", cb.checked);
+    });
+  </script>
+</body>
+</html>
