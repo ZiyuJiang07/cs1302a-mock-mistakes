@@ -61,6 +61,8 @@
       top: 0;
       overflow-y: auto;
     }
+    body.focus-mode aside { display: none; }
+    body.focus-mode main { margin: 0 auto; }
     .brand h1 { font-size: 16px; margin: 0; }
     .overall-progress {
       margin-top: 8px;
@@ -275,12 +277,108 @@
 
     main {
       flex: 1;
-      padding: 24px 32px;
+      padding: 20px 32px 28px;
       max-width: 1020px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
+
+    /* Top bar for Random / Focus Mode */
+    .focus-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topbar-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-right: 2px;
+    }
+    .session-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--pass-text);
+      background: var(--green-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .top-select {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+    .btn-random {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-random:hover { background: var(--accent-hover); }
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { background: #f3f5f8; }
+    .focus-notice {
+      font-size: 12px;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 5px;
+      padding: 6px 10px;
+      display: none;
+    }
+    .banner-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pass-next-btn {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pass-next-btn:hover { filter: brightness(0.92); }
 
     /* Moodle CodeRunner formulation card */
     .formulation {
@@ -647,9 +745,12 @@
 <body>
   <aside>
     <div class="brand">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <h1>CS1302A Mistake Practice</h1>
-        <a href="./cheatsheet.html" style="font-size:11.5px; font-weight:600; color:var(--accent); text-decoration:none; background:#eef6fc; border:1px solid #b8d8f4; padding:2px 8px; border-radius:999px; white-space:nowrap;">Cheat Sheet</a>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+        <h1>CS1302A Practice</h1>
+        <div style="display:flex; gap:5px; align-items:center;">
+          <a href="./cheatsheet.html" style="font-size:11.5px; font-weight:600; color:var(--accent); text-decoration:none; background:#eef6fc; border:1px solid #b8d8f4; padding:2px 8px; border-radius:999px; white-space:nowrap;">Cheat Sheet</a>
+          <button class="footer-btn" id="hideSidebarBtn" type="button" style="flex:0; padding:2px 8px; white-space:nowrap;" title="Hide problem bank and enter Focus Mode">Focus</button>
+        </div>
       </div>
       <div class="overall-progress">
         <div class="progress-top">
@@ -684,6 +785,27 @@
   </aside>
 
   <main>
+    <div class="focus-topbar">
+      <div class="topbar-left">
+        <span class="topbar-title">Random Practice</span>
+        <span class="session-pill" id="sessionPill">Session: 0 passed</span>
+        <div class="seg-group" id="randomPoolSeg" title="Random pool">
+          <button class="seg-btn active" data-pool="todo" type="button">Todo</button>
+          <button class="seg-btn" data-pool="all" type="button">All</button>
+          <button class="seg-btn" data-pool="starred" type="button">★</button>
+        </div>
+        <select class="top-select" id="randomTopicSelect" title="Filter random draw by topic">
+          <option value="all">All Topics</option>
+        </select>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-random" id="nextRandomBtn" type="button">Next Random ↻</button>
+        <a class="btn-ghost" href="./cheatsheet.html">Cheat Sheet</a>
+        <button class="btn-ghost" id="toggleBankBtn" type="button">Show Problem Bank</button>
+      </div>
+    </div>
+    <div class="focus-notice" id="focusNotice"></div>
+
     <div class="formulation">
       <div class="header-row">
         <div class="title-group">
@@ -730,6 +852,11 @@
     let current = null;
     let groupMode = localStorage.getItem("cs1302a_group_mode") || "category";
     let filterMode = "all";
+    let focusMode = localStorage.getItem("cs1302a_focus_mode") !== "false";
+    let randomPool = localStorage.getItem("cs1302a_random_pool") || "todo";
+    let randomTopic = localStorage.getItem("cs1302a_random_topic") || "all";
+    const sessionSolvedIds = new Set();
+    const seenRandomIds = new Set();
     const collapsedGroups = new Set();
 
     const draftKey = (id) => `cs1302a_draft_${id}`;
@@ -796,6 +923,12 @@
     const runtimeStatusEl = document.getElementById("runtimeStatus");
     const resultCard = document.getElementById("resultCard");
     const helpersEl = document.getElementById("helpers");
+    const sessionPillEl = document.getElementById("sessionPill");
+    const randomTopicSelectEl = document.getElementById("randomTopicSelect");
+    const nextRandomBtn = document.getElementById("nextRandomBtn");
+    const toggleBankBtn = document.getElementById("toggleBankBtn");
+    const hideSidebarBtn = document.getElementById("hideSidebarBtn");
+    const focusNoticeEl = document.getElementById("focusNotice");
 
     // Pyodide Web Worker manager
     let pyWorker = null;
@@ -1297,11 +1430,18 @@
                 </tr>
               </thead>
             </table>
-            <div class="banner ${allPass ? "pass" : "fail"}">
-              ${allPass ? "Passed all tests!" : "Failed one or more tests."}
+            <div class="banner ${allPass ? "pass" : "fail"} banner-row">
+              <span>${allPass ? "Passed all tests!" : "Failed one or more tests."}</span>
+              ${allPass ? '<button type="button" class="pass-next-btn" id="passNextBtn">Next Random →</button>' : ""}
             </div>
           `;
           resultCard.querySelector("table.coderunner-test-results").appendChild(tbody);
+          if (allPass) {
+            sessionSolvedIds.add(current.id);
+            updateTopbarUI();
+            const passNextBtn = document.getElementById("passNextBtn");
+            if (passNextBtn) passNextBtn.onclick = () => drawRandomProblem();
+          }
         }
         renderRecordHeader();
         renderHelpers();
@@ -1316,6 +1456,105 @@
         }
       }
     }
+
+    // Focus / Random Practice helpers
+    function applyFocusMode() {
+      document.body.classList.toggle("focus-mode", focusMode);
+      toggleBankBtn.textContent = focusMode ? "Show Problem Bank" : "Hide Problem Bank";
+      localStorage.setItem("cs1302a_focus_mode", String(focusMode));
+    }
+
+    function updateTopbarUI() {
+      sessionPillEl.textContent = `Session: ${sessionSolvedIds.size} passed`;
+      document.querySelectorAll("#randomPoolSeg .seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.pool === randomPool);
+      });
+    }
+
+    function populateTopicSelect() {
+      const cats = Array.from(new Set(problems.map((p) => p.category || "Uncategorized")));
+      randomTopicSelectEl.innerHTML = `<option value="all">All Topics</option>` +
+        cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (randomTopic !== "all" && !cats.includes(randomTopic)) {
+        randomTopic = "all";
+      }
+      randomTopicSelectEl.value = randomTopic;
+    }
+
+    function setFocusNotice(msg) {
+      if (!msg) {
+        focusNoticeEl.style.display = "none";
+        focusNoticeEl.textContent = "";
+      } else {
+        focusNoticeEl.style.display = "block";
+        focusNoticeEl.textContent = msg;
+      }
+    }
+
+    function drawRandomProblem() {
+      if (!problems.length) return;
+      const byTopic = problems.filter((p) => randomTopic === "all" || (p.category || "Uncategorized") === randomTopic);
+      const matchPool = (p) => {
+        const rec = getRecord(p.id);
+        if (randomPool === "todo") return rec.status !== "pass";
+        if (randomPool === "starred") return rec.starred;
+        return true;
+      };
+
+      let candidates = byTopic.filter(matchPool);
+      let notice = "";
+      if (candidates.length === 0) {
+        if (randomPool === "starred" && byTopic.length > 0) {
+          notice = "No starred problems in this topic yet — drawing from All in this topic.";
+          candidates = byTopic;
+        } else if (randomPool === "todo" && byTopic.length > 0) {
+          notice = "All Todo problems in this filter are solved! Drawing from All in this topic.";
+          candidates = byTopic;
+        } else {
+          notice = "No matching problems — drawing from entire bank.";
+          candidates = problems.slice();
+        }
+      }
+      setFocusNotice(notice);
+
+      let pool = candidates.filter((p) => !seenRandomIds.has(p.id) && (!current || p.id !== current.id));
+      if (pool.length === 0) {
+        candidates.forEach((p) => seenRandomIds.delete(p.id));
+        pool = candidates.filter((p) => !current || p.id !== current.id);
+        if (pool.length === 0) pool = candidates;
+      }
+
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      seenRandomIds.add(pick.id);
+      selectProblem(pick.id);
+    }
+
+    toggleBankBtn.onclick = () => {
+      focusMode = !focusMode;
+      applyFocusMode();
+    };
+
+    hideSidebarBtn.onclick = () => {
+      focusMode = true;
+      applyFocusMode();
+    };
+
+    nextRandomBtn.onclick = () => drawRandomProblem();
+
+    document.querySelectorAll("#randomPoolSeg .seg-btn").forEach((b) => {
+      b.onclick = () => {
+        randomPool = b.dataset.pool;
+        localStorage.setItem("cs1302a_random_pool", randomPool);
+        updateTopbarUI();
+        drawRandomProblem();
+      };
+    });
+
+    randomTopicSelectEl.onchange = () => {
+      randomTopic = randomTopicSelectEl.value;
+      localStorage.setItem("cs1302a_random_topic", randomTopic);
+      drawRandomProblem();
+    };
 
     // Event bindings
     headerStarBtn.onclick = () => { if (current) toggleStar(current.id); };
@@ -1440,7 +1679,13 @@
       .then((r) => r.json())
       .then((list) => {
         problems = list;
-        if (problems.length > 0) selectProblem(problems[0].id);
+        populateTopicSelect();
+        applyFocusMode();
+        updateTopbarUI();
+        if (problems.length > 0) {
+          if (focusMode) drawRandomProblem();
+          else selectProblem(problems[0].id);
+        }
       });
   </script>
 </body>
