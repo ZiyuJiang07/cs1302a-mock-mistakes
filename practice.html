@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS1302A Mistake Practice</title>
+  <script>if (localStorage.getItem("cs1302a_focus_mode") !== "false") document.documentElement.classList.add("focus-mode");</script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f6cbd'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'>Py</text></svg>" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --moodle-q-bg: #e7f3f5;
+      --moodle-q-border: #b8dce2;
+      --border: #d5dce3;
+      --text: #1d2125;
+      --muted: #5c6670;
+      --accent: #0f6cbd;
+      --accent-hover: #0c5899;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --pass-bg: #d4edda;
+      --pass-row: #ebf7ee;
+      --pass-text: #155724;
+      --fail-bg: #f8d7da;
+      --fail-row: #fdf0f1;
+      --fail-text: #721c24;
+      --star: #eab308;
+      --code-bg: #f6f8fa;
+      --inline-code: #c7254e;
+      /* Python syntax colors */
+      --tok-kw: #cf222e;
+      --tok-builtin: #8250df;
+      --tok-str: #0a3069;
+      --tok-num: #0550ae;
+      --tok-cmt: #6e7781;
+      --tok-dec: #953800;
+      --tok-fn: #6639ba;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Unified Site Navigation */
+    .site-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 0 22px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+    .nav-brand {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 0.12s, color 0.12s;
+    }
+    .nav-tab:hover { background: #f1f5f9; color: var(--text); }
+    .nav-tab.active { background: #eef6fc; color: var(--accent); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: calc(100vh - 52px);
+    }
+
+    /* Sidebar Problem Bank Drawer */
+    aside {
+      width: 295px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: calc(100vh - 52px);
+      position: sticky;
+      top: 52px;
+      overflow-y: auto;
+    }
+    html.focus-mode aside { display: none; }
+    html.focus-mode main { margin: 0 auto; }
+    .brand h1 { font-size: 16px; margin: 0; }
+    .overall-progress {
+      margin-top: 8px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      background: #e5e9ef;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Sidebar controls: Group toggle & Filter pills */
+    .controls-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .seg-group {
+      display: inline-flex;
+      background: #edf1f5;
+      border-radius: 6px;
+      padding: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .group-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .cat-group {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .cat-header {
+      width: 100%;
+      background: #f8fafc;
+      border: none;
+      padding: 9px 11px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .cat-header:hover { background: #f1f5f9; }
+    .cat-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .cat-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .cat-count.done { color: var(--green); }
+    .cat-bar {
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+    .cat-items {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid #eaedf1;
+    }
+    .cat-group.collapsed .cat-items { display: none; }
+
+    .problem-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-bottom: 1px solid #f0f2f5;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    .problem-row:last-child { border-bottom: none; }
+    .problem-row:hover { background: #f8fafc; }
+    .problem-row.active {
+      background: #eaf4fd;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .status-check {
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      cursor: pointer;
+      padding: 0;
+      color: transparent;
+    }
+    .status-check.pass {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .status-check.fail {
+      border-color: #dc2626;
+      color: #dc2626;
+      background: #fef2f2;
+    }
+    .row-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .row-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .pass-pill {
+      color: var(--pass-text);
+      background: var(--green-soft);
+      padding: 0 5px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 10.5px;
+    }
+    .star-btn {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+      color: #cbd5e1;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .star-btn:hover { color: var(--star); }
+    .star-btn.starred { color: var(--star); }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      gap: 6px;
+    }
+    .footer-btn {
+      flex: 1;
+      font-size: 11.5px;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .footer-btn:hover { background: #f3f5f8; color: var(--text); }
+
+    main {
+      flex: 1;
+      padding: 20px 32px 28px;
+      max-width: 1020px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top bar for Random / Focus Mode */
+    .focus-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topbar-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-right: 2px;
+    }
+    .session-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--pass-text);
+      background: var(--green-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .top-select {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+    .btn-random {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-random:hover { background: var(--accent-hover); }
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { background: #f3f5f8; }
+    .focus-notice {
+      font-size: 12px;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 5px;
+      padding: 6px 10px;
+      display: none;
+    }
+    .banner-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pass-next-btn {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pass-next-btn:hover { filter: brightness(0.92); }
+
+    /* Moodle CodeRunner formulation card */
+    .formulation {
+      background: var(--moodle-q-bg);
+      border: 1px solid var(--moodle-q-border);
+      border-radius: 6px;
+      padding: 18px 22px;
+    }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--moodle-q-border);
+    }
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-row h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tag-chip {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--moodle-q-border);
+      color: var(--text);
+    }
+    .tag-chip.cat {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      color: #1e40af;
+    }
+    .record-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.65);
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: 1px solid rgba(184, 220, 226, 0.8);
+    }
+    .record-strip strong { color: var(--text); }
+    .sub-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: #ffffff;
+      border: 1px solid #d5dce3;
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: var(--muted);
+    }
+
+    /* Exact Moodle question text styling */
+    .qtext {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .qtext p { margin: 0 0 10px 0; }
+    .qtext ul { margin: 0 0 12px 0; padding-left: 26px; }
+    .qtext li { margin-bottom: 5px; }
+    .qtext code {
+      font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 87.5%;
+      color: var(--inline-code);
+      word-break: break-word;
+    }
+    .qtext pre {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #cddae0;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 8px 0 10px 0;
+      overflow-x: auto;
+    }
+    .qtext pre code { color: var(--text); font-size: 13.5px; }
+    .qtext .math {
+      font-family: "Times New Roman", "STIX Two Math", Georgia, serif;
+      font-style: italic;
+      font-size: 1.08em;
+      padding: 0 1px;
+    }
+    .for-example-para { margin: 14px 0 8px 0; font-size: 15px; }
+    table.coderunnerexamples {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border: 1px solid #c5cfd6;
+      margin-bottom: 16px;
+    }
+    table.coderunnerexamples th,
+    table.coderunnerexamples td {
+      border: 1px solid #c5cfd6;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.coderunnerexamples th { background: #f0f4f7; font-size: 14px; font-weight: 600; }
+    pre.tablecell {
+      margin: 0;
+      font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .copyable-cell { position: relative; padding-right: 58px !important; }
+    .copy-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 11px;
+      padding: 2px 7px;
+      border: 1px solid #c5cfd6;
+      border-radius: 4px;
+      background: #f8fafc;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #e9eff5; color: var(--text); }
+
+    /* Answer label & Editor */
+    .answer-label-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 6px 0 8px 0;
+      font-size: 14px;
+    }
+    .answer-label-row strong { font-weight: 600; }
+    .penalty-text { color: var(--muted); font-size: 13px; }
+
+    .editor-shell {
+      display: flex;
+      border: 1px solid #bcc6d0;
+      border-radius: 4px;
+      background: #ffffff;
+      overflow: hidden;
+      height: 280px;
+      resize: vertical;
+      min-height: 180px;
+    }
+    .editor-shell:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(15, 108, 189, 0.14);
+    }
+    .gutter {
+      width: 44px;
+      padding: 12px 8px 12px 0;
+      background: #f0f2f5;
+      border-right: 1px solid #d5dce3;
+      color: #7c8794;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.55;
+      text-align: right;
+      user-select: none;
+      overflow: hidden;
+      flex-shrink: 0;
+      white-space: pre;
+    }
+    .editor-stage { position: relative; flex: 1; height: 100%; overflow: hidden; }
+    .editor-layer {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      padding: 12px 14px;
+      border: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.55;
+      letter-spacing: 0;
+      tab-size: 4;
+      white-space: pre;
+      overflow: auto;
+      word-wrap: normal;
+      overflow-wrap: normal;
+    }
+    #highlightLayer { z-index: 1; pointer-events: none; color: var(--text); background: transparent; }
+    textarea#editor {
+      z-index: 2;
+      color: transparent;
+      background: transparent;
+      caret-color: var(--text);
+      resize: none;
+      outline: none;
+      -webkit-text-fill-color: transparent;
+    }
+    textarea#editor::selection {
+      background: rgba(15, 108, 189, 0.22);
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tok-kw { color: var(--tok-kw); font-weight: 600; }
+    .tok-builtin { color: var(--tok-builtin); }
+    .tok-str { color: var(--tok-str); }
+    .tok-num { color: var(--tok-num); }
+    .tok-cmt { color: var(--tok-cmt); font-style: italic; }
+    .tok-dec { color: var(--tok-dec); }
+    .tok-fn { color: var(--tok-fn); font-weight: 600; }
+
+    .toolbar { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary:hover { background: var(--accent-hover); }
+    button.primary:disabled { opacity: 0.6; cursor: wait; }
+    button.secondary {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #bcc6d0;
+      border-radius: 5px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.secondary:hover { background: #f2f5f8; }
+    .hint-key { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+    /* CodeRunner-style feedback card */
+    .feedback-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 20px;
+    }
+    .feedback-title { font-size: 14px; font-weight: 600; margin: 0 0 10px 0; color: var(--muted); }
+    table.coderunner-test-results {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    table.coderunner-test-results th,
+    table.coderunner-test-results td {
+      border: 1px solid #c5cfd6;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.coderunner-test-results th { background: #f0f4f7; font-weight: 600; }
+    tr.r-pass { background: var(--pass-row); }
+    tr.r-fail { background: var(--fail-row); }
+    .mark-cell { width: 38px; text-align: center !important; font-weight: 700; font-size: 15px; }
+    .mark-pass { color: var(--pass-text); }
+    .mark-fail { color: var(--fail-text); }
+
+    .banner { padding: 10px 14px; border-radius: 5px; font-weight: 600; font-size: 14px; }
+    .banner.pass { background: var(--pass-bg); color: var(--pass-text); }
+    .banner.fail { background: var(--fail-bg); color: var(--fail-text); }
+    .error-trace {
+      margin: 10px 0 0 0;
+      padding: 12px;
+      background: var(--fail-row);
+      color: var(--fail-text);
+      border: 1px solid #f1aeb5;
+      border-radius: 5px;
+      white-space: pre-wrap;
+      font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      background: var(--surface);
+    }
+    details + details { margin-top: 10px; }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--accent);
+      user-select: none;
+    }
+    .analysis-text { white-space: pre-wrap; font-size: 13.5px; line-height: 1.6; margin-top: 10px; }
+    .sol-block { margin-top: 12px; }
+    .sol-label { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    pre.code-block {
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--code-bg);
+      border: 1px solid #e1e7ed;
+      border-radius: 5px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .testcase-preview-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .tc-box {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid #dde3ea;
+      border-radius: 5px;
+      padding: 10px 64px 10px 12px;
+    }
+    .tc-meta { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+
+    /* Submission History table */
+    table.history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+    table.history-table th, table.history-table td {
+      border-bottom: 1px solid #e6ebf1;
+      padding: 7px 8px;
+      text-align: left;
+    }
+    table.history-table th { color: var(--muted); font-weight: 600; }
+    .hist-pill {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .hist-pill.pass { background: var(--pass-bg); color: var(--pass-text); }
+    .hist-pill.fail { background: var(--fail-bg); color: var(--fail-text); }
+    .restore-btn {
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+      cursor: pointer;
+      color: var(--accent);
+    }
+    .restore-btn:hover { background: #eef6fc; }
+    .empty-msg { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-left">
+      <a class="nav-brand" href="./index.html">CS1302A</a>
+      <div class="nav-tabs">
+        <a class="nav-tab" href="./index.html">Home</a>
+        <a class="nav-tab active" href="./practice.html">Practice</a>
+        <a class="nav-tab" href="./predicted-exam.html">Predicted Exam</a>
+        <a class="nav-tab" href="./cheatsheet.html">Cheat Sheet</a>
+        <a class="nav-tab" href="./reading-guide.html">Reading Guide</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <button class="btn-ghost" id="toggleBankBtn" type="button">Problem Bank</button>
+    </div>
+  </nav>
+
+  <div class="workspace">
+  <aside>
+    <div class="brand">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+        <h1>Problem Bank</h1>
+        <button class="footer-btn" id="hideSidebarBtn" type="button" style="flex:0; padding:2px 8px;" title="Hide Problem Bank">×</button>
+      </div>
+      <div class="overall-progress">
+        <div class="progress-top">
+          <span id="progressText">0 / 0 Solved</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <div class="seg-group" id="groupModeSeg">
+        <button class="seg-btn active" data-mode="category">By Topic</button>
+        <button class="seg-btn" data-mode="mock">By Mock</button>
+      </div>
+    </div>
+
+    <div class="group-list" id="groupList"></div>
+
+    <div class="sidebar-footer">
+      <button class="footer-btn" id="exportBtn" type="button">Export JSON</button>
+      <button class="footer-btn" id="importBtn" type="button">Import JSON</button>
+      <input type="file" id="importFile" accept=".json" style="display:none;" />
+    </div>
+  </aside>
+
+  <main>
+    <div class="focus-topbar">
+      <div class="topbar-left">
+        <div class="seg-group" id="randomPoolSeg" title="Filter problems">
+          <button class="seg-btn active" data-pool="todo" type="button">Todo</button>
+          <button class="seg-btn" data-pool="all" type="button">All</button>
+          <button class="seg-btn" data-pool="starred" type="button">★</button>
+        </div>
+        <select class="top-select" id="randomTopicSelect" title="Filter by topic">
+          <option value="all">All Topics</option>
+        </select>
+      </div>
+      <div class="topbar-right">
+        <span class="session-pill" id="sessionPill">0 passed</span>
+        <button class="btn-random" id="nextRandomBtn" type="button">Next Random ↻</button>
+      </div>
+    </div>
+    <div class="focus-notice" id="focusNotice"></div>
+
+    <div class="formulation">
+      <div class="header-row">
+        <div class="title-group">
+          <button class="star-btn" id="headerStarBtn" title="Star for review">☆</button>
+          <h2 id="probTitle">Loading...</h2>
+        </div>
+        <div class="meta-badges">
+          <span class="tag-chip cat" id="probCategory"></span>
+          <span class="tag-chip" id="probMeta"></span>
+        </div>
+      </div>
+
+      <div class="record-strip" id="recordStrip"></div>
+
+      <div id="promptContainer"></div>
+
+      <div class="answer-label-row">
+        <strong>Answer:</strong>
+        <span class="penalty-text">(penalty regime: 10, 20, ... %)</span>
+      </div>
+
+      <div class="editor-shell">
+        <div class="gutter" id="gutter">1</div>
+        <div class="editor-stage">
+          <pre class="editor-layer" id="highlightLayer" aria-hidden="true"></pre>
+          <textarea class="editor-layer" id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="primary" id="runBtn" disabled>Loading Python...</button>
+        <button class="secondary" id="resetBtn">Reset</button>
+        <span class="hint-key" id="runtimeStatus">Loading Pyodide runtime... &middot; Cmd/Ctrl + Enter: Check</span>
+      </div>
+    </div>
+
+    <div class="feedback-card" id="resultCard" style="display:none;"></div>
+
+    <div id="helpers"></div>
+  </main>
+  </div>
+
+  <script>
+    let problems = [];
+    let current = null;
+    let groupMode = localStorage.getItem("cs1302a_group_mode") || "category";
+    let focusMode = localStorage.getItem("cs1302a_focus_mode") !== "false";
+    let randomPool = localStorage.getItem("cs1302a_random_pool") || "todo";
+    let filterMode = randomPool;
+    let randomTopic = localStorage.getItem("cs1302a_random_topic") || "all";
+    const sessionSolvedIds = new Set();
+    const seenRandomIds = new Set();
+    const collapsedGroups = new Set();
+
+    const draftKey = (id) => `cs1302a_draft_${id}`;
+    const legacyStatusKey = (id) => `cs1302a_status_${id}`;
+    const recordKey = (id) => `cs1302a_record_${id}`;
+
+    function getRecord(id) {
+      const raw = localStorage.getItem(recordKey(id));
+      if (raw) {
+        try {
+          const r = JSON.parse(raw);
+          return {
+            status: r.status || "todo",
+            starred: !!r.starred,
+            attempts: r.attempts || 0,
+            passCount: r.passCount || 0,
+            lastPracticed: r.lastPracticed || null,
+            history: Array.isArray(r.history) ? r.history : [],
+          };
+        } catch (_) {}
+      }
+      // Migrate legacy status if present
+      const legacy = localStorage.getItem(legacyStatusKey(id));
+      return {
+        status: legacy || "todo",
+        starred: false,
+        attempts: legacy === "pass" ? 1 : 0,
+        passCount: legacy === "pass" ? 1 : 0,
+        lastPracticed: null,
+        history: [],
+      };
+    }
+
+    function saveRecord(id, rec) {
+      localStorage.setItem(recordKey(id), JSON.stringify(rec));
+      localStorage.setItem(legacyStatusKey(id), rec.status);
+    }
+
+    function formatTime(iso) {
+      if (!iso) return "Never";
+      const d = new Date(iso);
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mi = String(d.getMinutes()).padStart(2, "0");
+      return `${mm}/${dd} ${hh}:${mi}`;
+    }
+
+    const groupListEl = document.getElementById("groupList");
+    const progressTextEl = document.getElementById("progressText");
+    const progressPctEl = document.getElementById("progressPct");
+    const progressFillEl = document.getElementById("progressFill");
+    const probTitleEl = document.getElementById("probTitle");
+    const probCategoryEl = document.getElementById("probCategory");
+    const probMetaEl = document.getElementById("probMeta");
+    const headerStarBtn = document.getElementById("headerStarBtn");
+    const recordStripEl = document.getElementById("recordStrip");
+    const promptContainerEl = document.getElementById("promptContainer");
+    const editorEl = document.getElementById("editor");
+    const highlightLayerEl = document.getElementById("highlightLayer");
+    const gutterEl = document.getElementById("gutter");
+    const runBtn = document.getElementById("runBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const runtimeStatusEl = document.getElementById("runtimeStatus");
+    const resultCard = document.getElementById("resultCard");
+    const helpersEl = document.getElementById("helpers");
+    const sessionPillEl = document.getElementById("sessionPill");
+    const randomTopicSelectEl = document.getElementById("randomTopicSelect");
+    const nextRandomBtn = document.getElementById("nextRandomBtn");
+    const toggleBankBtn = document.getElementById("toggleBankBtn");
+    const hideSidebarBtn = document.getElementById("hideSidebarBtn");
+    const focusNoticeEl = document.getElementById("focusNotice");
+
+    // Pyodide Web Worker manager
+    let pyWorker = null;
+    let pyReady = false;
+    let runSeq = 0;
+    let activeJob = null;
+
+    function spawnWorker() {
+      if (pyWorker) pyWorker.terminate();
+      pyReady = false;
+      runBtn.disabled = true;
+      runBtn.textContent = "Loading Python...";
+      runtimeStatusEl.textContent = "Loading Python 3 (Pyodide)...";
+      pyWorker = new Worker("./py-worker.js");
+      pyWorker.onmessage = (e) => {
+        const msg = e.data;
+        if (msg.type === "ready") {
+          pyReady = true;
+          runBtn.disabled = false;
+          runBtn.textContent = "Check";
+          runtimeStatusEl.textContent = "Python 3 Ready · Cmd/Ctrl + Enter: Check · Tab / Shift+Tab: Indent";
+        } else if (msg.type === "init_error") {
+          runtimeStatusEl.textContent = "Failed to load Python runtime: " + msg.error;
+          runBtn.textContent = "Reload Page";
+          runBtn.disabled = false;
+        } else if (msg.type === "result" && activeJob && msg.id === activeJob.id) {
+          clearTimeout(activeJob.timer);
+          const { resolve } = activeJob;
+          activeJob = null;
+          resolve(msg.data);
+        }
+      };
+      pyWorker.onerror = (err) => {
+        if (activeJob) {
+          clearTimeout(activeJob.timer);
+          const { resolve } = activeJob;
+          activeJob = null;
+          resolve({ compile_error: "Worker error: " + (err.message || String(err)), results: [] });
+        }
+      };
+    }
+
+    function runInPyodide(code, tests) {
+      return new Promise((resolve) => {
+        const id = ++runSeq;
+        const timer = setTimeout(() => {
+          if (activeJob && activeJob.id === id) {
+            activeJob = null;
+            spawnWorker();
+            resolve({
+              compile_error: "TimeoutError: Execution exceeded 5 seconds (possible infinite loop).",
+              results: [],
+            });
+          }
+        }, 5000);
+        activeJob = { id, resolve, timer };
+        pyWorker.postMessage({ type: "run", id, code, tests });
+      });
+    }
+
+    spawnWorker();
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = orig; }, 1200);
+      });
+    }
+
+    const PY_KEYWORDS = new Set([
+      "False", "None", "True", "and", "as", "assert", "async", "await",
+      "break", "class", "continue", "def", "del", "elif", "else", "except",
+      "finally", "for", "from", "global", "if", "import", "in", "is",
+      "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try",
+      "while", "with", "yield"
+    ]);
+
+    const PY_BUILTINS = new Set([
+      "abs", "all", "any", "bool", "dict", "divmod", "enumerate", "filter",
+      "float", "frozenset", "int", "isinstance", "len", "list", "map", "max",
+      "min", "next", "print", "range", "repr", "reversed", "round", "set",
+      "sorted", "str", "sum", "tuple", "type", "zip"
+    ]);
+
+    const PY_TOKEN_RE = /(#[^\n]*)|([fFrRbBuU]{0,2}(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(@[A-Za-z_][A-Za-z0-9_.]*)|\b(def)(\s+)([A-Za-z_][A-Za-z0-9_]*)|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_][A-Za-z0-9_]*)\b/g;
+
+    function highlightPython(code) {
+      let out = "";
+      let lastIndex = 0;
+      PY_TOKEN_RE.lastIndex = 0;
+      let m;
+      while ((m = PY_TOKEN_RE.exec(code)) !== null) {
+        if (m.index > lastIndex) {
+          out += escapeHtml(code.slice(lastIndex, m.index));
+        }
+        const [full, cmt, str, dec, defKw, defSp, defName, num, ident] = m;
+        if (cmt) {
+          out += `<span class="tok-cmt">${escapeHtml(cmt)}</span>`;
+        } else if (str) {
+          out += `<span class="tok-str">${escapeHtml(str)}</span>`;
+        } else if (dec) {
+          out += `<span class="tok-dec">${escapeHtml(dec)}</span>`;
+        } else if (defKw) {
+          out += `<span class="tok-kw">def</span>${escapeHtml(defSp)}<span class="tok-fn">${escapeHtml(defName)}</span>`;
+        } else if (num) {
+          out += `<span class="tok-num">${escapeHtml(num)}</span>`;
+        } else if (ident) {
+          if (PY_KEYWORDS.has(ident)) {
+            out += `<span class="tok-kw">${escapeHtml(ident)}</span>`;
+          } else if (PY_BUILTINS.has(ident)) {
+            out += `<span class="tok-builtin">${escapeHtml(ident)}</span>`;
+          } else {
+            out += escapeHtml(ident);
+          }
+        } else {
+          out += escapeHtml(full);
+        }
+        lastIndex = PY_TOKEN_RE.lastIndex;
+      }
+      if (lastIndex < code.length) {
+        out += escapeHtml(code.slice(lastIndex));
+      }
+      return out;
+    }
+
+    function syncEditorHighlight() {
+      const code = editorEl.value;
+      const rendered = highlightPython(code);
+      highlightLayerEl.innerHTML = code.endsWith("\n") ? rendered + " " : rendered;
+      const lineCount = code.split("\n").length;
+      let nums = "";
+      for (let i = 1; i <= lineCount; i++) nums += (i > 1 ? "\n" : "") + i;
+      gutterEl.textContent = nums;
+      syncScroll();
+    }
+
+    function syncScroll() {
+      highlightLayerEl.scrollTop = editorEl.scrollTop;
+      highlightLayerEl.scrollLeft = editorEl.scrollLeft;
+      gutterEl.scrollTop = editorEl.scrollTop;
+    }
+
+    function attachExampleCopyButtons() {
+      promptContainerEl.querySelectorAll("table.coderunnerexamples tbody tr").forEach((tr) => {
+        const firstTd = tr.querySelector("td");
+        const pre = firstTd?.querySelector("pre");
+        if (!firstTd || !pre) return;
+        firstTd.classList.add("copyable-cell");
+        const btn = document.createElement("button");
+        btn.className = "copy-btn";
+        btn.type = "button";
+        btn.textContent = "Copy";
+        const rawText = pre.textContent;
+        btn.onclick = () => copyText(rawText, btn);
+        firstTd.appendChild(btn);
+      });
+    }
+
+    function toggleStar(id) {
+      const rec = getRecord(id);
+      rec.starred = !rec.starred;
+      saveRecord(id, rec);
+      renderSidebar();
+      if (current && current.id === id) renderRecordHeader();
+    }
+
+    function toggleManualCheck(id) {
+      const rec = getRecord(id);
+      rec.status = rec.status === "pass" ? "todo" : "pass";
+      if (rec.status === "pass" && rec.passCount === 0) rec.passCount = 1;
+      saveRecord(id, rec);
+      renderSidebar();
+      if (current && current.id === id) renderRecordHeader();
+    }
+
+    function renderSidebar() {
+      const total = problems.length;
+      const solved = problems.filter((p) => getRecord(p.id).status === "pass").length;
+      const pct = total ? Math.round((solved / total) * 100) : 0;
+      progressTextEl.textContent = `${solved} / ${total} Solved`;
+      progressPctEl.textContent = `${pct}%`;
+      progressFillEl.style.width = `${pct}%`;
+
+      // Update segment buttons active state
+      document.querySelectorAll("#groupModeSeg .seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === groupMode);
+      });
+      document.querySelectorAll("#filterModeSeg .seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === filterMode);
+      });
+
+      // Group problems
+      const groups = new Map();
+      problems.forEach((p) => {
+        const key = groupMode === "category" ? (p.category || "Uncategorized") : p.mock;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(p);
+      });
+
+      groupListEl.innerHTML = "";
+      groups.forEach((items, groupName) => {
+        const visible = items.filter((p) => {
+          const rec = getRecord(p.id);
+          if (filterMode === "todo") return rec.status !== "pass";
+          if (filterMode === "starred") return rec.starred;
+          return true;
+        });
+        if (visible.length === 0) return;
+
+        const groupSolved = items.filter((p) => getRecord(p.id).status === "pass").length;
+        const groupPct = Math.round((groupSolved / items.length) * 100);
+        const groupKey = `${groupMode}:${groupName}`;
+
+        const box = document.createElement("div");
+        box.className = "cat-group" + (collapsedGroups.has(groupKey) ? " collapsed" : "");
+
+        const header = document.createElement("button");
+        header.className = "cat-header";
+        header.type = "button";
+        header.innerHTML = `
+          <div class="cat-header-top">
+            <span>${escapeHtml(groupName)}</span>
+            <span class="cat-count ${groupSolved === items.length ? "done" : ""}">${groupSolved} / ${items.length}</span>
+          </div>
+          <div class="cat-bar"><div class="cat-bar-fill" style="width:${groupPct}%"></div></div>
+        `;
+        header.onclick = () => {
+          if (collapsedGroups.has(groupKey)) collapsedGroups.delete(groupKey);
+          else collapsedGroups.add(groupKey);
+          box.classList.toggle("collapsed");
+        };
+        box.appendChild(header);
+
+        const listDiv = document.createElement("div");
+        listDiv.className = "cat-items";
+
+        visible.forEach((p) => {
+          const rec = getRecord(p.id);
+          const row = document.createElement("div");
+          row.className = "problem-row" + (current && current.id === p.id ? " active" : "");
+
+          const chk = document.createElement("button");
+          chk.type = "button";
+          chk.className = `status-check ${rec.status}`;
+          chk.title = "Toggle solved status";
+          chk.textContent = rec.status === "pass" ? "✓" : rec.status === "fail" ? "×" : "";
+          chk.onclick = (e) => { e.stopPropagation(); toggleManualCheck(p.id); };
+
+          const info = document.createElement("div");
+          info.className = "row-info";
+          const subLabel = groupMode === "category" ? `${p.mock} · ${p.qno}` : `${p.qno} · ${p.category || ""}`;
+          const passBadge = rec.passCount > 0 ? `<span class="pass-pill">×${rec.passCount}</span>` : "";
+          info.innerHTML = `
+            <div class="row-title">${escapeHtml(p.title)}</div>
+            <div class="row-sub"><span>${escapeHtml(subLabel)}</span>${passBadge}</div>
+          `;
+
+          const star = document.createElement("button");
+          star.type = "button";
+          star.className = "star-btn" + (rec.starred ? " starred" : "");
+          star.title = "Star for review";
+          star.textContent = rec.starred ? "★" : "☆";
+          star.onclick = (e) => { e.stopPropagation(); toggleStar(p.id); };
+
+          row.onclick = () => selectProblem(p.id);
+          row.appendChild(chk);
+          row.appendChild(info);
+          row.appendChild(star);
+          listDiv.appendChild(row);
+        });
+
+        box.appendChild(listDiv);
+        groupListEl.appendChild(box);
+      });
+
+      if (!groupListEl.children.length) {
+        groupListEl.innerHTML = `<div class="empty-msg" style="padding:8px;">No problems match this filter.</div>`;
+      }
+    }
+
+    function renderRecordHeader() {
+      if (!current) return;
+      const rec = getRecord(current.id);
+      headerStarBtn.textContent = rec.starred ? "★" : "☆";
+      headerStarBtn.className = "star-btn" + (rec.starred ? " starred" : "");
+      const tagsHtml = (current.tags || []).map((t) => `<span class="sub-tag">${escapeHtml(t)}</span>`).join("");
+      recordStripEl.innerHTML = `
+        <span>Status: <strong>${rec.status === "pass" ? "Solved" : rec.status === "fail" ? "Attempted" : "Todo"}</strong></span>
+        <span>Passed: <strong>${rec.passCount}</strong> / Attempts: <strong>${rec.attempts}</strong></span>
+        <span>Last: <strong>${formatTime(rec.lastPracticed)}</strong></span>
+        <span style="margin-left:auto; display:flex; gap:4px; flex-wrap:wrap;">${tagsHtml}</span>
+      `;
+    }
+
+    function renderHelpers() {
+      if (!current) return;
+      const rec = getRecord(current.id);
+      helpersEl.innerHTML = "";
+
+      // 1. Practice History drawer
+      const histDetails = document.createElement("details");
+      histDetails.innerHTML = `<summary>Show/hide Practice History (${rec.history.length} submissions)</summary>`;
+      if (rec.history.length === 0) {
+        const msg = document.createElement("div");
+        msg.className = "empty-msg";
+        msg.textContent = "No submissions recorded yet. Click Check to run and log your attempt.";
+        histDetails.appendChild(msg);
+      } else {
+        const tbl = document.createElement("table");
+        tbl.className = "history-table";
+        tbl.innerHTML = `<thead><tr><th>Time</th><th>Result</th><th>Tests</th><th>Action</th></tr></thead>`;
+        const tb = document.createElement("tbody");
+        rec.history.forEach((entry) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${formatTime(entry.time)}</td>
+            <td><span class="hist-pill ${entry.passed ? "pass" : "fail"}">${entry.passed ? "Passed" : "Failed"}</span></td>
+            <td>${entry.passNum} / ${entry.total}</td>
+            <td></td>
+          `;
+          const restoreBtn = document.createElement("button");
+          restoreBtn.type = "button";
+          restoreBtn.className = "restore-btn";
+          restoreBtn.textContent = "Load Code";
+          restoreBtn.onclick = () => {
+            editorEl.value = entry.code;
+            localStorage.setItem(draftKey(current.id), entry.code);
+            syncEditorHighlight();
+          };
+          tr.lastElementChild.appendChild(restoreBtn);
+          tb.appendChild(tr);
+        });
+        tbl.appendChild(tb);
+        histDetails.appendChild(tbl);
+      }
+      helpersEl.appendChild(histDetails);
+
+      // 2. All Test Cases
+      const tcDetails = document.createElement("details");
+      tcDetails.innerHTML = `<summary>Show/hide All Test Cases (copy-pasteable)</summary><div class="testcase-preview-list"></div>`;
+      const tcList = tcDetails.querySelector(".testcase-preview-list");
+      current.tests.forEach((t, idx) => {
+        const box = document.createElement("div");
+        box.className = "tc-box";
+        const meta = document.createElement("div");
+        meta.className = "tc-meta";
+        meta.textContent = t.expected ? `Test ${idx + 1} (stdout expected)` : `Test ${idx + 1} (assert)`;
+        const pre = document.createElement("pre");
+        pre.className = "tablecell";
+        pre.innerHTML = highlightPython(t.code);
+        const btn = document.createElement("button");
+        btn.className = "copy-btn";
+        btn.type = "button";
+        btn.textContent = "Copy";
+        btn.onclick = () => copyText(t.code, btn);
+        box.appendChild(meta);
+        box.appendChild(pre);
+        box.appendChild(btn);
+        tcList.appendChild(box);
+      });
+      helpersEl.appendChild(tcDetails);
+
+      // 3. Error Analysis
+      const analysisDetails = document.createElement("details");
+      analysisDetails.innerHTML = `
+        <summary>Show/hide Error Analysis</summary>
+        <div class="analysis-text"></div>
+      `;
+      analysisDetails.querySelector(".analysis-text").textContent = current.error_analysis;
+      helpersEl.appendChild(analysisDetails);
+
+      // 4. Reference Solutions
+      const solDetails = document.createElement("details");
+      solDetails.innerHTML = `<summary>Show/hide question author's / reference solution (Python3)</summary>`;
+      current.solutions.forEach((s) => {
+        const wrap = document.createElement("div");
+        wrap.className = "sol-block";
+        const lbl = document.createElement("div");
+        lbl.className = "sol-label";
+        lbl.textContent = s.label;
+        const pre = document.createElement("pre");
+        pre.className = "code-block";
+        pre.innerHTML = highlightPython(s.code);
+        wrap.appendChild(lbl);
+        wrap.appendChild(pre);
+        solDetails.appendChild(wrap);
+      });
+      helpersEl.appendChild(solDetails);
+    }
+
+    function selectProblem(id) {
+      current = problems.find((p) => p.id === id) || problems[0];
+      if (!current) return;
+      probTitleEl.textContent = `Question ${current.qno.replace(/^Q/, "")} — ${current.title}`;
+      probCategoryEl.textContent = current.category || "General";
+      probMetaEl.textContent = current.mock;
+      promptContainerEl.innerHTML = current.prompt_html;
+      attachExampleCopyButtons();
+
+      const saved = localStorage.getItem(draftKey(current.id));
+      editorEl.value = saved !== null ? saved : current.starter_code;
+      syncEditorHighlight();
+      resultCard.style.display = "none";
+      resultCard.innerHTML = "";
+
+      renderRecordHeader();
+      renderHelpers();
+      renderSidebar();
+    }
+
+    function recordSubmission(problemId, code, passed, passNum, total) {
+      const rec = getRecord(problemId);
+      const now = new Date().toISOString();
+      rec.attempts += 1;
+      if (passed) {
+        rec.passCount += 1;
+        rec.status = "pass";
+      } else if (rec.status !== "pass") {
+        rec.status = "fail";
+      }
+      rec.lastPracticed = now;
+      rec.history.unshift({ time: now, passed, passNum, total, code });
+      if (rec.history.length > 20) rec.history.length = 20;
+      saveRecord(problemId, rec);
+    }
+
+    async function runCheck() {
+      if (!current || !pyReady) return;
+      runBtn.disabled = true;
+      runBtn.textContent = "Checking...";
+      const submittedCode = editorEl.value;
+      try {
+        const data = await runInPyodide(submittedCode, current.tests);
+        resultCard.style.display = "block";
+
+        if (data.compile_error) {
+          recordSubmission(current.id, submittedCode, false, 0, current.tests.length);
+          resultCard.innerHTML = `
+            <div class="feedback-title">Feedback</div>
+            <div class="banner fail">Syntax / Runtime Error</div>
+            <pre class="error-trace">${escapeHtml(data.compile_error)}</pre>
+          `;
+        } else {
+          const passNum = data.results.filter((r) => r.passed).length;
+          const allPass = data.results.length > 0 && passNum === data.results.length;
+          recordSubmission(current.id, submittedCode, allPass, passNum, data.results.length);
+          const tbody = document.createElement("tbody");
+          data.results.forEach((r) => {
+            const tr = document.createElement("tr");
+            tr.className = r.passed ? "r-pass" : "r-fail";
+
+            const tdTest = document.createElement("td");
+            tdTest.className = "copyable-cell";
+            const preTest = document.createElement("pre");
+            preTest.className = "tablecell";
+            preTest.textContent = r.code;
+            const copyBtn = document.createElement("button");
+            copyBtn.className = "copy-btn";
+            copyBtn.type = "button";
+            copyBtn.textContent = "Copy";
+            copyBtn.onclick = () => copyText(r.code, copyBtn);
+            tdTest.appendChild(preTest);
+            tdTest.appendChild(copyBtn);
+
+            const tdExp = document.createElement("td");
+            tdExp.innerHTML = `<pre class="tablecell">${escapeHtml(r.expected)}</pre>`;
+
+            const tdGot = document.createElement("td");
+            tdGot.innerHTML = `<pre class="tablecell">${escapeHtml(r.got)}</pre>`;
+
+            const tdMark = document.createElement("td");
+            tdMark.className = "mark-cell " + (r.passed ? "mark-pass" : "mark-fail");
+            tdMark.textContent = r.passed ? "✓" : "✗";
+
+            tr.appendChild(tdTest);
+            tr.appendChild(tdExp);
+            tr.appendChild(tdGot);
+            tr.appendChild(tdMark);
+            tbody.appendChild(tr);
+          });
+
+          resultCard.innerHTML = `
+            <div class="feedback-title">Feedback</div>
+            <table class="coderunner-test-results">
+              <thead>
+                <tr>
+                  <th>Test</th>
+                  <th>Expected</th>
+                  <th>Got</th>
+                  <th style="width:38px;"></th>
+                </tr>
+              </thead>
+            </table>
+            <div class="banner ${allPass ? "pass" : "fail"} banner-row">
+              <span>${allPass ? "Passed all tests!" : "Failed one or more tests."}</span>
+              ${allPass ? '<button type="button" class="pass-next-btn" id="passNextBtn">Next Random →</button>' : ""}
+            </div>
+          `;
+          resultCard.querySelector("table.coderunner-test-results").appendChild(tbody);
+          if (allPass) {
+            sessionSolvedIds.add(current.id);
+            updateTopbarUI();
+            const passNextBtn = document.getElementById("passNextBtn");
+            if (passNextBtn) passNextBtn.onclick = () => drawRandomProblem();
+          }
+        }
+        renderRecordHeader();
+        renderHelpers();
+        renderSidebar();
+      } catch (err) {
+        resultCard.style.display = "block";
+        resultCard.innerHTML = `<pre class="error-trace">${escapeHtml(err.message)}</pre>`;
+      } finally {
+        if (pyReady) {
+          runBtn.disabled = false;
+          runBtn.textContent = "Check";
+        }
+      }
+    }
+
+    // Focus / Random Practice helpers
+    function applyFocusMode() {
+      document.documentElement.classList.toggle("focus-mode", focusMode);
+      toggleBankBtn.textContent = focusMode ? "Problem Bank" : "Hide Bank";
+      localStorage.setItem("cs1302a_focus_mode", String(focusMode));
+    }
+    applyFocusMode();
+
+    function updateTopbarUI() {
+      sessionPillEl.textContent = `${sessionSolvedIds.size} passed`;
+      document.querySelectorAll("#randomPoolSeg .seg-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.pool === randomPool);
+      });
+    }
+
+    function populateTopicSelect() {
+      const cats = Array.from(new Set(problems.map((p) => p.category || "Uncategorized")));
+      randomTopicSelectEl.innerHTML = `<option value="all">All Topics</option>` +
+        cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (randomTopic !== "all" && !cats.includes(randomTopic)) {
+        randomTopic = "all";
+      }
+      randomTopicSelectEl.value = randomTopic;
+    }
+
+    function setFocusNotice(msg) {
+      if (!msg) {
+        focusNoticeEl.style.display = "none";
+        focusNoticeEl.textContent = "";
+      } else {
+        focusNoticeEl.style.display = "block";
+        focusNoticeEl.textContent = msg;
+      }
+    }
+
+    function drawRandomProblem() {
+      if (!problems.length) return;
+      const byTopic = problems.filter((p) => randomTopic === "all" || (p.category || "Uncategorized") === randomTopic);
+      const matchPool = (p) => {
+        const rec = getRecord(p.id);
+        if (randomPool === "todo") return rec.status !== "pass";
+        if (randomPool === "starred") return rec.starred;
+        return true;
+      };
+
+      let candidates = byTopic.filter(matchPool);
+      let notice = "";
+      if (candidates.length === 0) {
+        if (randomPool === "starred" && byTopic.length > 0) {
+          notice = "No starred problems in this topic yet — drawing from All in this topic.";
+          candidates = byTopic;
+        } else if (randomPool === "todo" && byTopic.length > 0) {
+          notice = "All Todo problems in this filter are solved! Drawing from All in this topic.";
+          candidates = byTopic;
+        } else {
+          notice = "No matching problems — drawing from entire bank.";
+          candidates = problems.slice();
+        }
+      }
+      setFocusNotice(notice);
+
+      let pool = candidates.filter((p) => !seenRandomIds.has(p.id) && (!current || p.id !== current.id));
+      if (pool.length === 0) {
+        candidates.forEach((p) => seenRandomIds.delete(p.id));
+        pool = candidates.filter((p) => !current || p.id !== current.id);
+        if (pool.length === 0) pool = candidates;
+      }
+
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      seenRandomIds.add(pick.id);
+      selectProblem(pick.id);
+    }
+
+    toggleBankBtn.onclick = () => {
+      focusMode = !focusMode;
+      applyFocusMode();
+    };
+
+    hideSidebarBtn.onclick = () => {
+      focusMode = true;
+      applyFocusMode();
+    };
+
+    nextRandomBtn.onclick = () => drawRandomProblem();
+
+    document.querySelectorAll("#randomPoolSeg .seg-btn").forEach((b) => {
+      b.onclick = () => {
+        randomPool = b.dataset.pool;
+        filterMode = randomPool;
+        localStorage.setItem("cs1302a_random_pool", randomPool);
+        updateTopbarUI();
+        renderSidebar();
+        drawRandomProblem();
+      };
+    });
+
+    randomTopicSelectEl.onchange = () => {
+      randomTopic = randomTopicSelectEl.value;
+      localStorage.setItem("cs1302a_random_topic", randomTopic);
+      drawRandomProblem();
+    };
+
+    // Event bindings
+    headerStarBtn.onclick = () => { if (current) toggleStar(current.id); };
+
+    document.querySelectorAll("#groupModeSeg .seg-btn").forEach((b) => {
+      b.onclick = () => {
+        groupMode = b.dataset.mode;
+        localStorage.setItem("cs1302a_group_mode", groupMode);
+        renderSidebar();
+      };
+    });
+
+    // Export / Import JSON progress
+    document.getElementById("exportBtn").onclick = () => {
+      const payload = { exportedAt: new Date().toISOString(), records: {}, drafts: {} };
+      problems.forEach((p) => {
+        payload.records[p.id] = getRecord(p.id);
+        const d = localStorage.getItem(draftKey(p.id));
+        if (d !== null) payload.drafts[p.id] = d;
+      });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "cs1302a-practice-progress.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    const importFileEl = document.getElementById("importFile");
+    document.getElementById("importBtn").onclick = () => importFileEl.click();
+    importFileEl.onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data.records) {
+            Object.entries(data.records).forEach(([id, rec]) => saveRecord(id, rec));
+          }
+          if (data.drafts) {
+            Object.entries(data.drafts).forEach(([id, d]) => localStorage.setItem(draftKey(id), d));
+          }
+          if (current) selectProblem(current.id);
+          else renderSidebar();
+        } catch (err) {
+          alert("Invalid progress JSON file: " + err.message);
+        }
+        importFileEl.value = "";
+      };
+      reader.readAsText(file);
+    };
+
+    editorEl.addEventListener("input", () => {
+      syncEditorHighlight();
+      if (current) localStorage.setItem(draftKey(current.id), editorEl.value);
+    });
+    editorEl.addEventListener("scroll", syncScroll);
+
+    editorEl.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+        e.preventDefault();
+        runCheck();
+        return;
+      }
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const start = editorEl.selectionStart;
+        const end = editorEl.selectionEnd;
+        const val = editorEl.value;
+        if (e.shiftKey) {
+          const lineStart = val.lastIndexOf("\n", start - 1) + 1;
+          const linePrefix = val.slice(lineStart, lineStart + 4);
+          const removeCount = linePrefix.match(/^ {1,4}/)?.[0].length || 0;
+          if (removeCount > 0) {
+            editorEl.value = val.slice(0, lineStart) + val.slice(lineStart + removeCount);
+            editorEl.selectionStart = Math.max(lineStart, start - removeCount);
+            editorEl.selectionEnd = Math.max(lineStart, end - removeCount);
+          }
+        } else {
+          editorEl.value = val.substring(0, start) + "    " + val.substring(end);
+          editorEl.selectionStart = editorEl.selectionEnd = start + 4;
+        }
+        syncEditorHighlight();
+        if (current) localStorage.setItem(draftKey(current.id), editorEl.value);
+        return;
+      }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const start = editorEl.selectionStart;
+        const end = editorEl.selectionEnd;
+        const val = editorEl.value;
+        const lineStart = val.lastIndexOf("\n", start - 1) + 1;
+        const currentLine = val.slice(lineStart, start);
+        const baseIndent = currentLine.match(/^\s*/)[0];
+        const extraIndent = currentLine.trimEnd().endsWith(":") ? "    " : "";
+        const insert = "\n" + baseIndent + extraIndent;
+        editorEl.value = val.slice(0, start) + insert + val.slice(end);
+        editorEl.selectionStart = editorEl.selectionEnd = start + insert.length;
+        syncEditorHighlight();
+        if (current) localStorage.setItem(draftKey(current.id), editorEl.value);
+      }
+    });
+
+    runBtn.addEventListener("click", runCheck);
+    resetBtn.addEventListener("click", () => {
+      if (!current) return;
+      editorEl.value = current.starter_code;
+      localStorage.removeItem(draftKey(current.id));
+      syncEditorHighlight();
+    });
+
+    fetch("./problems.json?v=" + Date.now(), { cache: "no-store" })
+      .then((r) => r.json())
+      .then((list) => {
+        problems = list;
+        populateTopicSelect();
+        applyFocusMode();
+        updateTopbarUI();
+        if (problems.length > 0) {
+          if (focusMode) drawRandomProblem();
+          else selectProblem(problems[0].id);
+        }
+      });
+  </script>
+</body>
+</html>

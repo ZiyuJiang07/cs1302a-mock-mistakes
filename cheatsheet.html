@@ -42,19 +42,35 @@
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 10;
-      padding: 12px 24px;
+      z-index: 20;
+    }
+    .site-nav {
+      padding: 0 22px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 14px;
     }
-    header h1 { font-size: 18px; margin: 0; }
-    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .nav-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
+    .nav-brand { font-size: 15px; font-weight: 800; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .nav-tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; }
+    .nav-tab { font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
+    .nav-tab:hover { background: #f1f5f9; color: var(--text); }
+    .nav-tab.active { background: var(--accent-soft); color: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .sub-bar {
+      border-top: 1px solid #edf1f5;
+      padding: 7px 22px;
+      background: #fafbfc;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
     .nav-pill {
-      font-size: 12.5px;
-      padding: 4px 10px;
+      font-size: 12px;
+      padding: 3px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -62,10 +78,9 @@
       text-decoration: none;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
     .nav-pill:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-    .nav-pill.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .nav-pill.primary:hover { background: #0c5899; color: #fff; }
 
     .container {
       max-width: 960px;
@@ -87,7 +102,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 20px 24px;
-      scroll-margin-top: 72px;
+      scroll-margin-top: 105px;
     }
     .sec-head {
       display: flex;
@@ -227,8 +242,22 @@
 </head>
 <body>
   <header>
-    <h1>CS1302A Final Exam 速记宝典（20A–25B）</h1>
-    <div class="nav-links">
+    <nav class="site-nav">
+      <div class="nav-left">
+        <a class="nav-brand" href="./index.html">CS1302A</a>
+        <div class="nav-tabs">
+          <a class="nav-tab" href="./index.html">Home</a>
+          <a class="nav-tab" href="./practice.html">Practice</a>
+          <a class="nav-tab" href="./predicted-exam.html">Predicted Exam</a>
+          <a class="nav-tab active" href="./cheatsheet.html">Cheat Sheet</a>
+          <a class="nav-tab" href="./reading-guide.html">Reading Guide</a>
+        </div>
+      </div>
+      <div class="nav-right">
+        <button class="nav-pill" id="toggleAllBtn" type="button">Expand All</button>
+      </div>
+    </nav>
+    <div class="sub-bar">
       <a class="nav-pill" href="#s1">1. Decorator</a>
       <a class="nav-pill" href="#s2">2. Generator</a>
       <a class="nav-pill" href="#s3">3. Set</a>
@@ -237,10 +266,6 @@
       <a class="nav-pill" href="#s6">6. Closure</a>
       <a class="nav-pill" href="#s7">7. String/List</a>
       <a class="nav-pill" href="#s8">8. Pitfalls</a>
-      <button class="nav-pill" id="toggleAllBtn" type="button">Expand All</button>
-      <a class="nav-pill" href="./predicted-exam.html" style="border-color:#fdba74; color:#9a3412; background:#fff7ed;">Predicted Exam</a>
-      <a class="nav-pill" href="./reading-guide.html">Reading Guide</a>
-      <a class="nav-pill primary" href="./index.html">← Mistake Practice</a>
     </div>
   </header>
 

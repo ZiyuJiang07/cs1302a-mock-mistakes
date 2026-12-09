@@ -46,23 +46,34 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      padding: 12px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
-    .header-top {
+    .site-nav {
+      padding: 0 22px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 14px;
     }
-    header h1 { font-size: 18px; margin: 0; }
-    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
+    .nav-brand { font-size: 15px; font-weight: 800; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .nav-tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; }
+    .nav-tab { font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 6px; white-space: nowrap; }
+    .nav-tab:hover { background: #f1f5f9; color: var(--text); }
+    .nav-tab.active { background: var(--accent-soft); color: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .sub-bar {
+      border-top: 1px solid #edf1f5;
+      padding: 7px 22px;
+      background: #fafbfc;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
     .nav-pill {
       font-size: 12px;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -73,8 +84,6 @@
       white-space: nowrap;
     }
     .nav-pill:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-    .nav-pill.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .nav-pill.primary:hover { background: #0c5899; color: #fff; }
 
     .container {
       max-width: 980px;
@@ -256,26 +265,32 @@
 </head>
 <body>
   <header>
-    <div class="header-top">
-      <h1>CS1302A Full-Syllabus Reading Guide</h1>
-      <div class="nav-links">
-        <button class="nav-pill" id="toggleAllBtn" type="button">Expand All Traces</button>
-        <a class="nav-pill" href="./predicted-exam.html" style="border-color:#fdba74; color:#9a3412; background:#fff7ed;">Predicted Exam</a>
-        <a class="nav-pill" href="./cheatsheet.html">Quick Cheat Sheet</a>
-        <a class="nav-pill primary" href="./index.html">← Random Practice</a>
+    <nav class="site-nav">
+      <div class="nav-left">
+        <a class="nav-brand" href="./index.html">CS1302A</a>
+        <div class="nav-tabs">
+          <a class="nav-tab" href="./index.html">Home</a>
+          <a class="nav-tab" href="./practice.html">Practice</a>
+          <a class="nav-tab" href="./predicted-exam.html">Predicted Exam</a>
+          <a class="nav-tab" href="./cheatsheet.html">Cheat Sheet</a>
+          <a class="nav-tab active" href="./reading-guide.html">Reading Guide</a>
+        </div>
       </div>
-    </div>
-    <div class="nav-links">
-      <a class="nav-pill" href="#m1">1. Numbers &amp; Bases</a>
-      <a class="nav-pill" href="#m2">2. Logic &amp; None</a>
-      <a class="nav-pill" href="#m3">3. Loops &amp; Comprehensions</a>
-      <a class="nav-pill" href="#m4">4. Strings &amp; Slicing</a>
-      <a class="nav-pill" href="#m5">5. Lists &amp; Aliasing</a>
-      <a class="nav-pill" href="#m6">6. Sets &amp; Discrete Math</a>
-      <a class="nav-pill" href="#m7">7. Dicts &amp; Nested</a>
-      <a class="nav-pill" href="#m8">8. Functions &amp; Recursion</a>
-      <a class="nav-pill" href="#m9">9. Generators &amp; send()</a>
-      <a class="nav-pill" href="#m10">10. Closures &amp; Decorators</a>
+      <div class="nav-right">
+        <button class="nav-pill" id="toggleAllBtn" type="button">Expand All Traces</button>
+      </div>
+    </nav>
+    <div class="sub-bar">
+      <a class="nav-pill" href="#m1">1. Numbers</a>
+      <a class="nav-pill" href="#m2">2. Logic</a>
+      <a class="nav-pill" href="#m3">3. Loops</a>
+      <a class="nav-pill" href="#m4">4. Strings</a>
+      <a class="nav-pill" href="#m5">5. Lists</a>
+      <a class="nav-pill" href="#m6">6. Sets</a>
+      <a class="nav-pill" href="#m7">7. Dicts</a>
+      <a class="nav-pill" href="#m8">8. Recursion</a>
+      <a class="nav-pill" href="#m9">9. Generators</a>
+      <a class="nav-pill" href="#m10">10. Decorators</a>
     </div>
   </header>
 
