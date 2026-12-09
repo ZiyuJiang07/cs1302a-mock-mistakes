@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CS1302A Mistake Practice</title>
+  <script>if (localStorage.getItem("cs1302a_focus_mode") !== "false") document.documentElement.classList.add("focus-mode");</script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f6cbd'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'>Py</text></svg>" />
   <style>
     :root {
@@ -61,8 +62,8 @@
       top: 0;
       overflow-y: auto;
     }
-    body.focus-mode aside { display: none; }
-    body.focus-mode main { margin: 0 auto; }
+    html.focus-mode aside { display: none; }
+    html.focus-mode main { margin: 0 auto; }
     .brand h1 { font-size: 16px; margin: 0; }
     .overall-progress {
       margin-top: 8px;
@@ -1463,10 +1464,11 @@
 
     // Focus / Random Practice helpers
     function applyFocusMode() {
-      document.body.classList.toggle("focus-mode", focusMode);
+      document.documentElement.classList.toggle("focus-mode", focusMode);
       toggleBankBtn.textContent = focusMode ? "Show Problem Bank" : "Hide Problem Bank";
       localStorage.setItem("cs1302a_focus_mode", String(focusMode));
     }
+    applyFocusMode();
 
     function updateTopbarUI() {
       sessionPillEl.textContent = `Session: ${sessionSolvedIds.size} passed`;
