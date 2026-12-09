@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS1302A Complete Reading Guide &amp; Code Examples</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f6cbd'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'>Py</text></svg>" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --border: #d5dce3;
+      --text: #1d2125;
+      --muted: #5c6670;
+      --accent: #0f6cbd;
+      --accent-soft: #eef6fc;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --warn-text: #9a3412;
+      --tip-bg: #ecfdf5;
+      --tip-border: #86efac;
+      --tip-text: #166534;
+      --bad-bg: #fef2f2;
+      --bad-border: #fca5a5;
+      --bad-text: #991b1b;
+      --code-bg: #f6f8fa;
+      --tok-kw: #cf222e;
+      --tok-builtin: #8250df;
+      --tok-str: #0a3069;
+      --tok-num: #0550ae;
+      --tok-cmt: #6e7781;
+      --tok-dec: #953800;
+      --tok-fn: #6639ba;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header h1 { font-size: 18px; margin: 0; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav-pill {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-pill:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .nav-pill.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .nav-pill.primary:hover { background: #0c5899; color: #fff; }
+
+    .container {
+      max-width: 980px;
+      margin: 20px auto 70px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .intro {
+      background: var(--accent-soft);
+      border: 1px solid #b8d8f4;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 14px;
+    }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 26px;
+      scroll-margin-top: 105px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e6ebf1;
+    }
+    .sec-head h2 { margin: 0; font-size: 19px; }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .badge.hot { background: #fee2e2; color: #991b1b; }
+
+    h3 {
+      margin: 18px 0 8px 0;
+      font-size: 15.5px;
+      color: #0f172a;
+    }
+    p { margin: 0 0 10px 0; font-size: 14.5px; }
+    ul.compact { margin: 6px 0 12px 0; padding-left: 22px; font-size: 14.5px; }
+    ul.compact li { margin-bottom: 5px; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 87.5%;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #c7254e;
+    }
+    .code-wrap {
+      position: relative;
+      margin: 8px 0 14px 0;
+    }
+    .code-caption {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    pre.code {
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--code-bg);
+      border: 1px solid #e1e7ed;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    pre.code code { background: none; padding: 0; color: inherit; font-size: inherit; }
+    .copy-btn {
+      font-size: 11px;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #f1f5f9; color: var(--text); }
+
+    .tok-kw { color: var(--tok-kw); font-weight: 600; }
+    .tok-builtin { color: var(--tok-builtin); }
+    .tok-str { color: var(--tok-str); }
+    .tok-num { color: var(--tok-num); }
+    .tok-cmt { color: var(--tok-cmt); font-style: italic; }
+    .tok-dec { color: var(--tok-dec); }
+    .tok-fn { color: var(--tok-fn); font-weight: 600; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+      margin: 10px 0 14px 0;
+    }
+    .card-bad {
+      background: var(--bad-bg);
+      border: 1px solid var(--bad-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .card-good {
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .card-label {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card-bad .card-label { color: var(--bad-text); }
+    .card-good .card-label { color: var(--tip-text); }
+
+    .callout {
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      margin: 12px 0;
+    }
+    .callout.warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+    .callout.tip {
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      color: var(--tip-text);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 10px 0 14px 0;
+    }
+    th, td {
+      border: 1px solid #dbe2ea;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f3f6f9; font-weight: 700; }
+
+    details {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 12px;
+      background: #fafbfd;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--accent);
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <h1>CS1302A Full-Syllabus Reading Guide</h1>
+      <div class="nav-links">
+        <button class="nav-pill" id="toggleAllBtn" type="button">Expand All Traces</button>
+        <a class="nav-pill" href="./cheatsheet.html">Quick Cheat Sheet</a>
+        <a class="nav-pill primary" href="./index.html">← Random Practice</a>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a class="nav-pill" href="#m1">1. Numbers &amp; Bases</a>
+      <a class="nav-pill" href="#m2">2. Logic &amp; None</a>
+      <a class="nav-pill" href="#m3">3. Loops &amp; Comprehensions</a>
+      <a class="nav-pill" href="#m4">4. Strings &amp; Slicing</a>
+      <a class="nav-pill" href="#m5">5. Lists &amp; Aliasing</a>
+      <a class="nav-pill" href="#m6">6. Sets &amp; Discrete Math</a>
+      <a class="nav-pill" href="#m7">7. Dicts &amp; Nested</a>
+      <a class="nav-pill" href="#m8">8. Functions &amp; Recursion</a>
+      <a class="nav-pill" href="#m9">9. Generators &amp; send()</a>
+      <a class="nav-pill" href="#m10">10. Closures &amp; Decorators</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="intro">
+      <strong>考前通读用法：</strong>这份 Reading Guide 覆盖 CS1302A 从基础语法到高阶函数的全部 10 个模块，配齐了可直接照抄/套用的 <code>code example</code> 和“常见翻车对照”。每读完一个小节，可以先看代码在脑子里口算输出，再展开底下的 <strong>Trace It / Check Answer</strong> 核对。
+    </div>
+
+    <!-- MODULE 1 -->
+    <section class="section" id="m1">
+      <div class="sec-head">
+        <h2>Module 1. Numbers, Integer Division, Precision &amp; Base Conversion</h2>
+        <span class="badge">Foundations</span>
+      </div>
+
+      <h3>1.1 Exact Integer Arithmetic vs Float Drift</h3>
+      <ul class="compact">
+        <li>Python 的 <code>int</code> 支持任意大整数（无 overflow），而 <code>float</code> 是 IEEE 754 二进制浮点（只有约 15–17 位有效数字）。</li>
+        <li>只要题目说 <em>without precision error</em> 或输入全是整数，尽量全程用 <code>//</code>、<code>%</code>、<code>*</code>，不用 <code>/</code> 或 <code>math.floor()</code>。</li>
+        <li><strong>Operator precedence</strong>：<code>**</code> 优先级最高且<strong>右结合</strong>（<code>2 ** 3 ** 2 == 512</code>）；注意负号：<code>-3 ** 2 == -9</code>，而 <code>(-3) ** 2 == 9</code>。</li>
+      </ul>
+
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 1.1: Floor, Ceiling &amp; Exact Integer Equality</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>def ceil_div(a, b):
+    # Ceiling division for integers without float precision error
+    return -(-a // b)
+
+def chicken_rabbit(heads, legs):
+    # Solve C + R = heads, 2*C + 4*R = legs using integers only
+    # 2*R = legs - 2*heads  =>  check parity and bounds first
+    if legs &lt; 2 * heads or (legs - 2 * heads) % 2 != 0:
+        return None
+    rabbits = (legs - 2 * heads) // 2
+    chickens = heads - rabbits
+    if chickens &lt; 0 or rabbits &lt; 0:
+        return None
+    return (chickens, rabbits)
+
+assert ceil_div(7, 3) == 3
+assert ceil_div(6, 3) == 2
+assert chicken_rabbit(35, 94) == (23, 12)</pre>
+      </div>
+
+      <h3>1.2 Floating-Point Comparison &amp; Safe Unit Scaling</h3>
+      <div class="grid-2">
+        <div class="card-bad">
+          <div class="card-label">❌ Common Trap</div>
+          <pre class="code" data-py>import math
+print(0.1 + 0.2 == 0.3)      # False!
+print(math.isclose(1e-12, 0)) # False! abs_tol defaults to 0.0
+# math.log(0, 1024)           # ValueError when size == 0</pre>
+        </div>
+        <div class="card-good">
+          <div class="card-label">✅ Safe Pattern</div>
+          <pre class="code" data-py>import math
+assert math.isclose(0.1 + 0.2, 0.3)
+assert math.isclose(1e-12, 0, abs_tol=1e-9)
+
+def human_kib(size):
+    units = ["B", "KiB", "MiB", "GiB"]
+    idx = 0
+    while size &gt;= 1024 and idx &lt; len(units) - 1:
+        size //= 1024
+        idx += 1
+    return f"{size} {units[idx]}"
+
+assert human_kib(0) == "0 B"
+assert human_kib(2048) == "2 KiB"</pre>
+        </div>
+      </div>
+
+      <h3>1.3 Base Conversion &amp; Two's Complement</h3>
+      <p>任何进制拆分都可以用 <code>while</code> / <code>for</code> + <code>divmod(x, base)</code> 从最低位往最高位拿余数。对于 <code>n</code>-bit Two's Complement（范围 $[-2^{n-1}, 2^{n-1})$），负数 $x$ 的编码直接等价于正整数 $2^n + x$ 的无符号二进制。</p>
+
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 1.2: Base-b Conversion &amp; n-bit Two's Complement</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>def to_base(num, base):
+    if num == 0:
+        return "0"
+    digits = "0123456789ABCDEF"
+    out = ""
+    while num &gt; 0:
+        num, rem = divmod(num, base)
+        out = digits[rem] + out
+    return out
+
+def int_to_twos_complement(x, n):
+    bound = 2 ** (n - 1)
+    if not (-bound &lt;= x &lt; bound):
+        return None
+    if x &lt; 0:
+        x = 2 ** n + x
+    res = ""
+    for _ in range(n):
+        res = str(x % 2) + res
+        x //= 2
+    return res
+
+assert to_base(255, 16) == "FF"
+assert int_to_twos_complement(-1, 4) == "1111"
+assert int_to_twos_complement(-8, 4) == "1000"
+assert int_to_twos_complement(8, 4) is None</pre>
+      </div>
+    </section>
+
+    <!-- MODULE 2 -->
+    <section class="section" id="m2">
+      <div class="sec-head">
+        <h2>Module 2. Booleans, <code>None</code>, Identity vs Equality &amp; Control Flow</h2>
+        <span class="badge">High Pitfall Rate</span>
+      </div>
+
+      <h3>2.1 Truthy / Falsy vs <code>is None</code></h3>
+      <ul class="compact">
+        <li>Python 中为 <strong>Falsy</strong> 的值：<code>False</code>, <code>None</code>, <code>0</code>, <code>0.0</code>, <code>""</code>, <code>[]</code>, <code>()</code>, <code>{}</code>, <code>set()</code>。</li>
+        <li>只要合法输入可能包含 <code>0</code> 或 <code>""</code>，检查“是否为空/未初始化”<strong>必须写 <code>x is None</code> / <code>x is not None</code></strong>，绝不能简写成 <code>if x:</code>！</li>
+        <li><code>==</code> 比较 <strong>value equality</strong>；<code>is</code> 比较 <strong>object identity</strong>（内存地址），只用于 <code>None</code> / <code>True</code> / <code>False</code>。</li>
+      </ul>
+
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 2.1: Stateful Guessing Game (Hot / Cold / Correct)</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>def create_game(secret):
+    previous = None
+
+    def game(guess):
+        nonlocal previous
+        if guess == secret:
+            msg = "correct"
+        elif previous is not None and abs(guess - secret) &lt; abs(previous - secret):
+            # Must use "previous is not None", NOT "if previous:" (fails when guess == 0!)
+            msg = "hot"
+        else:
+            msg = "cold"
+        previous = guess
+        return msg
+
+    return game
+
+g = create_game(10)
+assert g(0) == "cold"     # sets previous = 0 (falsy, yet not None!)
+assert g(5) == "hot"      # |5-10| &lt; |0-10| =&gt; hot!
+assert g(10) == "correct"</pre>
+      </div>
+
+      <h3>2.2 Short-Circuit Evaluation &amp; De Morgan's Laws</h3>
+      <p><code>A and B</code>：若 <code>A</code> 为 Falsy 立刻返回 <code>A</code>（不再算 <code>B</code>）；<code>A or B</code>：若 <code>A</code> 为 Truthy 立刻返回 <code>A</code>（否则返回 <code>B</code>）。利用它可以做安全的边界 guard。</p>
+
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 2.2: Guard Conditions &amp; Clean Negation</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>def starts_with_upper(words, idx):
+    # Safe short-circuit: idx bounds checked BEFORE indexing
+    return 0 &lt;= idx &lt; len(words) and len(words[idx]) &gt; 0 and words[idx][0].isupper()
+
+def valid_pair(a, b, S):
+    # Prefer direct "or" check over tangled outer "not (... and ...)"
+    if a not in S or b not in S:
+        return False
+    return True
+
+assert starts_with_upper(["", "Apple"], 0) is False
+assert starts_with_upper(["", "Apple"], 5) is False
+assert starts_with_upper(["", "Apple"], 1) is True
+assert valid_pair(1, 9, {1, 2, 3}) is False</pre>
+      </div>
+
+      <details>
+        <summary>Trace It: What does <code>0 or [] or "hi"</code> and <code>1 and 0 and 5</code> evaluate to?</summary>
+        <p style="margin-top:8px;"><code>0 or [] or "hi"</code> 返回第一个 Truthy 值 <code>"hi"</code>；<code>1 and 0 and 5</code> 返回第一个 Falsy 值 <code>0</code>（不会继续算 <code>5</code>）。</p>
+      </details>
+    </section>
+
+    <!-- MODULE 3 -->
+    <section class="section" id="m3">
+      <div class="sec-head">
+        <h2>Module 3. Loops (<code>for</code> / <code>while</code>), <code>enumerate</code>, <code>zip</code> &amp; Comprehensions</h2>
+        <span class="badge">Core Mechanics</span>
+      </div>
+
+      <h3>3.1 Loop Toolkit: <code>range</code>, <code>enumerate</code>, <code>zip</code>, <code>for...else</code></h3>
+      <ul class="compact">
+        <li><code>range(n - 1, -1, -1)</code> 倒序遍历下标 <code>n-1, n-2, ..., 0</code>；<code>range(1, n + 1)</code> 包含终点 <code>n</code>。</li>
+        <li><code>zip(a, b)</code> 会在较短序列结束时自动停止，非常适合点积、相邻元素配对（<code>zip(seq, seq[1:])</code>）。</li>
+        <li><code>for ... else:</code> 里的 <code>else</code> 只在循环<strong>没有遇到 <code>break</code></strong> 正常走完时执行（适合“找反例 / 判断质数”）。</li>
+      </ul>
+
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 3.1: Reverse Loop (<code>continued_fraction</code>), <code>zip</code> &amp; <code>while</code> Bisection</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>def continued_fraction(n, a):
+    # Evaluate a(0) + 1 / (a(1) + ... + 1 / a(n)) from bottom up
+    res = a(n)
+    for i in range(n - 1, -1, -1):
+        res = a(i) + 1 / res
+    return res
+
+def dot_product(u, v):
+    return sum(ui * vi for ui, vi in zip(u, v))
+
+def is_prime(n):
+    if n &lt; 2:
+        return False
+    d = 2
+    while d * d &lt;= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+
+assert abs(continued_fraction(2, lambda i: 1 if i == 0 else 2) - 1.4) &lt; 1e-9
+assert dot_product([1, 2, 3], [4, 5, 6]) == 32
+assert is_prime(29) is True and is_prime(1) is False</pre>
+      </div>
+
+      <h3>3.2 Comprehension Syntax &amp; <code>all</code> / <code>any</code></h3>
+      <p>注意区分 comprehension 中 <code>if</code> 的两种位置：<strong>只要过滤</strong>放后面；<strong>要二选一映射</strong>把 <code>a if cond else b</code> 放前面。</p>
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 3.2: Filter vs Ternary Comprehension &amp; <code>all</code>/<code>any</code></span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>nums = [-2, -1, 0, 1, 2, 3]
+positives = [x for x in nums if x &gt; 0]                  # [1, 2, 3]
+clamped   = [x if x &gt; 0 else 0 for x in nums]          # [0, 0, 0, 1, 2, 3]
+squares_d = {x: x * x for x in range(1, 5)}            # {1: 1, 2: 4, 3: 9, 4: 16}
+
+# Vacuous truth check:
+assert all([]) is True
+assert any([]) is False
+assert positives == [1, 2, 3]
+assert clamped == [0, 0, 0, 1, 2, 3]
+assert squares_d[4] == 16</pre>
+      </div>
+    </section>
+
+    <!-- MODULE 4 -->
+    <section class="section" id="m4">
+      <div class="sec-head">
+        <h2>Module 4. Strings, Slicing &amp; Sequence Patterns</h2>
+        <span class="badge hot">6 / 7 Mocks</span>
+      </div>
+
+      <h3>4.1 Slicing &amp; String Method Subtle Traps</h3>
+      <ul class="compact">
+        <li><code>s[:n]</code> = 前 <code>n</code> 个字符，<code>s[-n:]</code> = 后 <code>n</code> 个字符（注意当 <code>n == 0</code> 时 <code>s[-0:]</code> 是整个字符串！所以要写 <code>s[len(s) - n:]</code> 或特判 <code>n == 0</code>）。</li>
+        <li>Slicing 越界<strong>不会</strong>报 <code>IndexError</code>；单下标访问 <code>s[i]</code> 会报。</li>
+        <li><code>"a  b ".split()</code> 按任意空白切分并忽略首尾空白（得 <code>["a", "b"]</code>）；<code>"a  b ".split(" ")</code> 严格按单个空格切分（得 <code>["a", "", "b", ""]</code>）。</li>
+      </ul>
+
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 4.1: Cyclic Rotation, Shortest Period (<code>encode</code>) &amp; Palindrome</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>from string import punctuation, whitespace
+
+def rotation(s, k=None):
+    if k is None:
+        k = len(s) // 2
+    if len(s) == 0:
+        return ""
+    k = k % len(s)
+    return s[k:] + s[:k]
+
+def encode(s):
+    # Shortest prefix p such that s == p * i + p[:j]
+    if s == "":
+        return ("", 0, 0)
+    for k in range(1, len(s) + 1):
+        p = s[:k]
+        i, j = divmod(len(s), k)
+        if s == p * i + p[:j]:
+            return p, i, j
+
+def is_palindrome(s):
+    clean = "".join(c.lower() for c in s if c not in punctuation and c not in whitespace)
+    return clean.isalnum() and clean == clean[::-1]
+
+assert rotation("abcdef", 2) == "cdefab"
+assert encode("abcab") == ("abc", 1, 2)
+assert encode("aaaa") == ("a", 4, 0)
+assert is_palindrome("A man, a plan, a canal: Panama") is True</pre>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 4.2: Run-Length Compression (Grouping Adjacent Equal Items)</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>def compress(s):
+    if not s:
+        return ""
+    out = []
+    cur = s[0]
+    count = 1
+    for ch in s[1:]:
+        if ch == cur:
+            count += 1
+        else:
+            out.append(f"{cur}{count}")
+            cur = ch
+            count = 1
+    out.append(f"{cur}{count}")   # Remember the final run!
+    return "".join(out)
+
+assert compress("aaabbcccc") == "a3b2c4"
+assert compress("") == ""</pre>
+      </div>
+    </section>
+
+    <!-- MODULE 5 -->
+    <section class="section" id="m5">
+      <div class="sec-head">
+        <h2>Module 5. Lists, Tuples, Mutability, Copying &amp; Aliasing</h2>
+        <span class="badge hot">Frequent Bug Source</span>
+      </div>
+
+      <h3>5.1 In-Place Methods vs Value-Returning Operations</h3>
+      <table>
+        <thead><tr><th>In-Place (Mutates &amp; Returns <code>None</code>)</th><th>New Object (Does NOT Mutate Original)</th></tr></thead>
+        <tbody>
+          <tr><td><code>lst.append(x)</code>, <code>lst.extend(it)</code>, <code>lst.insert(i, x)</code></td><td><code>lst + [x]</code>, <code>lst.copy()</code>, <code>lst[:]</code></td></tr>
+          <tr><td><code>lst.remove(x)</code>, <code>lst.sort()</code>, <code>lst.reverse()</code>, <code>lst.clear()</code></td><td><code>sorted(lst)</code>, <code>list(reversed(lst))</code>, <code>lst[::-1]</code></td></tr>
+          <tr><td><code>a += [1]</code> (mutates <code>a</code> in-place!)</td><td><code>a = a + [1]</code> (binds new <code>list</code>)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="card-bad">
+          <div class="card-label">❌ Grid Aliasing &amp; Negative Insert Traps</div>
+          <pre class="code" data-py># Bug 1: all 3 rows share the SAME inner list object!
+grid = [[0] * 3] * 3
+grid[0][0] = 9   # mutates grid[1][0] and grid[2][0] too!
+
+# Bug 2: insert(-1, x) puts x BEFORE the last item, NOT at the end!
+arr = [1, 2, 3]
+arr.insert(-1, 99)  # becomes [1, 2, 99, 3]!
+
+# Bug 3: iterating forward while removing skips elements!
+nums = [1, -2, -3, 4]
+for x in nums:
+    if x &lt; 0: nums.remove(x)  # skips -3!</pre>
+        </div>
+        <div class="card-good">
+          <div class="card-label">✅ Safe Construction &amp; Filtering</div>
+          <pre class="code" data-py># Independent rows via list comprehension
+grid = [[0] * 3 for _ in range(3)]
+grid[0][0] = 9
+assert grid[1][0] == 0
+
+# Prepend at front: insert(0, x) or res = [x] + res
+arr = [1, 2, 3]
+arr = [99] + arr
+assert arr == [99, 1, 2, 3]
+
+# Filter safely by building a new list (or slice assignment nums[:] = ...)
+nums = [1, -2, -3, 4]
+nums = [x for x in nums if x &gt;= 0]
+assert nums == [1, 4]</pre>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 5.1: Unhashable / Unorderable Multiset Equality (<code>equal_upto_reordering</code>)</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>def equal_upto_reordering(l1, l2):
+    # Works even for [{}, [], set(), 0], uses ONLY ==, and never mutates inputs
+    if len(l1) != len(l2):
+        return False
+    for x in l1:
+        if l1.count(x) != l2.count(x):
+            return False
+    return True
+
+a, b = [{}, [], set(), 0], [0, [], set(), {}]
+assert equal_upto_reordering(a, b) is True
+assert equal_upto_reordering([1, 1, 2], [1, 2, 2]) is False
+assert equal_upto_reordering([range(0)], [range(0, 0, 1)]) is True</pre>
+      </div>
+    </section>
+
+    <!-- MODULE 6 -->
+    <section class="section" id="m6">
+      <div class="sec-head">
+        <h2>Module 6. Sets, <code>frozenset</code> &amp; Discrete Math Logic</h2>
+        <span class="badge hot">5 / 7 Mocks</span>
+      </div>
+
+      <h3>6.1 Hashability &amp; Set Methods</h3>
+      <ul class="compact">
+        <li>空集必须写 <code>set()</code>（<code>{}</code> 是空 <code>dict</code>）。</li>
+        <li><code>set</code> 内部元素必须 <strong>hashable</strong>：<code>int</code>, <code>float</code>, <code>str</code>, <code>tuple</code>（内部全 hashable）, <code>frozenset</code>；不能放 <code>list</code>, <code>set</code>, <code>dict</code>。</li>
+        <li>常用对比与集合运算：<code>a.issubset(b)</code>（<code>a &lt;= b</code>）、严格子集 <code>a &lt; b</code>（<code>a.issubset(b) and a != b</code>）、<code>a.union(b)</code>（<code>a | b</code>）、<code>a.intersection(b)</code>（<code>a &amp; b</code>）、<code>a.difference(b)</code>（<code>a - b</code>）。</li>
+      </ul>
+
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 6.1: Equivalence Relation (Direct Definition Translation)</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>def is_equivalence_relation(S, R):
+    # 1. Domain check: every element in pairs of R must belong to S
+    for a, b in R:
+        if a not in S or b not in S:
+            return False
+    # 2. Reflexivity: loop over S (NOT over R!)
+    for a in S:
+        if (a, a) not in R:
+            return False
+    # 3. Symmetry
+    for a, b in R:
+        if (b, a) not in R:
+            return False
+    # 4. Transitivity: loop over R x R directly
+    for a, b in R:
+        for c, d in R:
+            if b == c and (a, d) not in R:
+                return False
+    return True
+
+assert is_equivalence_relation({1, 2, 3, 4}, {(1,1),(2,2),(3,3),(4,4),(1,2),(2,1),(3,4),(4,3)}) is True
+assert is_equivalence_relation({1, 2, 3}, {(1,1),(2,2),(1,2),(2,1)}) is False
+assert is_equivalence_relation(set(), set()) is True</pre>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 6.2: Minimal Subsets &amp; Order-Preserving Deduplication</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>def minimal_subsets(F):
+    # F is a set of frozensets: keep A in F iff no B in F is a proper subset of A
+    res = set()
+    for A in F:
+        is_minimal = True
+        for B in F:
+            if B &lt; A:
+                is_minimal = False
+                break
+        if is_minimal:
+            res.add(A)
+    return res
+
+F = {frozenset({1}), frozenset({1, 2}), frozenset({2, 3})}
+assert minimal_subsets(F) == {frozenset({1}), frozenset({2, 3})}
+
+# O(n) order-preserving deduplication for hashable elements
+assert list(dict.fromkeys([3, 1, 3, 2, 1, 4])) == [3, 1, 2, 4]</pre>
+      </div>
+    </section>
+
+    <!-- MODULE 7 -->
+    <section class="section" id="m7">
+      <div class="sec-head">
+        <h2>Module 7. Dictionaries, Frequency Counting &amp; Nested Structures</h2>
+        <span class="badge hot">6 / 7 Mocks</span>
+      </div>
+
+      <h3>7.1 Core Rules &amp; Never Mutating During Iteration</h3>
+      <div class="callout warn">
+        <strong>铁律：</strong>绝对不要在 <code>for k in d:</code> 循环体内执行 <code>del d[k]</code> 或往 <code>d</code> 添加新 key（会报 <code>RuntimeError: dictionary changed size during iteration</code>）。始终创建 <code>new_d = {}</code> 装新结果。
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 7.1: 1-Level Counting, Sorting Ties &amp; 2-Gram Nested Dict</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>def top_k_words(words, k):
+    counts = {}
+    for w in words:
+        counts[w] = counts.get(w, 0) + 1
+    # Sort by count descending (-kv[1]), then word ascending (kv[0]) for ties
+    ordered = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    return [w for w, _ in ordered[:k]]
+
+def count_2_grams(text):
+    words = text.split()
+    freq = {}
+    for i in range(len(words) - 1):
+        w1, w2 = words[i], words[i + 1]
+        if w1 not in freq:
+            freq[w1] = {}
+        freq[w1][w2] = freq[w1].get(w2, 0) + 1
+    return freq
+
+assert top_k_words(["b", "a", "b", "c", "a"], 2) == ["a", "b"]
+assert count_2_grams("to be or not to be") == {"to": {"be": 2}, "be": {"or": 1}, "or": {"not": 1}, "not": {"to": 1}}</pre>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 7.2: Arbitrary-Depth Nested Dict <code>flatten</code> (Iterative &amp; Recursive)</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py># Version A: Iterative layer-by-layer (build new_d, never del d[k])
+def flatten_iter(d):
+    cur = d.copy()
+    while any(isinstance(v, dict) for v in cur.values()):
+        new_d = {}
+        for k, v in cur.items():
+            if isinstance(v, dict):
+                for sub_k, sub_v in v.items():
+                    new_d[f"{k}.{sub_k}"] = sub_v
+            else:
+                new_d[k] = v
+        cur = new_d
+    return cur
+
+# Version B: Clean recursive DFS (edge note: empty dict stays {} or skipped per spec)
+def flatten_rec(d, prefix=""):
+    out = {}
+    for k, v in d.items():
+        key = f"{prefix}.{k}" if prefix else str(k)
+        if isinstance(v, dict):
+            out.update(flatten_rec(v, key))
+        else:
+            out[key] = v
+    return out
+
+nested = {"a": 1, "b": {"x": 2, "y": {"p": 3, "q": 4}}}
+assert flatten_iter(nested) == {"a": 1, "b.x": 2, "b.y.p": 3, "b.y.q": 4}
+assert flatten_rec(nested)  == {"a": 1, "b.x": 2, "b.y.p": 3, "b.y.q": 4}</pre>
+      </div>
+    </section>
+
+    <!-- MODULE 8 -->
+    <section class="section" id="m8">
+      <div class="sec-head">
+        <h2>Module 8. Functions, Scope (<code>LEGB</code>), Recursion &amp; Memoization</h2>
+        <span class="badge hot">4 / 7 Mocks</span>
+      </div>
+
+      <h3>8.1 Default Arguments, <code>*args</code> / <code>**kwargs</code> &amp; Scope</h3>
+      <ul class="compact">
+        <li><strong>Mutable default argument trap</strong>：函数定义时默认值只求值一次，写 <code>def f(x, acc=[]):</code> 会让所有调用共享同一个 list！必须写 <code>def f(x, acc=None): if acc is None: acc = []</code>。</li>
+        <li><code>*args</code> 永远收集成一个 <code>tuple</code>（不传参时是 <code>()</code>，绝不是 <code>None</code>）；<code>**kwargs</code> 是 <code>dict</code>。</li>
+        <li><strong>LEGB 作用域</strong>：<code>Local -&gt; Enclosing -&gt; Global -&gt; Built-in</code>。内层想<strong>重新赋值</strong>外层函数的变量，必须声明 <code>nonlocal var</code>（修改 mutable object 内容如 <code>res.append(x)</code> 不用 <code>nonlocal</code>，但只要写了 <code>res = ...</code> 就要！）。</li>
+      </ul>
+
+      <div class="grid-2">
+        <div class="card-bad">
+          <div class="card-label">❌ Mutable Default &amp; Missing Return</div>
+          <pre class="code" data-py>def add_bad(x, lst=[]):
+    lst.append(x)
+    return lst
+# add_bad(1) -&gt; [1]; add_bad(2) -&gt; [1, 2] !
+
+def find_bad(lst, target):
+    if not lst:
+        return False
+    if lst[0] == target:
+        return True
+    find_bad(lst[1:], target)  # FORGOT return! Returns None!</pre>
+        </div>
+        <div class="card-good">
+          <div class="card-label">✅ Safe Default &amp; Explicit Return</div>
+          <pre class="code" data-py>def add_ok(x, lst=None):
+    if lst is None:
+        lst = []
+    lst.append(x)
+    return lst
+assert add_ok(1) == [1] and add_ok(2) == [2]
+
+def find_ok(lst, target):
+    if not lst:
+        return False
+    if lst[0] == target:
+        return True
+    return find_ok(lst[1:], target)
+assert find_ok([3, 5, 7], 5) is True</pre>
+        </div>
+      </div>
+
+      <h3>8.2 Recursion Patterns &amp; <code>@functools.cache</code></h3>
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 8.1: <code>power_tower</code>, Nested Sum, Loop Recursion (<code>catalan</code>) &amp; Memoized <code>binomial</code></span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>import functools
+
+def power_tower(x, k):
+    # Right-associative: x ** (power_tower(x, k - 1)), NOT power_tower(x**x, k - 1)
+    if k == 1:
+        return x
+    return x ** power_tower(x, k - 1)
+
+def sum_nested(item):
+    if not isinstance(item, list):
+        return item
+    total = 0
+    for sub in item:
+        total += sum_nested(sub)
+    return total
+
+@functools.cache
+def catalan(n):
+    if n == 0:
+        return 1
+    total = 0
+    for i in range(n):
+        total += catalan(i) * catalan(n - 1 - i)
+    return total
+
+@functools.cache
+def binomial(n, k):
+    if k &lt; 0 or k &gt; n:
+        return 0
+    if k == 0 or k == n:
+        return 1
+    return binomial(n - 1, k) + binomial(n - 1, k - 1)
+
+assert power_tower(2, 4) == 65536
+assert sum_nested([1, [2, [3, 4]], 5]) == 15
+assert [catalan(i) for i in range(6)] == [1, 1, 2, 5, 14, 42]
+assert binomial(30, 15) == 155117520</pre>
+      </div>
+    </section>
+
+    <!-- MODULE 9 -->
+    <section class="section" id="m9">
+      <div class="sec-head">
+        <h2>Module 9. Generators, Iterators (<code>yield</code>, <code>send()</code>) &amp; Lazy Evaluation</h2>
+        <span class="badge hot">6 / 7 Mocks</span>
+      </div>
+
+      <h3>9.1 Generator vs List &amp; Single-Pass Exhaustion</h3>
+      <ul class="compact">
+        <li>函数体里只要出现 <code>yield</code>，调用它<strong>不会立即运行函数体</strong>，而是返回一个 <code>generator</code> 对象（用 <code>next(g)</code> 或 <code>for</code> 推进，耗尽后抛 <code>StopIteration</code>）。</li>
+        <li>Generator expression 用圆括号 <code>(x for x in seq)</code>；方括号 <code>[x for x in seq]</code> 是 <code>list</code>。如果题目测试 <code>inspect.isgenerator(...)</code> 或 <code>isinstance(..., types.GeneratorType)</code>，写错成 <code>[...]</code> 直接 0 分！</li>
+      </ul>
+
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 9.1: All 3 Exam Generator Templates (x0 vs x1, Finite DP, Interactive <code>send()</code>)</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>import types
+
+# Template 1A: Infinite recurrence starting from x0 (yield BEFORE update)
+def bbs(x0, m):
+    x = x0
+    while True:
+        yield x
+        x = (x * x) % m
+
+# Template 1B: Infinite recurrence starting from x1 (update BEFORE yield)
+def lcg(a, c, m, x0):
+    x = x0
+    while True:
+        x = (a * x + c) % m
+        yield x
+
+# Template 2: Finite DP sequence generator (yield S[-1], do NOT return list)
+def mdb(m):
+    S = []
+    for k in range(m + 1):
+        val = 1 if k &lt; 2 else S[k - 1] + S[k - 2]
+        S.append(val)
+        yield S[-1]
+
+# Template 3: Interactive generator with .send(new_tol)
+def approx_pi(tolerance):
+    i = 0
+    total = 0
+    while True:
+        term = (-1) ** i * 4 / (2 * i + 1)
+        total += term
+        if abs(term) &lt; tolerance:
+            new_tol = yield total
+            if new_tol is not None:
+                tolerance = new_tol
+        i += 1
+
+g_bbs = bbs(3, 15)
+assert [next(g_bbs) for _ in range(3)] == [3, 9, 6]
+g_lcg = lcg(2, 1, 10, 3)
+assert [next(g_lcg) for _ in range(3)] == [7, 5, 1]
+g_dp = mdb(5)
+assert isinstance(g_dp, types.GeneratorType) and list(g_dp) == [1, 1, 2, 3, 5, 8]
+
+g_pi = approx_pi(0.1)
+p1 = next(g_pi)           # primes &amp; gets first sum where |term| &lt; 0.1
+p2 = g_pi.send(0.01)      # updates tolerance to 0.01 and yields next matching sum
+assert abs(p1 - 3.14159) &lt; 0.1 and abs(p2 - 3.14159) &lt; 0.01</pre>
+      </div>
+    </section>
+
+    <!-- MODULE 10 -->
+    <section class="section" id="m10">
+      <div class="sec-head">
+        <h2>Module 10. Closures, Higher-Order Functions &amp; Decorators (Q12 Boss)</h2>
+        <span class="badge hot">7 / 7 Mocks</span>
+      </div>
+
+      <h3>10.1 Loop Closure Late-Binding Trap &amp; Read-Only Closure</h3>
+      <div class="grid-2">
+        <div class="card-bad">
+          <div class="card-label">❌ Late-Binding Loop Closure</div>
+          <pre class="code" data-py>funcs = [lambda: i for i in range(3)]
+# When called later, i is already 2 for ALL functions!
+print([f() for f in funcs])  # [2, 2, 2]!</pre>
+        </div>
+        <div class="card-good">
+          <div class="card-label">✅ Bind Value with Default Arg</div>
+          <pre class="code" data-py>funcs = [lambda i=i: i for i in range(3)]
+assert [f() for f in funcs] == [0, 1, 2]
+
+def linear_classifier(w, b):
+    def predict(x):
+        return 1 if sum(wi * xi for wi, xi in zip(w, x)) + b &gt;= 0 else 0
+    return predict
+
+clf = linear_classifier([1, -1], 0)
+assert clf([3, 2]) == 1 and clf([1, 2]) == 0</pre>
+        </div>
+      </div>
+
+      <h3>10.2 All 4 Decorator Templates Side-by-Side</h3>
+      <table>
+        <thead><tr><th>Pattern</th><th>Where is state?</th><th>Clear state at <code>depth == 0</code>?</th><th>Wrapper uses <code>yield</code>?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A.</strong> Non-recursive (normal / generator)</td><td>Inside <code>wrapper</code></td><td>Auto-fresh each call</td><td>Yes if wrapping generator</td></tr>
+          <tr><td><strong>B.</strong> Parameterized decorator (3 layers)</td><td><code>outer(arg) -&gt; dec(f) -&gt; wrapper</code></td><td>Per spec</td><td>Depends on inner</td></tr>
+          <tr><td><strong>C.</strong> Recursive + Persistent history</td><td>Outside <code>wrapper</code> (<code>nonlocal depth, res</code>)</td><td><strong>No</strong> (keep across outer calls)</td><td>No</td></tr>
+          <tr><td><strong>D.</strong> Recursive returning generator</td><td>Outside <code>wrapper</code> (<code>nonlocal depth, res</code>)</td><td><strong>Yes</strong> (snapshot &amp; reset)</td><td><strong>NEVER!</strong> Return <code>(x for x in out)</code> at <code>depth == 0</code></td></tr>
+        </tbody>
+      </table>
+
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 10.1: Pattern A (<code>cumulate</code>) &amp; Pattern B (<code>repeat(n)</code>)</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>import functools
+
+# Pattern A: Wrapping a generator function
+def cumulate(f):
+    @functools.wraps(f)
+    def wrapper(*args, **kwargs):
+        total = 0
+        for val in f(*args, **kwargs):
+            total += val
+            yield total
+    return wrapper
+
+# Pattern B: 3-layer parameterized decorator
+def repeat(n):
+    def decorator(f):
+        @functools.wraps(f)
+        def wrapper(*args, **kwargs):
+            res = None
+            for _ in range(n):
+                res = f(*args, **kwargs)
+            return res
+        return wrapper
+    return decorator
+
+@cumulate
+def seq():
+    yield 1; yield 2; yield 3
+
+@repeat(3)
+def step(log):
+    log.append("tick")
+    return len(log)
+
+assert list(seq()) == [1, 3, 6]
+log = []
+assert step(log) == 3 and log == ["tick", "tick", "tick"]</pre>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 10.2: Pattern C (<code>list_outputs</code>, persistent non-recursive) &amp; Pattern D (<code>to_generator</code>, recursive all calls)</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>import functools, types
+
+# Pattern C: Collect ONLY non-recursive outer return values, reversed, persistent across calls
+def list_outputs(f):
+    res = []
+    depth = 0
+    @functools.wraps(f)
+    def wrapper(*args, **kwargs):
+        nonlocal res, depth
+        depth += 1
+        val = f(*args, **kwargs)
+        depth -= 1
+        if depth == 0:
+            res = [val] + res   # prepend + new list avoids aliasing; NO reset!
+            return res
+        return val
+    return wrapper
+
+# Pattern D: Collect ALL call return values (including recursive), yield from outer call
+def to_generator(f):
+    res = []
+    depth = 0
+    @functools.wraps(f)
+    def wrapper(*args, **kwargs):
+        nonlocal res, depth
+        depth += 1
+        val = f(*args, **kwargs)
+        res.append(val)         # outside depth == 0 =&gt; captures recursive calls too
+        depth -= 1
+        if depth == 0:
+            out = res
+            res = []            # reset for next external call
+            return (x for x in out)
+        return val              # return raw value back to caller inside recursion
+    return wrapper
+
+@list_outputs
+def fact_c(n):
+    return n * fact_c(n - 1) if n &gt; 0 else 1
+
+@to_generator
+def fact_d(n):
+    return n * fact_d(n - 1) if n &gt; 0 else 1
+
+assert [fact_c(i) for i in range(3)] == [[1], [1, 1], [2, 1, 1]]
+gen_res = fact_d(3)
+assert isinstance(gen_res, types.GeneratorType) and list(gen_res) == [1, 1, 2, 6]
+assert list(fact_d(1)) == [1, 1]  # no state leaked from fact_d(3)</pre>
+      </div>
+
+      <h3>10.3 Bonus Exam Toolbox: Sieve of Eratosthenes</h3>
+      <div class="code-wrap">
+        <div class="code-caption"><span>Example 10.3: Pure-Python Sieve (No external libraries needed)</span><button class="copy-btn" type="button">Copy</button></div>
+        <pre class="code" data-py>def primes_below(n):
+    if n &lt;= 2:
+        return []
+    is_prime = [True] * n
+    is_prime[0] = is_prime[1] = False
+    for i in range(2, n):
+        if is_prime[i]:
+            for j in range(i * i, n, i):
+                is_prime[j] = False
+    return [i for i in range(n) if is_prime[i]]
+
+assert primes_below(20) == [2, 3, 5, 7, 11, 13, 17, 19]</pre>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PY_KEYWORDS = new Set([
+      "False","None","True","and","as","assert","async","await","break","class",
+      "continue","def","del","elif","else","except","finally","for","from","global",
+      "if","import","in","is","lambda","nonlocal","not","or","pass","raise",
+      "return","try","while","with","yield"
+    ]);
+    const PY_BUILTINS = new Set([
+      "abs","all","any","bin","bool","dict","divmod","enumerate","filter","float",
+      "frozenset","int","isinstance","len","list","map","max","min","next","print",
+      "range","repr","reversed","round","set","sorted","str","sum","tuple","type","zip"
+    ]);
+    const PY_TOKEN_RE = /(#[^\n]*)|([fFrRbBuU]{0,2}(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|(@[A-Za-z_][A-Za-z0-9_.]*)|\b(def)(\s+)([A-Za-z_][A-Za-z0-9_]*)|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_][A-Za-z0-9_]*)\b/g;
+
+    function esc(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    function highlightPython(code) {
+      let out = "", last = 0;
+      PY_TOKEN_RE.lastIndex = 0;
+      let m;
+      while ((m = PY_TOKEN_RE.exec(code)) !== null) {
+        if (m.index > last) out += esc(code.slice(last, m.index));
+        const [full, cmt, str, dec, defKw, defSp, defName, num, ident] = m;
+        if (cmt) out += `<span class="tok-cmt">${esc(cmt)}</span>`;
+        else if (str) out += `<span class="tok-str">${esc(str)}</span>`;
+        else if (dec) out += `<span class="tok-dec">${esc(dec)}</span>`;
+        else if (defKw) out += `<span class="tok-kw">def</span>${esc(defSp)}<span class="tok-fn">${esc(defName)}</span>`;
+        else if (num) out += `<span class="tok-num">${esc(num)}</span>`;
+        else if (ident) {
+          if (PY_KEYWORDS.has(ident)) out += `<span class="tok-kw">${esc(ident)}</span>`;
+          else if (PY_BUILTINS.has(ident)) out += `<span class="tok-builtin">${esc(ident)}</span>`;
+          else out += esc(ident);
+        } else out += esc(full);
+        last = PY_TOKEN_RE.lastIndex;
+      }
+      if (last < code.length) out += esc(code.slice(last));
+      return out;
+    }
+
+    document.querySelectorAll("pre.code[data-py]").forEach((pre) => {
+      const raw = pre.textContent;
+      pre.dataset.raw = raw;
+      pre.innerHTML = highlightPython(raw);
+    });
+
+    document.querySelectorAll(".code-wrap").forEach((wrap) => {
+      const btn = wrap.querySelector(".copy-btn");
+      const pre = wrap.querySelector("pre.code");
+      if (!btn || !pre) return;
+      btn.onclick = () => {
+        navigator.clipboard.writeText(pre.dataset.raw || pre.textContent).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = orig; }, 1200);
+        });
+      };
+    });
+
+    const toggleAllBtn = document.getElementById("toggleAllBtn");
+    let allOpen = false;
+    toggleAllBtn.onclick = () => {
+      allOpen = !allOpen;
+      document.querySelectorAll("details").forEach((d) => { d.open = allOpen; });
+      toggleAllBtn.textContent = allOpen ? "Collapse All Traces" : "Expand All Traces";
+    };
+  </script>
+</body>
+</html>
