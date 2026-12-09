@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS1302A Sequence Operations Infographic</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235570d8'/><text x='16' y='22' font-size='15' text-anchor='middle' fill='white' font-family='monospace'>Py</text></svg>" />
+  <style>
+    :root {
+      --bg: #fbf8f3;
+      --dot: #e8dfd2;
+      --card: #ffffff;
+      --border: #e6ddd0;
+      --text: #2a2826;
+      --muted: #6c665f;
+      --accent: #5570d8;
+      --accent-soft: #eef2ff;
+      --code-bg: #f6f3ee;
+      --code-fg: #b42352;
+      --inplace-bg: #fff1e6;
+      --inplace-fg: #a8430d;
+      --inplace-bd: #f8cca8;
+      --new-bg: #e7f8ef;
+      --new-fg: #146c43;
+      --new-bd: #a2e4c2;
+      --idx-bg: #eef2ff;
+      --idx-fg: #3e57c4;
+      --val-bg: #f5effd;
+      --val-fg: #6b34b5;
+      --pos-bg: #f3f1ec;
+      --pos-fg: #5c574f;
+      --none-fg: #b42323;
+      --ret-fg: #126b42;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* Unified 6-tab Nav */
+    .site-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 0 22px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .nav-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .nav-brand {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-tabs { display: flex; align-items: center; gap: 5px; overflow-x: auto; }
+    .nav-tab {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s;
+    }
+    .nav-tab:hover { background: #f4efe6; color: var(--text); }
+    .nav-tab.active { background: var(--accent-soft); color: var(--accent); }
+
+    .poster {
+      max-width: 1120px;
+      margin: 24px auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Banner */
+    .banner {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 24px;
+      box-shadow: 0 4px 16px rgba(125, 102, 74, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .banner h1 {
+      margin: 0 0 3px 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .banner p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: flex-end;
+    }
+
+    /* Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+    .p-inplace { background: var(--inplace-bg); color: var(--inplace-fg); border: 1px solid var(--inplace-bd); }
+    .p-new { background: var(--new-bg); color: var(--new-fg); border: 1px solid var(--new-bd); }
+    .p-idx { background: var(--idx-bg); color: var(--idx-fg); }
+    .p-val { background: var(--val-bg); color: var(--val-fg); }
+    .p-pos { background: var(--pos-bg); color: var(--pos-fg); }
+
+    .type-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #6b645c;
+      background: #f5f2ec;
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+    .ret-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .arrow { color: var(--muted); font-weight: 700; font-size: 12px; }
+    .ret-none { font-size: 12px; font-weight: 700; color: var(--none-fg); }
+    .ret-val { font-size: 12px; font-weight: 700; color: var(--ret-fg); }
+    .ret-stmt { font-size: 12px; font-weight: 600; color: #475569; }
+
+    /* Sections */
+    .sec {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px 18px;
+      box-shadow: 0 3px 14px rgba(125, 102, 74, 0.045);
+      overflow-x: auto;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid #f2ece3;
+      gap: 10px;
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .sec-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .ic-add { background: #e7f8ef; }
+    .ic-rem { background: #fdecec; }
+    .ic-sort { background: #eef2ff; }
+    .ic-rev { background: #f5effd; }
+    .ic-copy { background: #fef8e2; }
+    .sec-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      background: #faf7f2;
+      padding: 7px 9px;
+      border-bottom: 1.5px solid #ece4d8;
+    }
+    td {
+      padding: 8px 9px;
+      border-bottom: 1px solid #f3eee6;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.2px;
+      font-weight: 600;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 2px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .note {
+      font-size: 12.6px;
+      color: #46423d;
+      line-height: 1.42;
+    }
+    .note strong { color: var(--text); }
+
+    .rule-card {
+      background: #fef9e7;
+      border: 1.5px solid #f2dca0;
+      border-radius: 16px;
+      padding: 15px 18px;
+    }
+    .trap-card {
+      background: #fff5f5;
+      border: 1.5px solid #f6c2c2;
+      border-radius: 16px;
+      padding: 15px 18px;
+    }
+    .box-h {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rule-card .box-h { color: #8c6209; }
+    .trap-card .box-h { color: #991b1b; }
+    .box-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: #3d3832;
+    }
+    .box-list li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="nav-left">
+      <a class="nav-brand" href="./index.html">CS1302A</a>
+      <div class="nav-tabs">
+        <a class="nav-tab" href="./index.html">Home</a>
+        <a class="nav-tab" href="./practice.html">Practice</a>
+        <a class="nav-tab" href="./predicted-exam.html">Predicted Exam</a>
+        <a class="nav-tab" href="./cheatsheet.html">Cheat Sheet</a>
+        <a class="nav-tab" href="./reading-guide.html">Reading Guide</a>
+        <a class="nav-tab active" href="./sequence-ops.html">Sequence Ops</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="poster">
+    <div class="banner">
+      <div>
+        <h1>Python Sequence Operations (5 Categories)</h1>
+        <p>Add &middot; Remove &middot; Sort &middot; Reverse &middot; Copy &mdash; By Value vs Index &middot; In-Place vs New &middot; Return</p>
+      </div>
+      <div class="legend">
+        <span class="pill p-inplace">In-Place (Mutates)</span>
+        <span class="pill p-new">Constructs New</span>
+        <span class="pill p-idx">By Index</span>
+        <span class="pill p-val">By Value</span>
+        <span class="pill p-pos">By Position</span>
+      </div>
+    </div>
+
+    <!-- 1. ADD -->
+    <div class="sec">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-icon ic-add">➕</span> 1. ADD / INSERT</div>
+        <div class="sec-sub">Only <code>list</code> can mutate in-place &mdash; <code>str</code> &amp; <code>tuple</code> always construct new</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Method / Syntax</th>
+            <th style="width:14%;">Target Mode</th>
+            <th style="width:25%;">Mutation &rarr; Return Value</th>
+            <th>Key Behavior &amp; Exam Watch-Out</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>lst.append(x)</code><br><span class="type-tag">list</span></td>
+            <td><span class="pill p-pos">End (1 item)</span></td>
+            <td><div class="ret-line"><span class="pill p-inplace">In-Place</span><span class="arrow">&rarr;</span><span class="ret-none">None</span></div></td>
+            <td class="note">Adds <code>x</code> as <strong>one element</strong> (even if <code>x</code> is a <code>list</code>). Never write <code>lst = lst.append(x)</code>.</td>
+          </tr>
+          <tr>
+            <td><code>lst.extend(it)</code><br><span class="type-tag">list</span></td>
+            <td><span class="pill p-pos">End (iterable)</span></td>
+            <td><div class="ret-line"><span class="pill p-inplace">In-Place</span><span class="arrow">&rarr;</span><span class="ret-none">None</span></div></td>
+            <td class="note">Unpacks items one by one: <code>[1].extend([2, 3])</code> &rarr; <code>[1, 2, 3]</code>.</td>
+          </tr>
+          <tr>
+            <td><code>lst.insert(i, x)</code><br><span class="type-tag">list</span></td>
+            <td><span class="pill p-idx">By Index i</span></td>
+            <td><div class="ret-line"><span class="pill p-inplace">In-Place</span><span class="arrow">&rarr;</span><span class="ret-none">None</span></div></td>
+            <td class="note">Inserts <strong>before</strong> index <code>i</code>. <code>insert(0, x)</code> = front; <strong><code>insert(-1, x)</code> = 2nd-to-last (TRAP!)</strong>.</td>
+          </tr>
+          <tr>
+            <td><code>lst += [x]</code><br><span class="type-tag">list (in-place) / str, tuple (new)</span></td>
+            <td><span class="pill p-pos">End (iterable)</span></td>
+            <td><div class="ret-line"><span class="pill p-inplace">In-Place on list</span><span class="arrow">&rarr;</span><span class="ret-stmt">mutates lst</span></div></td>
+            <td class="note"><strong>Aliasing trap!</strong> Same as <code>extend</code> on <code>list</code> (keeps same <code>id</code>). Prefer <code>res = res + [x]</code>.</td>
+          </tr>
+          <tr>
+            <td><code>seq + seq2</code><br><span class="type-tag">list / tuple / str</span></td>
+            <td><span class="pill p-pos">End / Front</span></td>
+            <td><div class="ret-line"><span class="pill p-new">Constructs New</span><span class="arrow">&rarr;</span><span class="ret-val">New same type</span></div></td>
+            <td class="note">Safe anti-aliasing pattern: <code>res = [x] + res</code> or <code>res = res + [x]</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 2. REMOVE -->
+    <div class="sec">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-icon ic-rem">🗑️</span> 2. REMOVE / DELETE</div>
+        <div class="sec-sub"><code>pop()</code> is the <strong>ONLY</strong> mutating method that returns a value</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Method / Syntax</th>
+            <th style="width:14%;">Target Mode</th>
+            <th style="width:25%;">Mutation &rarr; Return Value</th>
+            <th>Key Behavior &amp; Exam Watch-Out</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>lst.remove(val)</code><br><span class="type-tag">list</span></td>
+            <td><span class="pill p-val">By Value</span></td>
+            <td><div class="ret-line"><span class="pill p-inplace">In-Place</span><span class="arrow">&rarr;</span><span class="ret-none">None</span></div></td>
+            <td class="note">Deletes <strong>first</strong> match via <code>==</code>; raises <code>ValueError</code> if missing. Don't call inside forward <code>for</code> loop.</td>
+          </tr>
+          <tr>
+            <td><code>lst.pop(i=-1)</code><br><span class="type-tag">list</span></td>
+            <td><span class="pill p-idx">By Index i</span></td>
+            <td><div class="ret-line"><span class="pill p-inplace">In-Place</span><span class="arrow">&rarr;</span><span class="ret-val">Removed item ★</span></div></td>
+            <td class="note">Default <code>i = -1</code> (last item). Raises <code>IndexError</code> if empty or out of bounds.</td>
+          </tr>
+          <tr>
+            <td><code>del lst[i]</code> / <code>[a:b]</code><br><span class="type-tag">list</span></td>
+            <td><span class="pill p-idx">By Index / Slice</span></td>
+            <td><div class="ret-line"><span class="pill p-inplace">In-Place</span><span class="arrow">&rarr;</span><span class="ret-stmt">Statement</span></div></td>
+            <td class="note"><code>del lst[i]</code> raises <code>IndexError</code> if out of range; slice <code>del lst[a:b]</code> never raises <code>IndexError</code>.</td>
+          </tr>
+          <tr>
+            <td><code>lst.clear()</code><br><span class="type-tag">list</span></td>
+            <td><span class="pill p-pos">All items</span></td>
+            <td><div class="ret-line"><span class="pill p-inplace">In-Place</span><span class="arrow">&rarr;</span><span class="ret-none">None</span></div></td>
+            <td class="note">Empties list keeping same <code>id</code>. Pair <code>lst.clear(); lst.extend(kept)</code> for safe in-place filtering.</td>
+          </tr>
+          <tr>
+            <td><code>[x for x in s if ...]</code><br><span class="type-tag">list / tuple / str</span></td>
+            <td><span class="pill p-val">By Value / Cond</span></td>
+            <td><div class="ret-line"><span class="pill p-new">Constructs New</span><span class="arrow">&rarr;</span><span class="ret-val">New list</span></div></td>
+            <td class="note">Safest removal without skipping elements or mutating original input.</td>
+          </tr>
+          <tr>
+            <td><code>seq[:i] + seq[i+1:]</code><br><span class="type-tag">list / tuple / str</span></td>
+            <td><span class="pill p-idx">By Index i</span></td>
+            <td><div class="ret-line"><span class="pill p-new">Constructs New</span><span class="arrow">&rarr;</span><span class="ret-val">New same type</span></div></td>
+            <td class="note">Drops element at index <code>i</code> cleanly for immutable <code>str</code> / <code>tuple</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 3. SORT & 4. REVERSE -->
+    <div class="grid-2">
+      <div class="sec">
+        <div class="sec-head">
+          <div class="sec-title"><span class="sec-icon ic-sort">📊</span> 3. SORT</div>
+          <div class="sec-sub"><code>.sort()</code> vs <code>sorted()</code></div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Method / Function</th>
+              <th>Mutation &rarr; Return</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>lst.sort(key=..., reverse=...)</code><br><span class="type-tag">list only · By Value / key</span></td>
+              <td><div class="ret-line"><span class="pill p-inplace">In-Place</span><span class="arrow">&rarr;</span><span class="ret-none">None</span></div></td>
+              <td class="note">Mutates <code>lst</code> directly. <strong>Never</strong> write <code>a = lst.sort()</code>.</td>
+            </tr>
+            <tr>
+              <td><code>sorted(seq, key=..., reverse=...)</code><br><span class="type-tag">Any iterable · By Value / key</span></td>
+              <td><div class="ret-line"><span class="pill p-new">New</span><span class="arrow">&rarr;</span><span class="ret-val">New list</span></div></td>
+              <td class="note">Works on <code>str</code>/<code>tuple</code>/<code>set</code>/<code>dict</code>; <strong>always returns a <code>list</code></strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head">
+          <div class="sec-title"><span class="sec-icon ic-rev">🔁</span> 4. REVERSE</div>
+          <div class="sec-sub">Flips order (does NOT sort!)</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Method / Syntax</th>
+              <th>Mutation &rarr; Return</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>lst.reverse()</code><br><span class="type-tag">list only · By Position</span></td>
+              <td><div class="ret-line"><span class="pill p-inplace">In-Place</span><span class="arrow">&rarr;</span><span class="ret-none">None</span></div></td>
+              <td class="note">Reverses <code>lst</code> directly; returns <code>None</code>.</td>
+            </tr>
+            <tr>
+              <td><code>reversed(seq)</code><br><span class="type-tag">list / tuple / str · By Position</span></td>
+              <td><div class="ret-line"><span class="pill p-new">New</span><span class="arrow">&rarr;</span><span class="ret-val">Lazy iterator</span></div></td>
+              <td class="note">Consume with <code>list(...)</code> or <code>"".join(...)</code>.</td>
+            </tr>
+            <tr>
+              <td><code>seq[::-1]</code><br><span class="type-tag">list / tuple / str · By Position</span></td>
+              <td><div class="ret-line"><span class="pill p-new">New</span><span class="arrow">&rarr;</span><span class="ret-val">Same type</span></div></td>
+              <td class="note"><code>"abc"[::-1] == "cba"</code>, <code>(1,2)[::-1] == (2,1)</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 5. COPY -->
+    <div class="sec">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-icon ic-copy">📋</span> 5. COPY (Shallow vs Deep)</div>
+        <div class="sec-sub">All copy methods construct a new outer object &mdash; watch out for nested <code>list</code>s!</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Method / Syntax</th>
+            <th style="width:14%;">Depth</th>
+            <th style="width:25%;">Mutation &rarr; Return Value</th>
+            <th>Key Behavior &amp; When to Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>lst.copy()</code><br><span class="type-tag">list</span></td>
+            <td><span class="pill p-pos">Shallow</span></td>
+            <td><div class="ret-line"><span class="pill p-new">Constructs New</span><span class="arrow">&rarr;</span><span class="ret-val">New list</span></div></td>
+            <td class="note">Safe when elements are immutable (<code>int</code>, <code>str</code>, <code>tuple</code>). Inner mutable objects are still shared!</td>
+          </tr>
+          <tr>
+            <td><code>lst[:]</code><br><span class="type-tag">list / tuple / str</span></td>
+            <td><span class="pill p-pos">Shallow</span></td>
+            <td><div class="ret-line"><span class="pill p-new">Constructs New (list)</span><span class="arrow">&rarr;</span><span class="ret-val">Same type</span></div></td>
+            <td class="note">On <code>list</code>, identical to <code>lst.copy()</code>. (On immutable <code>str</code>/<code>tuple</code>, Python may reuse same object).</td>
+          </tr>
+          <tr>
+            <td><code>list(seq)</code><br><span class="type-tag">Any iterable</span></td>
+            <td><span class="pill p-pos">Shallow</span></td>
+            <td><div class="ret-line"><span class="pill p-new">Constructs New</span><span class="arrow">&rarr;</span><span class="ret-val">New list</span></div></td>
+            <td class="note">Converts any iterable (<code>tuple</code>, <code>str</code>, <code>set</code>, generator) into a brand-new outer <code>list</code>.</td>
+          </tr>
+          <tr>
+            <td><code>copy.deepcopy(seq)</code><br><span class="type-tag">Any nested object</span></td>
+            <td><span class="pill p-idx">Deep (Recursive)</span></td>
+            <td><div class="ret-line"><span class="pill p-new">Constructs New</span><span class="arrow">&rarr;</span><span class="ret-val">Independent copy</span></div></td>
+            <td class="note"><code>import copy</code> &mdash; clones nested <code>list</code>s / <code>dict</code>s at <strong>all depths</strong> so mutating inner items won't leak.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- BOTTOM SUMMARY -->
+    <div class="grid-2">
+      <div class="rule-card">
+        <div class="box-h">⭐ 1-Second Golden Rules</div>
+        <ul class="box-list">
+          <li><strong>All in-place <code>list</code> methods return <code>None</code></strong> (<code>append</code>, <code>extend</code>, <code>insert</code>, <code>remove</code>, <code>clear</code>, <code>sort</code>, <code>reverse</code>) &mdash; <strong>ONLY exception: <code>lst.pop(i)</code> returns the removed item</strong>.</li>
+          <li><strong>Value vs Index:</strong> <code>remove(val)</code> &amp; <code>sort()</code> look at <strong>values</strong>; <code>insert(i, x)</code>, <code>pop(i)</code>, <code>del lst[i]</code>, slicing look at <strong>indices</strong>.</li>
+          <li><strong>Shallow vs Deep copy:</strong> flat <code>list</code> &rarr; <code>lst.copy()</code> / <code>lst[:]</code>; nested <code>[[1], [2]]</code> &rarr; <code>copy.deepcopy(lst)</code>.</li>
+        </ul>
+      </div>
+      <div class="trap-card">
+        <div class="box-h">🚨 Top 4 Exam Traps</div>
+        <ul class="box-list">
+          <li><strong>Assigning <code>None</code>:</strong> <code>res = res.append(x)</code> or <code>a = lst.sort()</code> wipes your variable to <code>None</code>!</li>
+          <li><strong><code>insert(-1, x)</code>:</strong> inserts <strong>before</strong> the last item, NOT at the end (use <code>append</code> for end, <code>insert(0, x)</code> for front).</li>
+          <li><strong><code>+=</code> vs <code>+</code>:</strong> in decorators/closures, <code>res += [v]</code> mutates old returned lists; <code>res = res + [v]</code> (+ <code>nonlocal</code>) creates a fresh list.</li>
+          <li><strong>Mutating in loop:</strong> <code>for x in lst: lst.remove(x)</code> skips items! Build <code>kept</code>, then <code>lst.clear(); lst.extend(kept)</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
