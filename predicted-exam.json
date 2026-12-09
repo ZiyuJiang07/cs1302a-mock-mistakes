@@ -1,0 +1,338 @@
+[
+  {
+    "id": "pred-q1",
+    "qno": "Q1",
+    "marks": 10,
+    "title": "f1_score",
+    "category": "Formula & Edge Cases",
+    "prediction_basis": "Mock 24A Q1 (accuracy) + Mock 25B Q11 (gini_impurity) + Midterm Q2",
+    "prompt_html": "<p>In binary classification, the <strong>F1 score</strong> is the harmonic mean of precision and recall, which simplifies directly to:</p><p style=\"text-align:center;\"><span class=\"math\">F<sub>1</sub> = 2 &middot; TP / (2 &middot; TP + FP + FN)</span></p><p>Write a function <code>f1_score(tp, fp, fn)</code> that takes three non-negative integers <code>tp</code> (True Positives), <code>fp</code> (False Positives), and <code>fn</code> (False Negatives), and returns the F1 score as a <code>float</code>. If the denominator <code>2 * tp + fp + fn</code> is <code>0</code>, return <code>0.0</code>.</p><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">print(f'{f1_score(4, 1, 3):.4f}')\nprint(f1_score(0, 0, 0))</pre></td><td><pre class=\"tablecell\">0.6667\n0.0</pre></td></tr></tbody></table>",
+    "solution": "def f1_score(tp, fp, fn):\n    denom = 2 * tp + fp + fn\n    if denom == 0:\n        return 0.0\n    return (2 * tp) / denom",
+    "walkthrough": "1. Always guard against ZeroDivisionError when tp == fp == fn == 0 (return 0.0 as float, not int 0).\n2. Using the simplified formula 2 * tp / (2 * tp + fp + fn) avoids intermediate float rounding errors from computing precision and recall separately.",
+    "tests": [
+      {
+        "label": "Case 1 (Public)",
+        "code": "print(f'{f1_score(4, 1, 3):.4f}')\nprint(f1_score(0, 0, 0))",
+        "expected": "0.6667\n0.0"
+      },
+      {
+        "label": "Case 2 (Semi-Public Edge)",
+        "code": "import math\nassert isinstance(f1_score(0, 0, 0), float)\nassert math.isclose(f1_score(10, 0, 0), 1.0)\nassert math.isclose(f1_score(0, 5, 2), 0.0)\nprint('Case 2 OK')",
+        "expected": "Case 2 OK"
+      },
+      {
+        "label": "Case 3 (Hidden Stress)",
+        "code": "import math\nassert math.isclose(f1_score(123456, 78901, 23456), (2 * 123456) / (2 * 123456 + 78901 + 23456))\nassert isinstance(f1_score(0, 10, 0), float)\nprint('Case 3 OK')",
+        "expected": "Case 3 OK"
+      }
+    ]
+  },
+  {
+    "id": "pred-q2",
+    "qno": "Q2",
+    "marks": 10,
+    "title": "triangle_type_by_sides",
+    "category": "Conditionals & Exact Integer Math",
+    "prediction_basis": "CE-Quiz 3 Q4 (triangle_category_by_angle) + Mock 25B Q3/Q4 (ac_mode, is_alkane)",
+    "prompt_html": "<p>Given three integers <code>a</code>, <code>b</code>, and <code>c</code> representing candidate side lengths of a triangle, write a function <code>triangle_type_by_sides(a, b, c)</code> that returns:</p><ul><li><code>'Invalid'</code> if any side is non-positive or the sides fail the triangle inequality (sum of the two shorter sides must be strictly greater than the longest side);</li><li><code>'Right'</code> if the triangle has a 90&deg; angle (<span class=\"math\">x<sup>2</sup> + y<sup>2</sup> = z<sup>2</sup></span> for sorted sides <span class=\"math\">x &le; y &le; z</span>);</li><li><code>'Acute'</code> if all angles are strictly less than 90&deg; (<span class=\"math\">x<sup>2</sup> + y<sup>2</sup> &gt; z<sup>2</sup></span>);</li><li><code>'Obtuse'</code> if one angle is strictly greater than 90&deg; (<span class=\"math\">x<sup>2</sup> + y<sup>2</sup> &lt; z<sup>2</sup></span>).</li></ul><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">print(triangle_type_by_sides(3, 4, 5))\nprint(triangle_type_by_sides(2, 2, 2))\nprint(triangle_type_by_sides(2, 3, 4))\nprint(triangle_type_by_sides(1, 2, 3))</pre></td><td><pre class=\"tablecell\">Right\nAcute\nObtuse\nInvalid</pre></td></tr></tbody></table>",
+    "solution": "def triangle_type_by_sides(a, b, c):\n    x, y, z = sorted([a, b, c])\n    if x <= 0 or x + y <= z:\n        return 'Invalid'\n    lhs = x * x + y * y\n    rhs = z * z\n    if lhs == rhs:\n        return 'Right'\n    elif lhs > rhs:\n        return 'Acute'\n    else:\n        return 'Obtuse'",
+    "walkthrough": "1. Sorting into x <= y <= z reduces all 3 triangle-inequality checks to a single check (x > 0 and x + y > z) and identifies the longest side z immediately.\n2. Comparing x * x + y * y against z * z uses pure int arithmetic — zero float/acos precision bugs even for huge 10^15 side lengths.",
+    "tests": [
+      {
+        "label": "Case 1 (Public)",
+        "code": "print(triangle_type_by_sides(3, 4, 5))\nprint(triangle_type_by_sides(2, 2, 2))\nprint(triangle_type_by_sides(2, 3, 4))\nprint(triangle_type_by_sides(1, 2, 3))",
+        "expected": "Right\nAcute\nObtuse\nInvalid"
+      },
+      {
+        "label": "Case 2 (Semi-Public Edge)",
+        "code": "assert triangle_type_by_sides(5, 3, 4) == 'Right'\nassert triangle_type_by_sides(-3, 4, 5) == 'Invalid'\nassert triangle_type_by_sides(0, 5, 5) == 'Invalid'\nassert triangle_type_by_sides(5, 5, 10) == 'Invalid'\nprint('Case 2 OK')",
+        "expected": "Case 2 OK"
+      },
+      {
+        "label": "Case 3 (Hidden Large Int Precision)",
+        "code": "k = 10**12\nassert triangle_type_by_sides(3 * k, 4 * k, 5 * k) == 'Right'\nassert triangle_type_by_sides(3 * k, 4 * k, 5 * k + 1) == 'Obtuse'\nassert triangle_type_by_sides(3 * k, 4 * k, 5 * k - 1) == 'Acute'\nprint('Case 3 OK')",
+        "expected": "Case 3 OK"
+      }
+    ]
+  },
+  {
+    "id": "pred-q3",
+    "qno": "Q3",
+    "marks": 8,
+    "title": "make_moving_average",
+    "category": "Stateful Closure",
+    "prediction_basis": "CE-Quiz 6 Q2 (make_accumulator) + Mock 24A Q7 (create_game) + Midterm Q4 (make_clamp)",
+    "prompt_html": "<p>Define a function <code>make_moving_average(k)</code> that takes a positive integer <code>k</code> and returns a function <code>add(x)</code>. Each time <code>add(x)</code> is called with a number <code>x</code>, it records <code>x</code> and returns the arithmetic mean (as a <code>float</code>) of the most recent at most <code>k</code> recorded values. Separate calls to <code>make_moving_average</code> must maintain independent states.</p><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">avg = make_moving_average(3)\nprint(avg(2))\nprint(avg(4))\nprint(avg(6))\nprint(avg(8))</pre></td><td><pre class=\"tablecell\">2.0\n3.0\n4.0\n6.0</pre></td></tr></tbody></table>",
+    "solution": "def make_moving_average(k):\n    window = []\n\n    def add(x):\n        window.append(x)\n        if len(window) > k:\n            window.pop(0)\n        return sum(window) / len(window)\n\n    return add",
+    "walkthrough": "1. Store window = [] in the enclosing scope of make_moving_average(k) so every created closure has its own independent history.\n2. Keeping at most k items with pop(0) prevents unbounded memory growth, and '/' guarantees a float return value even on the first call.",
+    "tests": [
+      {
+        "label": "Case 1 (Public)",
+        "code": "avg = make_moving_average(3)\nprint(avg(2))\nprint(avg(4))\nprint(avg(6))\nprint(avg(8))",
+        "expected": "2.0\n3.0\n4.0\n6.0"
+      },
+      {
+        "label": "Case 2 (Semi-Public Edge)",
+        "code": "a = make_moving_average(1)\nb = make_moving_average(2)\nassert a(10) == 10.0 and a(0) == 0.0\nassert b(0) == 0.0 and b(10) == 5.0 and b(-10) == 0.0\nassert a(5) == 5.0\nprint('Case 2 OK')",
+        "expected": "Case 2 OK"
+      },
+      {
+        "label": "Case 3 (Hidden Stress)",
+        "code": "import math\navg = make_moving_average(4)\nvals = [avg(i) for i in range(1, 101)]\nassert math.isclose(vals[-1], (97 + 98 + 99 + 100) / 4)\nassert isinstance(vals[0], float)\nprint('Case 3 OK')",
+        "expected": "Case 3 OK"
+      }
+    ]
+  },
+  {
+    "id": "pred-q4",
+    "qno": "Q4",
+    "marks": 8,
+    "title": "multiplicative_persistence",
+    "category": "Iteration & Digit Math",
+    "prediction_basis": "CE-Quiz 5 Q3 (digital_root) + CE-Quiz 4 Q3 (collatz_length) + Mock 25B Q7 (max_digits)",
+    "prompt_html": "<p>Given a non-negative integer <code>n</code>, repeatedly replace <code>n</code> by the product of its decimal digits until a single-digit number (<code>0 &le; n &lt; 10</code>) is reached. Write a function <code>multiplicative_persistence(n)</code> that returns a tuple <code>(steps, final_digit)</code>, where <code>steps</code> is the number of replacements performed and <code>final_digit</code> is the resulting single-digit integer.</p><p>For example, <code>39 &rarr; 27 &rarr; 14 &rarr; 4</code> takes <code>3</code> steps and ends at <code>4</code>.</p><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">print(multiplicative_persistence(39))\nprint(multiplicative_persistence(999))\nprint(multiplicative_persistence(7))</pre></td><td><pre class=\"tablecell\">(3, 4)\n(4, 2)\n(0, 7)</pre></td></tr></tbody></table>",
+    "solution": "def multiplicative_persistence(n):\n    steps = 0\n    while n >= 10:\n        prod = 1\n        temp = n\n        while temp > 0:\n            temp, d = divmod(temp, 10)\n            prod *= d\n        n = prod\n        steps += 1\n    return (steps, n)",
+    "walkthrough": "1. The outer loop stops as soon as n < 10, automatically returning (0, n) for single-digit inputs including n == 0.\n2. Inner divmod(temp, 10) extracts every digit cleanly with pure integer arithmetic (if any digit is 0, prod becomes 0 and the outer loop exits on the next check).",
+    "tests": [
+      {
+        "label": "Case 1 (Public)",
+        "code": "print(multiplicative_persistence(39))\nprint(multiplicative_persistence(999))\nprint(multiplicative_persistence(7))",
+        "expected": "(3, 4)\n(4, 2)\n(0, 7)"
+      },
+      {
+        "label": "Case 2 (Semi-Public Edge)",
+        "code": "assert multiplicative_persistence(0) == (0, 0)\nassert multiplicative_persistence(10) == (1, 0)\nassert multiplicative_persistence(25) == (2, 0)\nprint('Case 2 OK')",
+        "expected": "Case 2 OK"
+      },
+      {
+        "label": "Case 3 (Hidden Stress)",
+        "code": "assert multiplicative_persistence(77) == (4, 8)\nassert multiplicative_persistence(277777788888899) == (11, 0)\nprint('Case 3 OK')",
+        "expected": "Case 3 OK"
+      }
+    ]
+  },
+  {
+    "id": "pred-q5",
+    "qno": "Q5",
+    "marks": 8,
+    "title": "rank_students",
+    "category": "String Parsing & Multi-Key Sorting",
+    "prediction_basis": "CE-Quiz 8 Q1 (sort_information) + Mock 23A Q6 + Mock 24A Q10",
+    "prompt_html": "<p>Write a function <code>rank_students(records)</code> that takes a string of student records separated by semicolons (<code>;</code>). Each record has the format <code>name: s1, s2, ...</code> where <code>name</code> is a non-empty string and <code>s1, s2, ...</code> are one or more numeric scores separated by commas (whitespace may appear around any delimiter). Return a list of tuples <code>(name, avg_score)</code> where <code>avg_score</code> is a <code>float</code>, sorted by:</p><ul><li><code>avg_score</code> in <strong>descending</strong> order, and</li><li><code>name</code> in <strong>ascending</strong> lexicographical order to break ties.</li></ul><p>If <code>records</code> is empty or contains only whitespace, return an empty list <code>[]</code>.</p><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">s = 'Bob: 80, 90; Alice: 85, 85; Carol: 95'\nprint(rank_students(s))</pre></td><td><pre class=\"tablecell\">[('Carol', 95.0), ('Alice', 85.0), ('Bob', 85.0)]</pre></td></tr></tbody></table>",
+    "solution": "def rank_students(records):\n    if not records.strip():\n        return []\n    result = []\n    for entry in records.split(';'):\n        entry = entry.strip()\n        if not entry:\n            continue\n        name_part, scores_part = entry.split(':')\n        name = name_part.strip()\n        scores = [float(x.strip()) for x in scores_part.split(',')]\n        avg = sum(scores) / len(scores)\n        result.append((name, avg))\n    result.sort(key=lambda item: (-item[1], item[0]))\n    return result",
+    "walkthrough": "1. Always strip() around ';' and ':' and skip empty chunks (handles trailing ';' or blank string).\n2. Multi-key tie-breaking: key=lambda item: (-item[1], item[0]) sorts numeric avg descending and string name ascending in one pass.",
+    "tests": [
+      {
+        "label": "Case 1 (Public)",
+        "code": "s = 'Bob: 80, 90; Alice: 85, 85; Carol: 95'\nprint(rank_students(s))",
+        "expected": "[('Carol', 95.0), ('Alice', 85.0), ('Bob', 85.0)]"
+      },
+      {
+        "label": "Case 2 (Semi-Public Edge)",
+        "code": "assert rank_students('') == []\nassert rank_students('   ') == []\nassert rank_students('  Zoe : 100 ; ') == [('Zoe', 100.0)]\nprint('Case 2 OK')",
+        "expected": "Case 2 OK"
+      },
+      {
+        "label": "Case 3 (Hidden Tie-Breaking)",
+        "code": "s = 'Tom: 70, 80, 90; Amy: 80; Ben: 80, 80; Dan: 80.5'\nassert rank_students(s) == [('Dan', 80.5), ('Amy', 80.0), ('Ben', 80.0), ('Tom', 80.0)]\nprint('Case 3 OK')",
+        "expected": "Case 3 OK"
+      }
+    ]
+  },
+  {
+    "id": "pred-q6",
+    "qno": "Q6",
+    "marks": 8,
+    "title": "filter_unique_digit_numbers",
+    "category": "In-Place Mutation + Bool Return",
+    "prediction_basis": "CE-Quiz 8 Q3 (filter_even_digit_numbers — 0/1 gap!) + CE-Quiz 9 Q2 (grade_to_decision)",
+    "prompt_html": "<p>Define a function <code>filter_unique_digit_numbers(nums, low, high)</code> that removes from the list <code>nums</code> every integer <code>x</code> that does <strong>not</strong> satisfy <strong>both</strong> conditions:</p><ul><li><code>low &le; x &lt; high</code>; and</li><li>all decimal digits of <code>abs(x)</code> are distinct (e.g., <code>123</code> and <code>-40</code> are kept; <code>11</code> and <code>-202</code> are removed).</li></ul><p>The function must <strong>mutate <code>nums</code> in place</strong> (preserving the relative order of kept elements) and return <code>True</code> if <code>nums</code> was modified, or <code>False</code> otherwise.</p><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">a = [10, 11, 23, 55, 102]\nchanged = filter_unique_digit_numbers(a, 10, 100)\nprint(changed, a)</pre></td><td><pre class=\"tablecell\">True [10, 23]</pre></td></tr></tbody></table>",
+    "solution": "def filter_unique_digit_numbers(nums, low, high):\n    kept = []\n    for x in nums:\n        s = str(abs(x))\n        if low <= x < high and len(set(s)) == len(s):\n            kept.append(x)\n    changed = len(kept) != len(nums)\n    nums[:] = kept\n    return changed",
+    "walkthrough": "1. NEVER call nums.remove(x) while iterating forward over nums (it skips adjacent elements!).\n2. Build kept cleanly, check changed = (len(kept) != len(nums)), then overwrite in place via slice assignment nums[:] = kept (note: nums = kept would ONLY rebind the local variable and fail identity checks!).",
+    "tests": [
+      {
+        "label": "Case 1 (Public)",
+        "code": "a = [10, 11, 23, 55, 102]\nchanged = filter_unique_digit_numbers(a, 10, 100)\nprint(changed, a)",
+        "expected": "True [10, 23]"
+      },
+      {
+        "label": "Case 2 (Semi-Public Identity & False Return)",
+        "code": "b = [12, 34, 56]\norig_id = id(b)\nassert filter_unique_digit_numbers(b, 0, 100) is False\nassert id(b) == orig_id and b == [12, 34, 56]\nc = [-22, -12, 0, 100]\norig_id_c = id(c)\nassert filter_unique_digit_numbers(c, -20, 100) is True\nassert id(c) == orig_id_c and c == [-12, 0]\nprint('Case 2 OK')",
+        "expected": "Case 2 OK"
+      },
+      {
+        "label": "Case 3 (Hidden Consecutive Removals & Empty)",
+        "code": "d = [11, 22, 33, 44, 55]\nassert filter_unique_digit_numbers(d, 0, 100) is True and d == []\ne = []\nassert filter_unique_digit_numbers(e, 0, 10) is False and e == []\nprint('Case 3 OK')",
+        "expected": "Case 3 OK"
+      }
+    ]
+  },
+  {
+    "id": "pred-q7",
+    "qno": "Q7",
+    "marks": 8,
+    "title": "max_sublist_sum",
+    "category": "Contiguous Sublist & Prefix Sum",
+    "prediction_basis": "CE-Quiz 8 Q4 (max_sublist_sum — 0/1 gap!)",
+    "prompt_html": "<p>Define a function <code>max_sublist_sum(nums, n=0)</code> that accepts a list of integers <code>nums</code> and an optional non-negative integer <code>n</code> (default <code>0</code>), and returns the maximum sum of any <strong>contiguous sublist</strong> of <code>nums</code> whose length is <strong>at least <code>n</code></strong>.</p><ul><li>If <code>n &gt; len(nums)</code> (no valid sublist exists), return <code>float('-inf')</code>.</li><li>When <code>n == 0</code>, the empty sublist <code>[]</code> is valid and has sum <code>0</code>.</li><li>Your implementation should be efficient for large lists (e.g., 100,000 elements).</li></ul><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">nums = [1, -2, 3, -4, 5, -6]\nprint(max_sublist_sum(nums))\nprint(max_sublist_sum(nums, 2))\nprint(max_sublist_sum([-5, -2, -8], 1))</pre></td><td><pre class=\"tablecell\">5\n4\n-2</pre></td></tr></tbody></table>",
+    "solution": "def max_sublist_sum(nums, n=0):\n    m = len(nums)\n    if n > m:\n        return float('-inf')\n    # prefix[i] = sum of nums[:i]\n    prefix = [0] * (m + 1)\n    for i in range(m):\n        prefix[i + 1] = prefix[i] + nums[i]\n    best = float('-inf')\n    min_pref = float('inf')\n    # For ending index r >= n, valid start index l satisfies 0 <= l <= r - n\n    for r in range(n, m + 1):\n        if prefix[r - n] < min_pref:\n            min_pref = prefix[r - n]\n        cand = prefix[r] - min_pref\n        if cand > best:\n            best = cand\n    return best",
+    "walkthrough": "1. Any contiguous sublist nums[l:r] with length >= n has sum prefix[r] - prefix[l] where l <= r - n.\n2. As r advances from n to m, the newly eligible start prefix[r - n] updates min_pref in O(1), giving an O(N) solution that also handles n == 0 (empty sublist prefix[r] - prefix[r] == 0) and all-negative lists effortlessly!",
+    "tests": [
+      {
+        "label": "Case 1 (Public)",
+        "code": "nums = [1, -2, 3, -4, 5, -6]\nprint(max_sublist_sum(nums))\nprint(max_sublist_sum(nums, 2))\nprint(max_sublist_sum([-5, -2, -8], 1))",
+        "expected": "5\n4\n-2"
+      },
+      {
+        "label": "Case 2 (Semi-Public Edge)",
+        "code": "assert max_sublist_sum([-5, -2, -8], 0) == 0\nassert max_sublist_sum([1, 2], 3) == float('-inf')\nassert max_sublist_sum([], 0) == 0\nassert max_sublist_sum([], 1) == float('-inf')\nassert max_sublist_sum([-3, 4, -1, 2, 1, -5], 3) == 6\nprint('Case 2 OK')",
+        "expected": "Case 2 OK"
+      },
+      {
+        "label": "Case 3 (Hidden O(N) Stress)",
+        "code": "big = [1, -2, 3, -1] * 25000\nassert max_sublist_sum(big, 4) == 25002\nassert max_sublist_sum([-1] * 50000, 10) == -10\nprint('Case 3 OK')",
+        "expected": "Case 3 OK"
+      }
+    ]
+  },
+  {
+    "id": "pred-q8",
+    "qno": "Q8",
+    "marks": 8,
+    "title": "is_partial_order",
+    "category": "Sets & Discrete Math Logic",
+    "prediction_basis": "Mock 25B Q9 (is_equivalence_relation) + Mock 25A Q9 (minimal_subsets) + Mock 23A Q7 (is_lattice)",
+    "prompt_html": "<p>A binary relation <code>R</code> (given as a <code>set</code> of pairs <code>(a, b)</code>) on a base set <code>S</code> is a <strong>partial order</strong> if and only if:</p><ul><li><strong>Domain</strong>: for every <code>(a, b)</code> in <code>R</code>, both <code>a in S</code> and <code>b in S</code>;</li><li><strong>Reflexivity</strong>: for every <code>a in S</code>, <code>(a, a) in R</code>;</li><li><strong>Antisymmetry</strong>: if <code>(a, b) in R</code> and <code>(b, a) in R</code>, then <code>a == b</code>;</li><li><strong>Transitivity</strong>: if <code>(a, b) in R</code> and <code>(b, c) in R</code>, then <code>(a, c) in R</code>.</li></ul><p>Write a function <code>is_partial_order(S, R)</code> that returns <code>True</code> if <code>R</code> is a partial order on <code>S</code>, and <code>False</code> otherwise.</p><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">print(is_partial_order({1, 2, 3}, {(1, 1), (2, 2), (3, 3), (1, 2), (2, 3), (1, 3)}))\nprint(is_partial_order({1, 2}, {(1, 1), (2, 2), (1, 2), (2, 1)}))\nprint(is_partial_order(set(), set()))</pre></td><td><pre class=\"tablecell\">True\nFalse\nTrue</pre></td></tr></tbody></table>",
+    "solution": "def is_partial_order(S, R):\n    # 1. Domain\n    for a, b in R:\n        if a not in S or b not in S:\n            return False\n    # 2. Reflexivity (loop over S, not R!)\n    for a in S:\n        if (a, a) not in R:\n            return False\n    # 3. Antisymmetry\n    for a, b in R:\n        if a != b and (b, a) in R:\n            return False\n    # 4. Transitivity\n    for a, b in R:\n        for c, d in R:\n            if b == c and (a, d) not in R:\n                return False\n    return True",
+    "walkthrough": "1. Direct Definition Translation: translate each of the 4 mathematical axioms literally into its own loop.\n2. Watch the Reflexivity trap (loop over S, not R!) and Antisymmetry: (a, a) in R is allowed, only distinct pairs a != b cannot have both (a, b) and (b, a).",
+    "tests": [
+      {
+        "label": "Case 1 (Public)",
+        "code": "print(is_partial_order({1, 2, 3}, {(1, 1), (2, 2), (3, 3), (1, 2), (2, 3), (1, 3)}))\nprint(is_partial_order({1, 2}, {(1, 1), (2, 2), (1, 2), (2, 1)}))\nprint(is_partial_order(set(), set()))",
+        "expected": "True\nFalse\nTrue"
+      },
+      {
+        "label": "Case 2 (Semi-Public Edge)",
+        "code": "assert is_partial_order({1, 2, 3}, {(1, 1), (2, 2), (3, 3), (1, 2), (2, 3)}) is False  # missing (1,3)\nassert is_partial_order({1, 2}, {(1, 1), (2, 2), (3, 3)}) is False  # out of domain\nassert is_partial_order({1, 2}, {(1, 1)}) is False  # not reflexive on 2\nprint('Case 2 OK')",
+        "expected": "Case 2 OK"
+      },
+      {
+        "label": "Case 3 (Hidden Disjoint Chains / Divisibility)",
+        "code": "S = {1, 2, 3, 4, 6, 12}\nR = {(a, b) for a in S for b in S if b % a == 0}\nassert is_partial_order(S, R) is True\nassert is_partial_order(S, R - {(1, 12)}) is False\nprint('Case 3 OK')",
+        "expected": "Case 3 OK"
+      }
+    ]
+  },
+  {
+    "id": "pred-q9",
+    "qno": "Q9",
+    "marks": 8,
+    "title": "count_scoring_ways",
+    "category": "Recursion & Memoization",
+    "prediction_basis": "CE-Quiz 6 Q3 (count_scoring_ways) + Mock 25B Q8 (robot paths) + Mock 20A Q14 (catalan)",
+    "prompt_html": "<p>In a game, each move earns a number of points chosen from a tuple of distinct positive integers <code>moves</code> (for example, <code>(3, 5, 10)</code>). Write an efficient function <code>count_scoring_ways(n, moves=(3, 5, 10))</code> that returns the number of <strong>distinct ordered sequences</strong> of moves whose total equals <code>n</code> (an integer).</p><ul><li>If <code>n == 0</code>, there is <code>1</code> way (the empty sequence).</li><li>If <code>n &lt; 0</code>, there are <code>0</code> ways.</li><li>Your solution must handle large <code>n</code> (e.g., <code>n = 100</code>) without timing out.</li></ul><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">print(count_scoring_ways(0))\nprint(count_scoring_ways(8))\nprint(count_scoring_ways(10))\nprint(count_scoring_ways(13))</pre></td><td><pre class=\"tablecell\">1\n2\n2\n5</pre></td></tr></tbody></table>",
+    "solution": "import functools\n\ndef count_scoring_ways(n, moves=(3, 5, 10)):\n    moves = tuple(moves)\n\n    @functools.cache\n    def helper(rem):\n        if rem == 0:\n            return 1\n        if rem < 0:\n            return 0\n        total = 0\n        for m in moves:\n            total += helper(rem - m)\n        return total\n\n    return helper(n)",
+    "walkthrough": "1. Putting @functools.cache on an inner helper(rem) avoids TypeError if a caller passes a list for moves (lists aren't hashable as cache keys!).\n2. Loop + recursion together cleanly sums over all available move sizes, while memoization reduces exponential branching to O(n * len(moves)).",
+    "tests": [
+      {
+        "label": "Case 1 (Public)",
+        "code": "print(count_scoring_ways(0))\nprint(count_scoring_ways(8))\nprint(count_scoring_ways(10))\nprint(count_scoring_ways(13))",
+        "expected": "1\n2\n2\n5"
+      },
+      {
+        "label": "Case 2 (Semi-Public Edge & Custom Moves)",
+        "code": "assert count_scoring_ways(1) == 0\nassert count_scoring_ways(-5) == 0\nassert count_scoring_ways(4, [1, 2]) == 5\nassert count_scoring_ways(5, (2, 4)) == 0\nprint('Case 2 OK')",
+        "expected": "Case 2 OK"
+      },
+      {
+        "label": "Case 3 (Hidden Large n Efficiency)",
+        "code": "assert count_scoring_ways(50, (1, 2)) == 20365011074\nassert count_scoring_ways(60, (3, 5, 10)) == 70067\nprint('Case 3 OK')",
+        "expected": "Case 3 OK"
+      }
+    ]
+  },
+  {
+    "id": "pred-q10",
+    "qno": "Q10",
+    "marks": 8,
+    "title": "find_paths",
+    "category": "Nested Dict Traversal",
+    "prediction_basis": "CE-Quiz 9 Q4 (find_paths — Week 9!) + Mock 25A Q11 (flatten)",
+    "prompt_html": "<p>Write a function <code>find_paths(d, target)</code> that traverses a possibly nested dictionary <code>d</code> and returns a <code>set</code> of all key-paths (each represented as a <code>tuple</code> of keys from outermost to innermost) leading to any non-<code>dict</code> value equal to <code>target</code> (checked via <code>==</code>).</p><ul><li><code>target</code> may appear at any nesting depth (or multiple times at different depths).</li><li>If <code>target</code> is not found, return an empty <code>set()</code>.</li><li>Do <strong>not</strong> mutate <code>d</code>.</li></ul><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">data = {'a': 1, 'b': {'x': 2, 'y': {'p': 1}}, 'c': {}}\nprint(sorted(find_paths(data, 1)))</pre></td><td><pre class=\"tablecell\">[('a',), ('b', 'y', 'p')]</pre></td></tr></tbody></table>",
+    "solution": "def find_paths(d, target):\n    res = set()\n\n    def dfs(node, path):\n        for k, v in node.items():\n            new_path = path + (k,)\n            if isinstance(v, dict):\n                dfs(v, new_path)\n            elif v == target:\n                res.add(new_path)\n\n    dfs(d, ())\n    return res",
+    "walkthrough": "1. Carry an immutable tuple path (starting at ()) and extend via path + (k,) — zero mutation/backtracking bugs, and tuples are hashable so they go straight into res = set().\n2. Checking isinstance(v, dict) first cleanly handles empty nested dicts like 'c': {} without crashing.",
+    "tests": [
+      {
+        "label": "Case 1 (Public)",
+        "code": "data = {'a': 1, 'b': {'x': 2, 'y': {'p': 1}}, 'c': {}}\nprint(sorted(find_paths(data, 1)))",
+        "expected": "[('a',), ('b', 'y', 'p')]"
+      },
+      {
+        "label": "Case 2 (Semi-Public Edge)",
+        "code": "assert find_paths({}, 1) == set()\nassert find_paths({'a': {'b': {}}}, None) == set()\nassert find_paths({'a': None, 'b': {'c': None}}, None) == {('a',), ('b', 'c')}\nprint('Case 2 OK')",
+        "expected": "Case 2 OK"
+      },
+      {
+        "label": "Case 3 (Hidden Deep Nesting & No Mutation)",
+        "code": "orig = {'k1': {'k2': {'k3': [1, 2]}}, 'k4': [1, 2]}\nsnap = {'k1': {'k2': {'k3': [1, 2]}}, 'k4': [1, 2]}\nassert find_paths(orig, [1, 2]) == {('k1', 'k2', 'k3'), ('k4',)}\nassert orig == snap\nprint('Case 3 OK')",
+        "expected": "Case 3 OK"
+      }
+    ]
+  },
+  {
+    "id": "pred-q11",
+    "qno": "Q11",
+    "marks": 8,
+    "title": "twin_primes",
+    "category": "Generator & Primality",
+    "prediction_basis": "CE-Quiz 6 Q1 (prime_sequence) + CE-Quiz 5 Q4 (next_twin_prime) + Mock 24A Q11 / 25B Q10",
+    "prompt_html": "<p>A <strong>twin prime pair</strong> is a tuple <code>(p, p + 2)</code> where both <code>p</code> and <code>p + 2</code> are prime numbers (e.g., <code>(3, 5)</code>, <code>(5, 7)</code>, <code>(11, 13)</code>, ...).</p><p>Write a generator function <code>twin_primes(stop=None)</code> that yields twin prime pairs <code>(p, p + 2)</code> in ascending order of <code>p</code>:</p><ul><li>If <code>stop</code> is <code>None</code>, yield twin prime pairs indefinitely;</li><li>If <code>stop</code> is an integer, yield all twin prime pairs satisfying <code>p + 2 &lt; stop</code>.</li></ul><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">print(*twin_primes(20))\ng = twin_primes()\nprint([next(g) for _ in range(4)])</pre></td><td><pre class=\"tablecell\">(3, 5) (5, 7) (11, 13) (17, 19)\n[(3, 5), (5, 7), (11, 13), (17, 19)]</pre></td></tr></tbody></table>",
+    "solution": "def twin_primes(stop=None):\n    def is_prime(num):\n        if num < 2:\n            return False\n        if num == 2:\n            return True\n        if num % 2 == 0:\n            return False\n        d = 3\n        while d * d <= num:\n            if num % d == 0:\n                return False\n            d += 2\n        return True\n\n    p = 3\n    while stop is None or p + 2 < stop:\n        if is_prime(p) and is_prime(p + 2):\n            yield (p, p + 2)\n        p += 2",
+    "walkthrough": "1. Must use yield (returns a true generator object, NOT a list!).\n2. Stepping p += 2 from p = 3 skips all even numbers immediately, and while stop is None or p + 2 < stop cleanly handles both infinite and bounded modes in one loop.",
+    "tests": [
+      {
+        "label": "Case 1 (Public)",
+        "code": "print(*twin_primes(20))\ng = twin_primes()\nprint([next(g) for _ in range(4)])",
+        "expected": "(3, 5) (5, 7) (11, 13) (17, 19)\n[(3, 5), (5, 7), (11, 13), (17, 19)]"
+      },
+      {
+        "label": "Case 2 (Semi-Public Generator Type & Boundaries)",
+        "code": "import types\ng = twin_primes(10)\nassert isinstance(g, types.GeneratorType)\nassert list(g) == [(3, 5), (5, 7)]\nassert list(twin_primes(5)) == []  # p + 2 < 5 is strict!\nassert list(twin_primes(6)) == [(3, 5)]\nprint('Case 2 OK')",
+        "expected": "Case 2 OK"
+      },
+      {
+        "label": "Case 3 (Hidden Efficiency)",
+        "code": "pairs = list(twin_primes(1000))\nassert len(pairs) == 35 and pairs[-1] == (881, 883)\nprint('Case 3 OK')",
+        "expected": "Case 3 OK"
+      }
+    ]
+  },
+  {
+    "id": "pred-q12",
+    "qno": "Q12",
+    "marks": 8,
+    "title": "trace_outputs",
+    "category": "Parameterized Recursive Decorator (Q12 Boss)",
+    "prediction_basis": "7/7 Mocks (24A to_generator + 22A list_outputs + 23A count_calls_with) + CE-Quiz 6 Q4 + CE-Quiz 7 Q4",
+    "prompt_html": "<p>Define a parameterized decorator <code>trace_outputs(only_outer=False)</code> that decorates a (possibly recursive) function <code>f</code> as follows:</p><ul><li>When <code>only_outer=False</code>: each top-level (non-recursive) call to the decorated function returns a <strong>generator</strong> yielding the return values of <strong>all</strong> calls made during that invocation (including recursive calls) in return order. State must <strong>not</strong> leak across separate top-level calls.</li><li>When <code>only_outer=True</code>: each top-level call returns a <strong>list</strong> containing the return values of all <strong>non-recursive</strong> top-level calls made so far, in reverse chronological order (most recent first). Mutating the returned list must not corrupt internal state.</li></ul><p class=\"for-example-para\">For example:</p><table class=\"coderunnerexamples\"><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td><pre class=\"tablecell\">@trace_outputs(only_outer=False)\ndef fact1(n): return n * fact1(n - 1) if n &gt; 0 else 1\n\nprint(list(fact1(3)))\nprint(list(fact1(1)))\n\n@trace_outputs(only_outer=True)\ndef fact2(n): return n * fact2(n - 1) if n &gt; 0 else 1\n\nprint([fact2(i) for i in range(3)])</pre></td><td><pre class=\"tablecell\">[1, 1, 2, 6]\n[1, 1]\n[[1], [1, 1], [2, 1, 1]]</pre></td></tr></tbody></table>",
+    "solution": "import functools\n\ndef trace_outputs(only_outer=False):\n    def decorator(f):\n        depth = 0\n        log = []\n\n        @functools.wraps(f)\n        def wrapper(*args, **kwargs):\n            nonlocal depth, log\n            depth += 1\n            val = f(*args, **kwargs)\n            depth -= 1\n            if only_outer:\n                if depth == 0:\n                    log = [val] + log\n                    return log.copy()\n                return val\n            else:\n                log.append(val)\n                if depth == 0:\n                    out = log\n                    log = []\n                    return (x for x in out)\n                return val\n\n        return wrapper\n    return decorator",
+    "walkthrough": "1. 3-layer structure: trace_outputs(only_outer) -> decorator(f) -> wrapper(*args, **kwargs), ending with return wrapper and return decorator.\n2. NEVER put yield directly inside wrapper when f is recursive — inner recursive calls need raw val back! Only when depth == 0 do we return the generator expression (x for x in out) (after resetting log = []) or log.copy() (protecting against caller mutation).",
+    "tests": [
+      {
+        "label": "Case 1 (Public)",
+        "code": "@trace_outputs(only_outer=False)\ndef fact1(n): return n * fact1(n - 1) if n > 0 else 1\n\nprint(list(fact1(3)))\nprint(list(fact1(1)))\n\n@trace_outputs(only_outer=True)\ndef fact2(n): return n * fact2(n - 1) if n > 0 else 1\n\nprint([fact2(i) for i in range(3)])",
+        "expected": "[1, 1, 2, 6]\n[1, 1]\n[[1], [1, 1], [2, 1, 1]]"
+      },
+      {
+        "label": "Case 2 (Semi-Public Generator Type & Anti-Aliasing)",
+        "code": "import types\n@trace_outputs(only_outer=False)\ndef fib(n): return n if n < 2 else fib(n - 1) + fib(n - 2)\ng = fib(3)\nassert isinstance(g, types.GeneratorType)\nassert list(g) == [1, 0, 1, 1, 2]\n\n@trace_outputs(only_outer=True)\ndef sq(x): return x * x\nr1 = sq(2)\nr1.append(999)  # mutate returned list\nassert sq(3) == [9, 4]\nprint('Case 2 OK')",
+        "expected": "Case 2 OK"
+      },
+      {
+        "label": "Case 3 (Hidden Wraps & Independent Functions)",
+        "code": "@trace_outputs()\ndef inc(x): return x + 1\nassert inc.__name__ == 'inc'\nassert list(inc(5)) == [6]\nassert list(inc(10)) == [11]\nprint('Case 3 OK')",
+        "expected": "Case 3 OK"
+      }
+    ]
+  }
+]
