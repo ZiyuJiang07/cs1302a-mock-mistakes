@@ -5,28 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CS1302A Mistake Practice</title>
   <script>if (localStorage.getItem("cs1302a_focus_mode") !== "false") document.documentElement.classList.add("focus-mode");</script>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f6cbd'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'>Py</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='10' fill='%236cc59a'/><circle cx='11.5' cy='15' r='2.2' fill='%231f2937'/><circle cx='20.5' cy='15' r='2.2' fill='%231f2937'/><circle cx='8.5' cy='18' r='2' fill='%23fda4af' opacity='.8'/><circle cx='23.5' cy='18' r='2' fill='%23fda4af' opacity='.8'/><path d='M13.5 19.5 Q16 22 18.5 19.5' stroke='%231f2937' stroke-width='1.8' fill='none' stroke-linecap='round'/></svg>" />
   <style>
     :root {
-      --bg: #f4f6f8;
+      --bg: #fbf8f3;
       --surface: #ffffff;
-      --moodle-q-bg: #e7f3f5;
-      --moodle-q-border: #b8dce2;
-      --border: #d5dce3;
-      --text: #1d2125;
-      --muted: #5c6670;
-      --accent: #0f6cbd;
-      --accent-hover: #0c5899;
-      --green: #16a34a;
-      --green-soft: #dcfce7;
-      --pass-bg: #d4edda;
-      --pass-row: #ebf7ee;
-      --pass-text: #155724;
-      --fail-bg: #f8d7da;
-      --fail-row: #fdf0f1;
-      --fail-text: #721c24;
-      --star: #eab308;
-      --code-bg: #f6f8fa;
+      --moodle-q-bg: #eef7f6;
+      --moodle-q-border: #c5e3e0;
+      --border: #ebe3d7;
+      --text: #2c2a29;
+      --muted: #6f6a63;
+      --accent: #5570d8;
+      --accent-hover: #425bc2;
+      --green: #22a06b;
+      --green-soft: #e7f8ef;
+      --pass-bg: #dcf5e7;
+      --pass-row: #eefaf3;
+      --pass-text: #146c43;
+      --fail-bg: #fde8e8;
+      --fail-row: #fef4f4;
+      --fail-text: #991b1b;
+      --star: #f59e0b;
+      --code-bg: #faf9f7;
       --inline-code: #c7254e;
       /* Python syntax colors */
       --tok-kw: #cf222e;
@@ -41,7 +41,9 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(#e8dfd2 1.1px, transparent 1.1px);
+      background-size: 22px 22px;
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -50,13 +52,14 @@
 
     /* Unified Site Navigation */
     .site-nav {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 30;
       padding: 0 22px;
-      height: 52px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -65,10 +68,13 @@
     .nav-left {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       min-width: 0;
     }
     .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-size: 15px;
       font-weight: 800;
       color: var(--text);
@@ -79,7 +85,7 @@
     .nav-tabs {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       overflow-x: auto;
     }
     .nav-tab {
@@ -87,13 +93,24 @@
       font-weight: 600;
       color: var(--muted);
       text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
       white-space: nowrap;
-      transition: background 0.12s, color 0.12s;
+      transition: background 0.14s, color 0.14s;
     }
-    .nav-tab:hover { background: #f1f5f9; color: var(--text); }
-    .nav-tab.active { background: #eef6fc; color: var(--accent); }
+    .nav-tab:hover { background: #f4efe6; color: var(--text); }
+    .nav-tab.active { background: #eef2ff; color: var(--accent); }
+    .sparkle-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 18px;
+      animation: popUp 1.1s ease-out forwards;
+    }
+    @keyframes popUp {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.2); opacity: 0; }
+    }
     .nav-right {
       display: flex;
       align-items: center;
@@ -353,9 +370,10 @@
       flex-wrap: wrap;
       gap: 10px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      box-shadow: 0 3px 12px rgba(125, 102, 74, 0.05);
     }
     .topbar-left, .topbar-right {
       display: flex;
@@ -444,9 +462,10 @@
     /* Moodle CodeRunner formulation card */
     .formulation {
       background: var(--moodle-q-bg);
-      border: 1px solid var(--moodle-q-border);
-      border-radius: 6px;
-      padding: 18px 22px;
+      border: 1.5px solid var(--moodle-q-border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 4px 16px rgba(125, 102, 74, 0.05);
     }
     .header-row {
       display: flex;
@@ -806,7 +825,17 @@
 <body>
   <nav class="site-nav">
     <div class="nav-left">
-      <a class="nav-brand" href="./index.html">CS1302A</a>
+      <a class="nav-brand" href="./index.html">
+        <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="10" fill="#6cc59a"/>
+          <circle cx="11.5" cy="15" r="2.2" fill="#2c2a29"/>
+          <circle cx="20.5" cy="15" r="2.2" fill="#2c2a29"/>
+          <circle cx="8" cy="18.2" r="2" fill="#fda4af" opacity="0.85"/>
+          <circle cx="24" cy="18.2" r="2" fill="#fda4af" opacity="0.85"/>
+          <path d="M13.5 19.5 Q16 22 18.5 19.5" stroke="#2c2a29" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>
+        CS1302A
+      </a>
       <div class="nav-tabs">
         <a class="nav-tab" href="./index.html">Home</a>
         <a class="nav-tab active" href="./practice.html">Practice</a>
@@ -1499,7 +1528,7 @@
               </thead>
             </table>
             <div class="banner ${allPass ? "pass" : "fail"} banner-row">
-              <span>${allPass ? "Passed all tests!" : "Failed one or more tests."}</span>
+              <span>${allPass ? "Nice work! ✨ Passed all tests!" : "Almost there — check the red row above and try again."}</span>
               ${allPass ? '<button type="button" class="pass-next-btn" id="passNextBtn">Next Random →</button>' : ""}
             </div>
           `;
@@ -1507,6 +1536,7 @@
           if (allPass) {
             sessionSolvedIds.add(current.id);
             updateTopbarUI();
+            celebrateSparkles();
             const passNextBtn = document.getElementById("passNextBtn");
             if (passNextBtn) passNextBtn.onclick = () => drawRandomProblem();
           }
@@ -1522,6 +1552,23 @@
           runBtn.disabled = false;
           runBtn.textContent = "Check";
         }
+      }
+    }
+
+    function celebrateSparkles() {
+      const icons = ["✨", "⭐", "🌱", "🎉", "🍀"];
+      const cx = window.innerWidth * 0.5;
+      const cy = Math.min(window.innerHeight * 0.55, 420);
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement("span");
+        el.className = "sparkle-burst";
+        el.textContent = icons[i % icons.length];
+        el.style.left = `${cx + (Math.random() - 0.5) * 160}px`;
+        el.style.top = `${cy + (Math.random() - 0.5) * 40}px`;
+        el.style.setProperty("--dx", `${(Math.random() - 0.5) * 180}px`);
+        el.style.setProperty("--dy", `${-70 - Math.random() * 100}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1150);
       }
     }
 

@@ -3,106 +3,170 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CS1302A Final Exam Prep</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f6cbd'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='monospace'>Py</text></svg>" />
+  <title>CS1302A Study Desk</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='10' fill='%236cc59a'/><circle cx='11.5' cy='15' r='2.2' fill='%231f2937'/><circle cx='20.5' cy='15' r='2.2' fill='%231f2937'/><circle cx='8.5' cy='18' r='2' fill='%23fda4af' opacity='.8'/><circle cx='23.5' cy='18' r='2' fill='%23fda4af' opacity='.8'/><path d='M13.5 19.5 Q16 22 18.5 19.5' stroke='%231f2937' stroke-width='1.8' fill='none' stroke-linecap='round'/></svg>" />
   <style>
     :root {
-      --bg: #f4f6f8;
+      --bg: #fbf8f3;
+      --dot: #e8dfd2;
       --surface: #ffffff;
-      --border: #d5dce3;
-      --text: #1d2125;
-      --muted: #5c6670;
-      --accent: #0f6cbd;
-      --accent-hover: #0c5899;
-      --accent-soft: #eef6fc;
-      --green: #16a34a;
-      --green-soft: #dcfce7;
-      --green-text: #166534;
+      --border: #ebe3d7;
+      --text: #2c2a29;
+      --muted: #6f6a63;
+      --accent: #5570d8;
+      --accent-hover: #425bc2;
+      --accent-soft: #eef2ff;
+      --mint: #22a06b;
+      --mint-soft: #e7f8ef;
+      --mint-text: #146c43;
+      --peach-soft: #fff2e6;
+      --peach-text: #a14d12;
+      --butter-soft: #fef8e2;
+      --butter-text: #8c6209;
+      --shadow: 0 4px 18px rgba(125, 102, 74, 0.06);
+      --shadow-hover: 0 10px 26px rgba(85, 112, 216, 0.11);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.1px, transparent 1.1px);
+      background-size: 22px 22px;
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* Unified Site Navigation */
+    /* Unified Cozy Navigation */
     .site-nav {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 30;
       padding: 0 22px;
-      height: 52px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
     }
-    .nav-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
-    .nav-brand { font-size: 15px; font-weight: 800; color: var(--text); text-decoration: none; white-space: nowrap; }
-    .nav-tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; }
+    .nav-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-tabs { display: flex; align-items: center; gap: 5px; overflow-x: auto; }
     .nav-tab {
       font-size: 13px;
       font-weight: 600;
       color: var(--muted);
       text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
       white-space: nowrap;
-      transition: background 0.12s, color 0.12s;
+      transition: background 0.14s, color 0.14s;
     }
-    .nav-tab:hover { background: #f1f5f9; color: var(--text); }
+    .nav-tab:hover { background: #f4efe6; color: var(--text); }
     .nav-tab.active { background: var(--accent-soft); color: var(--accent); }
 
     .container {
       width: 100%;
       max-width: 920px;
-      margin: 36px auto 64px;
+      margin: 34px auto 64px;
       padding: 0 22px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
     }
 
+    /* Mascot Hero */
     .hero {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 26px 28px;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 30px;
+      box-shadow: var(--shadow);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 20px;
     }
-    .hero h1 {
+    .hero-main {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex: 1;
+      min-width: 280px;
+    }
+    .mascot-wrap {
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
+      transition: transform 0.18s ease;
+    }
+    .mascot-wrap:hover { transform: scale(1.06); }
+    .mascot-svg {
+      width: 82px;
+      height: 82px;
+      display: block;
+      animation: floaty 3.4s ease-in-out infinite;
+    }
+    .mascot-wrap.hop .mascot-svg {
+      animation: hop 0.45s ease;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes hop {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-13px) scale(1.06); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .hero-text h1 {
       margin: 0 0 6px 0;
       font-size: 22px;
       letter-spacing: -0.3px;
     }
-    .hero p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--muted);
+    .cheer-bubble {
+      display: inline-block;
+      margin-top: 2px;
+      background: var(--butter-soft);
+      border: 1px solid #f4e2a8;
+      color: var(--butter-text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
     }
+    .cheer-bubble:hover { background: #fdf2cc; }
     .hero-right {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
     }
     .progress-chip {
       font-size: 12.5px;
-      font-weight: 600;
-      color: var(--green-text);
-      background: var(--green-soft);
-      padding: 6px 12px;
+      font-weight: 700;
+      color: var(--mint-text);
+      background: var(--mint-soft);
+      padding: 5px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -111,13 +175,16 @@
       color: #fff;
       text-decoration: none;
       font-size: 13.5px;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 6px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 999px;
       white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(85, 112, 216, 0.24);
+      transition: transform 0.12s, background 0.12s;
     }
-    .cta-btn:hover { background: var(--accent-hover); }
+    .cta-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
+    /* 2x2 Cozy Stationery Cards */
     .card-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
@@ -125,27 +192,48 @@
     }
     .nav-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
       padding: 20px 22px;
       text-decoration: none;
       color: inherit;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.14s, box-shadow 0.14s, transform 0.14s;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
     }
     .nav-card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 4px 14px rgba(15, 108, 189, 0.08);
-      transform: translateY(-1px);
+      border-color: #b7c4f7;
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
     }
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .icon-blue { background: var(--accent-soft); }
+    .icon-mint { background: var(--mint-soft); }
+    .icon-peach { background: var(--peach-soft); }
+    .icon-butter { background: var(--butter-soft); }
+
     .card-title {
       font-size: 16.5px;
       font-weight: 700;
@@ -153,34 +241,36 @@
     }
     .card-tag {
       font-size: 11.5px;
-      font-weight: 600;
-      padding: 2px 9px;
+      font-weight: 700;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: #f1f5f9;
-      color: var(--muted);
       white-space: nowrap;
     }
-    .card-tag.blue { background: var(--accent-soft); color: var(--accent); }
-    .card-tag.green { background: var(--green-soft); color: var(--green-text); }
+    .tag-blue { background: var(--accent-soft); color: var(--accent); }
+    .tag-mint { background: var(--mint-soft); color: var(--mint-text); }
+    .tag-peach { background: var(--peach-soft); color: var(--peach-text); }
+    .tag-butter { background: var(--butter-soft); color: var(--butter-text); }
+
     .card-desc {
       margin: 0;
       font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.58;
     }
     .card-meta {
       margin-top: auto;
-      padding-top: 8px;
-      font-size: 12px;
-      font-weight: 600;
+      padding-top: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--accent);
     }
 
     .flow-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 22px;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 22px;
+      box-shadow: var(--shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -197,22 +287,33 @@
       flex-wrap: wrap;
     }
     .step-pill {
-      background: #f8fafc;
+      background: #faf7f2;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 10px;
+      border-radius: 999px;
+      padding: 5px 12px;
       font-size: 12.5px;
       font-weight: 600;
       color: var(--text);
       text-decoration: none;
+      transition: border-color 0.14s, background 0.14s;
     }
-    .step-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .step-pill:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
   </style>
 </head>
 <body>
   <nav class="site-nav">
     <div class="nav-left">
-      <a class="nav-brand" href="./index.html">CS1302A</a>
+      <a class="nav-brand" href="./index.html">
+        <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="10" fill="#6cc59a"/>
+          <circle cx="11.5" cy="15" r="2.2" fill="#2c2a29"/>
+          <circle cx="20.5" cy="15" r="2.2" fill="#2c2a29"/>
+          <circle cx="8" cy="18.2" r="2" fill="#fda4af" opacity="0.85"/>
+          <circle cx="24" cy="18.2" r="2" fill="#fda4af" opacity="0.85"/>
+          <path d="M13.5 19.5 Q16 22 18.5 19.5" stroke="#2c2a29" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        </svg>
+        CS1302A
+      </a>
       <div class="nav-tabs">
         <a class="nav-tab active" href="./index.html">Home</a>
         <a class="nav-tab" href="./practice.html">Practice</a>
@@ -225,56 +326,101 @@
 
   <main class="container">
     <section class="hero">
-      <div>
-        <h1>CS1302A Final Exam Workspace</h1>
-        <p>Personal mistake drill, 2025/26 predicted paper, templates, and Python 3 reference in one place.</p>
+      <div class="hero-main">
+        <div class="mascot-wrap" id="mascotBtn" title="Click Mochi for encouragement!">
+          <svg class="mascot-svg" viewBox="0 0 96 96" aria-label="Mochi the Study Python">
+            <!-- Soft halo -->
+            <circle cx="48" cy="50" r="40" fill="#e7f8ef"/>
+            <!-- Little sprout leaf on head -->
+            <path d="M48 19 C48 11, 56 8, 60 13 C56 17, 51 18, 48 19 Z" fill="#34b37a"/>
+            <path d="M48 19 C46 13, 39 11, 37 16 C41 19, 45 19, 48 19 Z" fill="#52cc94"/>
+            <!-- Chubby mochi python body -->
+            <rect x="18" y="24" width="60" height="50" rx="25" fill="#6cc59a"/>
+            <!-- Belly patch -->
+            <ellipse cx="48" cy="61" rx="20" ry="11" fill="#d7f5e5"/>
+            <!-- Cute round glasses -->
+            <circle cx="35" cy="46" r="8.5" fill="#ffffff" fill-opacity="0.35" stroke="#3b4252" stroke-width="2.2"/>
+            <circle cx="61" cy="46" r="8.5" fill="#ffffff" fill-opacity="0.35" stroke="#3b4252" stroke-width="2.2"/>
+            <line x1="43.5" y1="46" x2="52.5" y2="46" stroke="#3b4252" stroke-width="2.2"/>
+            <!-- Eyes + sparkles -->
+            <circle cx="35" cy="46" r="3.4" fill="#2c2a29"/>
+            <circle cx="61" cy="46" r="3.4" fill="#2c2a29"/>
+            <circle cx="33.7" cy="44.5" r="1.2" fill="#ffffff"/>
+            <circle cx="59.7" cy="44.5" r="1.2" fill="#ffffff"/>
+            <!-- Rosy cheeks -->
+            <ellipse cx="25.5" cy="53" rx="4.2" ry="2.6" fill="#fda4af" opacity="0.85"/>
+            <ellipse cx="70.5" cy="53" rx="4.2" ry="2.6" fill="#fda4af" opacity="0.85"/>
+            <!-- Happy smile -->
+            <path d="M43 54 Q48 58.5 53 54" stroke="#2c2a29" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+            <!-- Tiny sparkle star -->
+            <path d="M80 22 L82 27 L87 29 L82 31 L80 36 L78 31 L73 29 L78 27 Z" fill="#f6c453"/>
+          </svg>
+        </div>
+        <div class="hero-text">
+          <h1>Welcome to Your CS1302A Study Desk</h1>
+          <div class="cheer-bubble" id="cheerBubble" title="Click for another boost">
+            ✨ One calm step at a time — your 99% E-Quiz foundation is already super solid!
+          </div>
+        </div>
       </div>
       <div class="hero-right">
-        <span class="progress-chip" id="homeProgress">Loading progress...</span>
-        <a class="cta-btn" href="./practice.html">Start Random Practice →</a>
+        <span class="progress-chip" id="homeProgress">🌱 Loading progress...</span>
+        <a class="cta-btn" href="./practice.html">Draw One Random Question →</a>
       </div>
     </section>
 
     <section class="card-grid">
       <a class="nav-card" href="./practice.html">
         <div class="card-top">
-          <span class="card-title">Random Practice</span>
-          <span class="card-tag blue" id="practiceTag">10 Problems</span>
+          <div class="card-title-row">
+            <span class="card-icon icon-blue">🎲</span>
+            <span class="card-title">Random Practice</span>
+          </div>
+          <span class="card-tag tag-blue" id="practiceTag">10 Problems</span>
         </div>
-        <p class="card-desc">Focus Mode draws one past mistake at a time with an in-browser Python 3 (Pyodide) judge, without showing the entire backlog upfront. Toggle the Problem Bank drawer anytime.</p>
+        <p class="card-desc">Just one question at a time in Focus Mode — no giant scary list staring at you. Run Python 3 tests right in your browser and open the Problem Bank only when you want to.</p>
         <span class="card-meta">Open Practice →</span>
       </a>
 
       <a class="nav-card" href="./predicted-exam.html">
         <div class="card-top">
-          <span class="card-title">Predicted Final Exam</span>
-          <span class="card-tag green">12 Qs · Pre-Filled</span>
+          <div class="card-title-row">
+            <span class="card-icon icon-mint">📝</span>
+            <span class="card-title">Predicted Final Exam</span>
+          </div>
+          <span class="card-tag tag-mint">12 Qs · Pre-Filled</span>
         </div>
-        <p class="card-desc">Full 100-mark 2025/26 predicted paper built from CE-Quiz 1–9, Midterm, and Mock 20A–25B. Verified solutions are pre-filled with one-click Pyodide execution across 36 test cases.</p>
+        <p class="card-desc">Full 100-mark 2025/26 predicted paper built from CE-Quiz 1–9, Midterm, and Mock 20A–25B. Clean solutions are already filled in so you can just read &amp; hit Run.</p>
         <span class="card-meta">Review Predicted Paper →</span>
       </a>
 
       <a class="nav-card" href="./cheatsheet.html">
         <div class="card-top">
-          <span class="card-title">Quick Cheat Sheet</span>
-          <span class="card-tag">8 Patterns · 15 min</span>
+          <div class="card-title-row">
+            <span class="card-icon icon-peach">⚡</span>
+            <span class="card-title">Quick Cheat Sheet</span>
+          </div>
+          <span class="card-tag tag-peach">8 Patterns · 15 min</span>
         </div>
-        <p class="card-desc">High-frequency templates (Decorator 4-way decision table, Generator, Set, Dict, Recursion, Closure, String/List) plus an interactive 60-second pre-submit checklist.</p>
+        <p class="card-desc">Fast pre-exam templates (Decorator 4-way matrix, Generator, Set, Dict, Recursion, Closure, String/List) plus an interactive 60-second checklist.</p>
         <span class="card-meta">Open Cheat Sheet →</span>
       </a>
 
       <a class="nav-card" href="./reading-guide.html">
         <div class="card-top">
-          <span class="card-title">Full Reading Guide</span>
-          <span class="card-tag">10 Modules · 26 Examples</span>
+          <div class="card-title-row">
+            <span class="card-icon icon-butter">📖</span>
+            <span class="card-title">Full Reading Guide</span>
+          </div>
+          <span class="card-tag tag-butter">10 Modules · 26 Examples</span>
         </div>
-        <p class="card-desc">Complete syllabus review from integer division and Two's Complement through generators and decorators, with verified copy-pasteable code examples and trap comparisons.</p>
+        <p class="card-desc">Cozy walkthrough of the entire syllabus from integer division and Two's Complement to decorators, with verified copyable code examples and trap comparisons.</p>
         <span class="card-meta">Read Full Guide →</span>
       </a>
     </section>
 
     <section class="flow-card">
-      <strong>Pre-Exam Flow</strong>
+      <strong>🍵 Chill Pre-Exam Flow</strong>
       <div class="flow-steps">
         <a class="step-pill" href="./reading-guide.html">1. Reading Guide</a>
         <span>→</span>
@@ -288,6 +434,28 @@
   </main>
 
   <script>
+    const cheers = [
+      "✨ One calm step at a time — your 99% E-Quiz foundation is already super solid!",
+      "🍵 No need to rush. Even reading 2 templates calmly beats cramming in panic.",
+      "🍀 Reminder: Precheck is free, Q1–Q6 secure your base score fast, you've got this!",
+      "🌱 Fun fact: you already scored 95.2 on Mock 25B — trust your muscle memory!",
+      "🌙 Good sleep tonight = cleaner Python tomorrow. Don't stay up too late!",
+      "⭐ Remember: res = [val] + res + nonlocal res, return wrapper, yield vs list!"
+    ];
+    let cheerIdx = 0;
+    const cheerEl = document.getElementById("cheerBubble");
+    const mascotEl = document.getElementById("mascotBtn");
+
+    function nextCheer() {
+      cheerIdx = (cheerIdx + 1) % cheers.length;
+      cheerEl.textContent = cheers[cheerIdx];
+      mascotEl.classList.remove("hop");
+      void mascotEl.offsetWidth;
+      mascotEl.classList.add("hop");
+    }
+    mascotEl.onclick = nextCheer;
+    cheerEl.onclick = nextCheer;
+
     fetch("./problems.json?v=" + Date.now(), { cache: "no-store" })
       .then((r) => r.json())
       .then((list) => {
@@ -306,11 +474,11 @@
           if (status === "pass") solved += 1;
         });
         document.getElementById("homeProgress").textContent =
-          `Mistake Bank: ${solved} / ${list.length} solved` + (starred ? ` · ${starred} ★` : "");
+          `🌱 Mistake Bank: ${solved} / ${list.length} solved` + (starred ? ` · ${starred} ★` : "");
         document.getElementById("practiceTag").textContent = `${solved} / ${list.length} Solved`;
       })
       .catch(() => {
-        document.getElementById("homeProgress").textContent = "Mistake Bank Ready";
+        document.getElementById("homeProgress").textContent = "🌱 Mistake Bank Ready";
       });
   </script>
 </body>
